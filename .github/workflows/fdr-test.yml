@@ -1,4 +1,4 @@
-name: FDR - Teste de integracao
+name: FDR - Teste de integracao real
 on:
   workflow_dispatch:
 permissions:
@@ -15,6 +15,7 @@ jobs:
         run: |
           python - <<'PYCODE'
           import os, json, urllib.request, urllib.error, hashlib
+          from pathlib import Path
           from urllib.parse import urlsplit
           url = os.environ.get('BEHOLD_FEED_URL', '').strip()
           u = urlsplit(url)
@@ -30,6 +31,7 @@ jobs:
               if data.get('username','').lstrip('@').lower() != 'fever.dreams.retro':
                   raise ValueError('Conta inesperada')
               print('Behold OK:', len(data['posts']), 'publicacoes.')
+              Path(os.environ['RUNNER_TEMP'], 'fdr-feed.json').write_text(json.dumps(data), encoding='utf-8')
           except urllib.error.HTTPError as e:
               print('Behold HTTP', e.code)
               raw = e.read(16384).decode('utf-8','replace').lower()
@@ -44,8 +46,7 @@ jobs:
               print('Behold falhou:', type(e).__name__)
               raise SystemExit(1)
           PYCODE
-      - name: Testar Gemini com imagem sintetica
-        if: ${{ always() }}
+      - name: Baixar fotografia real e testar Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         shell: bash
@@ -54,7 +55,6 @@ jobs:
           import base64, json, os, urllib.request, urllib.error
           from urllib.parse import urlparse
           from pathlib import Path
-          import struct, zlib
           def fetch(stage, url, limit, headers=None, body=None):
               print(f'Iniciando: {stage}', flush=True)
               req = urllib.request.Request(url, headers=headers or {}, data=body)
@@ -88,19 +88,25 @@ jobs:
               if not key:
                   raise ValueError('Falta GEMINI_API_KEY')
               print('Secret Gemini presente (valor protegido).', flush=True)
-              # Imagem de teste gerada localmente: ceu azul, sol amarelo, gramado verde.
-              w, h = 160, 120
-              def chunk(tag, data):
-                  return struct.pack('>I',len(data))+tag+data+struct.pack('>I',zlib.crc32(tag+data)&0xffffffff)
-              rows = bytearray()
-              for y in range(h):
-                  rows.append(0)
-                  for x in range(w):
-                      color = (65,150,220) if y < 80 else (55,150,65)
-                      if (x-120)**2 + (y-28)**2 < 16**2: color = (255,220,30)
-                      rows.extend(color)
-              photo = b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(rows))+chunk(b'IEND',b'')
-              mime = 'image/png'
+              feed = json.loads(Path(os.environ['RUNNER_TEMP'], 'fdr-feed.json').read_text(encoding='utf-8'))
+              candidates = []
+              for post in feed['posts']:
+                  if post.get('mediaType') == 'IMAGE':
+                      candidates.append(post)
+                  elif post.get('mediaType') == 'CAROUSEL_ALBUM':
+                      candidates.extend(c for c in post.get('children', []) if c.get('mediaType') == 'IMAGE')
+              if not candidates:
+                  raise ValueError('Nenhuma fotografia disponivel no feed')
+              image_url = candidates[0]['sizes']['large']['mediaUrl']
+              u = urlparse(image_url)
+              if u.scheme != 'https' or not (u.hostname or '').endswith('.behold.pictures') or u.username or u.password:
+                  raise ValueError('Endereco de imagem inesperado')
+              photo = fetch('Fotografia Behold', image_url, 10_000_000, {'Accept':'image/webp,image/jpeg,image/png','User-Agent':'Fever-Dreams-Retro-Integration/1.0'})
+              if photo[:4] == b'RIFF' and photo[8:12] == b'WEBP': mime = 'image/webp'
+              elif photo.startswith(b'\xff\xd8\xff'): mime = 'image/jpeg'
+              elif photo.startswith(b'\x89PNG\r\n\x1a\n'): mime = 'image/png'
+              else: raise ValueError('Formato de imagem inesperado')
+              print('Fotografia real recebida:', mime, len(photo), 'bytes', flush=True)
               prompt = ('Describe only what is visibly present in this photograph, in English. '
                         'Return a JSON object with keys studyTitle and studyDescription. '
                         'Title: 2 to 6 words. Description: one or two factual sentences, 12 to 35 words. '
@@ -116,7 +122,7 @@ jobs:
                   raise ValueError('Resposta fora do formato esperado')
               # Plain summary, never execute model output or expose credentials.
               with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a', encoding='utf-8') as f:
-                  f.write('## Gemini: teste visual independente concluido\n\n')
+                  f.write('## Gemini: teste com fotografia real concluido\n\n')
                   f.write('**STUDY**\n\n' + title.replace('<','&lt;') + '\n\n' + desc.replace('<','&lt;') + '\n')
               print('Gemini OK: titulo e descricao recebidos. Veja Summary.')
           try:

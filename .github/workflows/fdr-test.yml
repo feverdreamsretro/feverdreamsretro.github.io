@@ -8,9 +8,45 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Testar Behold e Gemini (uma fotografia)
+      - name: Testar Behold separadamente
         env:
           BEHOLD_FEED_URL: ${{ secrets.BEHOLD_FEED_URL }}
+        shell: bash
+        run: |
+          python - <<'PYCODE'
+          import os, json, urllib.request, urllib.error, hashlib
+          from urllib.parse import urlsplit
+          url = os.environ.get('BEHOLD_FEED_URL', '').strip()
+          u = urlsplit(url)
+          if u.scheme != 'https' or u.netloc != 'feeds.behold.so' or hashlib.sha256(u.path.encode()).hexdigest() != 'c4e4c5cc8f2f6012055d020a3e1f8b97235721e438dd28688bb15d2cdaf9936a' or u.query or u.fragment:
+              print('ERRO: secret Behold nao corresponde ao endereco original. Copie novamente a URL do painel, sem parametros.')
+              raise SystemExit(1)
+          print('Endereco do secret confere com o feed esperado.')
+          req = urllib.request.Request(url, headers={'Accept':'application/json', 'User-Agent':'Fever-Dreams-Retro-Integration/1.0'})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  data = json.loads(r.read(5000001))
+                  print('Behold HTTP', r.status)
+              if data.get('username','').lstrip('@').lower() != 'fever.dreams.retro':
+                  raise ValueError('Conta inesperada')
+              print('Behold OK:', len(data['posts']), 'publicacoes.')
+          except urllib.error.HTTPError as e:
+              print('Behold HTTP', e.code)
+              raw = e.read(16384).decode('utf-8','replace').lower()
+              if e.headers.get('cf-mitigated','').lower() == 'challenge' or 'cf-chl-' in raw or 'attention required! | cloudflare' in raw:
+                  print('Resposta indica desafio de seguranca Cloudflare.')
+              elif 'whitelist' in raw or 'allowlist' in raw or 'not whitelisted' in raw:
+                  print('Resposta menciona restricao de dominios.')
+              else:
+                  print('Resposta nao identifica a causa com seguranca. Consultar suporte Behold.')
+              raise SystemExit(1)
+          except Exception as e:
+              print('Behold falhou:', type(e).__name__)
+              raise SystemExit(1)
+          PYCODE
+      - name: Testar Gemini com imagem sintetica
+        if: ${{ always() }}
+        env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         shell: bash
         run: |
@@ -18,6 +54,7 @@ jobs:
           import base64, json, os, urllib.request, urllib.error
           from urllib.parse import urlparse
           from pathlib import Path
+          import struct, zlib
           def fetch(stage, url, limit, headers=None, body=None):
               print(f'Iniciando: {stage}', flush=True)
               req = urllib.request.Request(url, headers=headers or {}, data=body)
@@ -47,35 +84,23 @@ jobs:
                   raise ValueError('Resposta acima do limite de tamanho')
               return data
           def test():
-              feed_url = os.environ.get('BEHOLD_FEED_URL', '').strip()
               key = os.environ.get('GEMINI_API_KEY', '').strip()
-              if not key or not feed_url:
-                  raise ValueError('Falta GEMINI_API_KEY ou BEHOLD_FEED_URL nos Secrets')
-              u = urlparse(feed_url)
-              if u.scheme != 'https' or u.hostname != 'feeds.behold.so':
-                  raise ValueError('Endereco Behold invalido')
-              print('Secrets presentes (valores protegidos).', flush=True)
-              feed = json.loads(fetch('Behold feed JSON', feed_url, 5_000_000, {'Accept':'application/json'}))
-              if feed.get('username', '').lstrip('@').lower() != 'fever.dreams.retro':
-                  raise ValueError('Conta inesperada no feed')
-              photos = []
-              for post in feed['posts']:
-                  if post.get('mediaType') == 'IMAGE':
-                      photos.append(post)
-                  elif post.get('mediaType') == 'CAROUSEL_ALBUM':
-                      photos.extend(c for c in post.get('children', []) if c.get('mediaType') == 'IMAGE')
-              if not photos:
-                  raise ValueError('Nenhuma fotografia no feed')
-              print(f'Behold OK: {len(feed["posts"])} publicacoes, {len(photos)} fotografias no feed.')
-              url = photos[0]['sizes']['medium']['mediaUrl']
-              host = urlparse(url)
-              if host.scheme != 'https' or not (host.hostname == 'behold.pictures' or (host.hostname or '').endswith('.behold.pictures')):
-                  raise ValueError('Dominio de imagem inesperado')
-              photo = fetch('Behold imagem 700px', url, 5_000_000, {'Accept':'image/webp,image/jpeg,image/png'})
-              if photo[:4] == b'RIFF' and photo[8:12] == b'WEBP': mime = 'image/webp'
-              elif photo[:3] == b'\xff\xd8\xff': mime = 'image/jpeg'
-              elif photo[:8] == b'\x89PNG\r\n\x1a\n': mime = 'image/png'
-              else: raise ValueError('Formato de imagem inesperado')
+              if not key:
+                  raise ValueError('Falta GEMINI_API_KEY')
+              print('Secret Gemini presente (valor protegido).', flush=True)
+              # Imagem de teste gerada localmente: ceu azul, sol amarelo, gramado verde.
+              w, h = 160, 120
+              def chunk(tag, data):
+                  return struct.pack('>I',len(data))+tag+data+struct.pack('>I',zlib.crc32(tag+data)&0xffffffff)
+              rows = bytearray()
+              for y in range(h):
+                  rows.append(0)
+                  for x in range(w):
+                      color = (65,150,220) if y < 80 else (55,150,65)
+                      if (x-120)**2 + (y-28)**2 < 16**2: color = (255,220,30)
+                      rows.extend(color)
+              photo = b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(rows))+chunk(b'IEND',b'')
+              mime = 'image/png'
               prompt = ('Describe only what is visibly present in this photograph, in English. '
                         'Return a JSON object with keys studyTitle and studyDescription. '
                         'Title: 2 to 6 words. Description: one or two factual sentences, 12 to 35 words. '
@@ -91,8 +116,7 @@ jobs:
                   raise ValueError('Resposta fora do formato esperado')
               # Plain summary, never execute model output or expose credentials.
               with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a', encoding='utf-8') as f:
-                  f.write('## Behold + Gemini: teste concluido\n\n')
-                  f.write(f'Publicacoes: {len(feed["posts"])} | Fotografias: {len(photos)}\n\n')
+                  f.write('## Gemini: teste visual independente concluido\n\n')
                   f.write('**STUDY**\n\n' + title.replace('<','&lt;') + '\n\n' + desc.replace('<','&lt;') + '\n')
               print('Gemini OK: titulo e descricao recebidos. Veja Summary.')
           try:

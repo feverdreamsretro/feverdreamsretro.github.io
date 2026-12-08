@@ -1,0 +1,48 @@
+name: FDR - Conferir novas publicacoes
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/fdr-check-feed.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare Behold feed with archive
+        env:
+          BEHOLD_FEED_URL: ${{ secrets.BEHOLD_FEED_URL }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          from urllib.parse import urlsplit
+          from pathlib import Path
+          url = os.environ['BEHOLD_FEED_URL'].strip()
+          u = urlsplit(url)
+          if u.scheme != 'https' or u.netloc != 'feeds.behold.so':
+              raise SystemExit('Unexpected feed URL')
+          req = urllib.request.Request(url, headers={'Accept':'application/json','User-Agent':'Fever-Dreams-Retro-Integration/1.0'})
+          with urllib.request.urlopen(req, timeout=30) as response:
+              feed = json.loads(response.read(5000001))
+          if feed.get('username','').lstrip('@').lower() != 'fever.dreams.retro':
+              raise SystemExit('Unexpected account')
+          archive = json.loads(Path('archive.json').read_text())
+          known = {str(w['id']) for w in archive}
+          print('Posts in feed:', len(feed['posts']))
+          new = 0
+          for p in feed['posts']:
+              kind = p.get('mediaType','').upper()
+              children = p.get('children') or []
+              if isinstance(children, dict):
+                  children = children.get('data', [])
+              photos = [p] if kind == 'IMAGE' else [c for c in children if c.get('mediaType','').upper() == 'IMAGE'] if kind in ('CAROUSEL_ALBUM','CAROUSEL') else []
+              pending = sum(str(c.get('id')) not in known for c in photos)
+              new += pending
+              print('Post date:', p.get('timestamp'), '| new photos:', pending)
+          print('Total photos not in archive:', new)
+          PY

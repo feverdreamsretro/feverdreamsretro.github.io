@@ -1,0 +1,43 @@
+{
+  "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+  "collections": [
+    {
+      "id": "weight",
+      "n": "01",
+      "title": "The Weight of Yesterday",
+      "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "ids": [
+        "18118869689275627",
+        "18012231431990587",
+        "18121732088104012",
+        "18043947473647951"
+      ],
+      "cover": "18012231431990587"
+    },
+    {
+      "id": "water",
+      "n": "02",
+      "title": "Where Water Keeps Time",
+      "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "ids": [
+        "18119696171117299",
+        "18123185890785938",
+        "18108354884018647"
+      ],
+      "cover": "18108354884018647"
+    },
+    {
+      "id": "elsewhere",
+      "n": "03",
+      "title": "The Ordinary Elsewhere",
+      "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "ids": [
+        "18067733360800308",
+        "18134448091840915",
+        "18036384686681575"
+      ],
+      "cover": "18036384686681575"
+    }
+  ],
+  "opening": "18118869689275627"
+}

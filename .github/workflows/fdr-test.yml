@@ -1,4 +1,4 @@
-name: FDR - Teste de integracao real
+name: FDR - Teste de integracao real V5
 on:
   workflow_dispatch:
 permissions:
@@ -91,16 +91,35 @@ jobs:
               feed = json.loads(Path(os.environ['RUNNER_TEMP'], 'fdr-feed.json').read_text(encoding='utf-8'))
               candidates = []
               for post in feed['posts']:
-                  if post.get('mediaType') == 'IMAGE':
+                  kind = str(post.get('mediaType', '')).upper()
+                  print('Tipo de publicacao:', kind if kind in {'IMAGE','CAROUSEL_ALBUM','VIDEO','REELS','CAROUSEL'} else 'outro', flush=True)
+                  if kind == 'IMAGE':
                       candidates.append(post)
-                  elif post.get('mediaType') == 'CAROUSEL_ALBUM':
-                      candidates.extend(c for c in post.get('children', []) if c.get('mediaType') == 'IMAGE')
+                  elif kind in {'CAROUSEL_ALBUM','CAROUSEL'}:
+                      children = post.get('children') or []
+                      if isinstance(children, dict):
+                          children = children.get('data', [])
+                      candidates.extend(c for c in children if isinstance(c, dict) and str(c.get('mediaType','')).upper() == 'IMAGE')
+              print('Fotografias candidatas:', len(candidates), flush=True)
               if not candidates:
                   raise ValueError('Nenhuma fotografia disponivel no feed')
-              image_url = candidates[0]['sizes']['large']['mediaUrl']
-              u = urlparse(image_url)
-              if u.scheme != 'https' or not (u.hostname or '').endswith('.behold.pictures') or u.username or u.password:
-                  raise ValueError('Endereco de imagem inesperado')
+              image_url = None
+              for candidate in candidates:
+                  sizes = candidate.get('sizes') or {}
+                  for size in ('large', 'medium', 'small'):
+                      item = sizes.get(size) or {}
+                      url = item.get('mediaUrl') or ''
+                      u = urlparse(url)
+                      host = (u.hostname or '').lower()
+                      allowed = host == 'behold.pictures' or host.endswith('.behold.pictures')
+                      print('Candidato:', size, 'host:', host if allowed else '(ausente ou nao autorizado)', flush=True)
+                      if u.scheme == 'https' and allowed and not u.username and not u.password and u.port in (None,443):
+                          image_url = url
+                          break
+                  if image_url:
+                      break
+              if not image_url:
+                  raise ValueError('Nenhuma URL de imagem otimizada Behold autorizada')
               photo = fetch('Fotografia Behold', image_url, 10_000_000, {'Accept':'image/webp,image/jpeg,image/png','User-Agent':'Fever-Dreams-Retro-Integration/1.0'})
               if photo[:4] == b'RIFF' and photo[8:12] == b'WEBP': mime = 'image/webp'
               elif photo.startswith(b'\xff\xd8\xff'): mime = 'image/jpeg'
@@ -132,5 +151,7 @@ jobs:
               raise SystemExit(1)
           except Exception as e:
               print(f'Teste interrompido: {type(e).__name__}. Verifique a etapa anterior.', flush=True)
+              if isinstance(e, ValueError) and str(e) in {'Nenhuma URL de imagem otimizada Behold autorizada','Nenhuma fotografia disponivel no feed','Formato de imagem inesperado','Resposta fora do formato esperado'}:
+                  print(str(e), flush=True)
               raise SystemExit(1)
           PY

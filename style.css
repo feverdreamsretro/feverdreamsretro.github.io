@@ -170,3 +170,21 @@ body>header{padding-bottom:0;}
 #collection-list .study-quote blockquote{margin:0;font:italic clamp(17px,1.8vw,24px)/1.4 var(--serif);color:var(--muted);white-space:pre-line;}
 #collection-list .study-quote figcaption{display:grid;gap:4px;font:11px/1.6 var(--mono);color:var(--muted);text-transform:none;}
 #collection-list .study-quote a{color:inherit;width:fit-content;text-decoration:underline;text-underline-offset:4px;}
+
+/* Literary caption rails: quote, author and source follow each study's text alignment. */
+#collection-list .collection-entry:nth-child(n) .study-quote{
+ width:100%;max-width:420px;min-width:0;margin-inline: auto 0;
+ text-align:right;
+}
+#collection-list .collection-entry:nth-child(n) .study-quote figcaption{
+ min-width:0;justify-items:end;justify-content:stretch;text-align:inherit;
+}
+#collection-list .study-quote figcaption a{max-width:100%;overflow-wrap:anywhere;}
+#collection-list .collection-entry:nth-child(even) .study-quote{
+ margin-inline:0 auto;text-align:left;
+}
+#collection-list .collection-entry:nth-child(even) .study-quote figcaption{justify-items:start;}
+@media(max-width:700px){
+ #collection-list .collection-entry:nth-child(n) .study-quote{margin-inline:0 auto;text-align:left;}
+ #collection-list .collection-entry:nth-child(n) .study-quote figcaption{justify-items:start;}
+}

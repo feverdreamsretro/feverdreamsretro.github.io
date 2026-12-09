@@ -65,6 +65,59 @@
           "anchorQuote": "The landscape with the quiet of the sky"
         }
       }
+    ],
+    "18083076920418545": [
+      {
+        "text": "They swept proudly past, glittering in the morning sun in all the pride and splendor of war.",
+        "author": "William Howard Russell",
+        "work": "The Charge of the Light Brigade",
+        "year": "1854",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/16316666",
+        "approved": true
+      },
+      {
+        "text": "such, perhaps, As may have had no trivial influence On that best portion of a good man's life;",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true,
+        "verification": {
+          "revision": 13392282,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The landscape with the quiet of the sky"
+        }
+      }
+    ],
+    "17917133331481261": [
+      {
+        "text": "These windows were of stained glass whose color varied in accordance with the prevailing hue of the decorations of the chamber into which it opened.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The fourth was furnished and lighted with orange—the fifth with white—the sixth with violet."
+        }
+      }
+    ],
+    "18133326124874604": [
+      {
+        "text": "There were sharp pains, and sudden dizziness, and then profuse bleeding at the pores, with dissolution.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The fourth was furnished and lighted with orange—the fifth with white—the sixth with violet."
+        }
+      }
     ]
   },
   "attempts": {
@@ -78,6 +131,18 @@
     },
     "18480153421188132": {
       "at": 1796803054,
+      "status": "published_fallback"
+    },
+    "18083076920418545": {
+      "at": 1796824167,
+      "status": "published_fallback"
+    },
+    "17917133331481261": {
+      "at": 1796824167,
+      "status": "published_fallback"
+    },
+    "18133326124874604": {
+      "at": 1796824167,
       "status": "published_fallback"
     }
   }

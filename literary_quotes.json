@@ -1,4 +1,84 @@
 {
-  "quotes": {},
-  "attempts": {}
+  "quotes": {
+    "17911749555600487": [
+      {
+        "text": "The landscape with the quiet of the sky",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true
+      },
+      {
+        "text": "The fourth was furnished and lighted with orange—the fifth with white—the sixth with violet.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "through the green to the orange—through this again to the white"
+        }
+      }
+    ],
+    "18021999872960505": [
+      {
+        "text": "Its Sybilic splendor is beaming With Hope and in Beauty to-night",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "18480153421188132": [
+      {
+        "text": "Nor less, I trust, To them I may have owed another gift, Of aspect more sublime;",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true,
+        "verification": {
+          "revision": 13392282,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The landscape with the quiet of the sky"
+        }
+      }
+    ]
+  },
+  "attempts": {
+    "17911749555600487": {
+      "at": 1796803054,
+      "status": "published_fallback"
+    },
+    "18021999872960505": {
+      "at": 1796803054,
+      "status": "published"
+    },
+    "18480153421188132": {
+      "at": 1796803054,
+      "status": "published_fallback"
+    }
+  }
 }

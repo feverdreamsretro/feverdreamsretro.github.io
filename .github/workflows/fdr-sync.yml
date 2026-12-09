@@ -78,6 +78,11 @@ jobs:
           python -m py_compile literary_auto.py enrich_quotes.py
           python literary_auto.py --self-test
           python literary_auto.py --limit 2
+      - name: Test literary pools and browser script
+        run: |
+          python -m py_compile literary_pool.py literary_auto.py enrich_quotes.py build_data.py
+          python literary_pool.py
+          node --check script.js
       - name: Validate archive and regenerate site data
         run: |
           python - <<'PY'

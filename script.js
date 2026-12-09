@@ -18,10 +18,18 @@ function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.classNam
 function image(w,small=false){const im=node('img');im.src=small?w.thumb:w.full;im.alt=w.alt||'Photograph by Fever Dreams Retro';im.width=w.width;im.height=w.height;im.loading='lazy';im.decoding='async';return im;}
 function photo(w,scope,small=false){const a=node('a','photo');a.href='#work-'+code(w);a.dataset.work=w.id;a.dataset.scope=scope;a.setAttribute('aria-label','View photograph FDR '+code(w));a.append(image(w,small));return a;}
 // Singular is a literary gallery: only studies with a verified quotation enter.
-function hasLiteraryQuote(w){
- const q=w.literaryQuote;
- try{const url=new URL(q?.url);return !!(w.studyTitle?.trim()&&q?.approved===true&&q.text?.trim()&&q.author&&q.work&&q.year&&url.protocol==='https:'&&url.hostname==='en.wikisource.org');}catch{return false;}
+function literaryOptions(w){
+ const seen=new Set(), texts=new Set();
+ const options=[w.literaryQuote,...(Array.isArray(w.literaryQuotes)?w.literaryQuotes:[])];
+ return options.filter(q=>{
+  try{
+   const url=new URL(q?.url), author=q.author.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,''), text=q.text.trim();
+   if(q.approved!==true||!author||!text||!q.work||!q.year||url.protocol!=='https:'||url.host!=='en.wikisource.org'||seen.has(author)||texts.has(text))return false;
+   seen.add(author);texts.add(text);return true;
+  }catch{return false;}
+ }).slice(0,5);
 }
+function hasLiteraryQuote(w){return !!(w.studyTitle?.trim()&&literaryOptions(w).length);}
 const candidates=archive.filter(hasLiteraryQuote);
 for(let i=candidates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]];}
 const studies=candidates.slice(0,4);
@@ -30,7 +38,8 @@ for(const w of studies){
  a.classList.add('collection-cover');
  const copy=node('div','collection-copy'),h=node('h3','',w.studyTitle);
  copy.append(node('span','catalog-label','STUDY'),h);
- const q=w.literaryQuote;
+ const options=literaryOptions(w);
+ const q=options[Math.floor(Math.random()*options.length)];
  let source;
  try{source=new URL(q?.url);}catch{}
  if(q?.approved===true&&q.text&&q.author&&q.work&&q.year&&source?.protocol==='https:'&&source.hostname==='en.wikisource.org'){

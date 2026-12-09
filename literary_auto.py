@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from functools import lru_cache
 from enrich_quotes import suggest, source, choose, wiki, AGENT, clean
+from literary_pool import pool, author_key, TARGET
 
 STATE=Path('literary_quotes.json')
 CUTOFF=1926
@@ -175,64 +176,87 @@ def main():
     p.add_argument('--limit',type=int,default=2)
     p.add_argument('--self-test',action='store_true')
     a=p.parse_args()
-    if a.self_test: self_test(); return
+    if a.self_test:
+        self_test()
+        from literary_pool import self_test as test_pool
+        test_pool()
+        return
     if not 1<=a.limit<=3: raise SystemExit('Limit must be 1–3')
     archive=json.loads(Path('archive.json').read_text(encoding='utf-8'))
     s=read_state()
     now=int(time.time())
-    used={q['text'] for q in s['quotes'].values()}|{w['literaryQuote']['text'] for w in archive if w.get('literaryQuote',{}).get('text')}
-    pending=[w for w in archive if w.get('studyDescription') and not w.get('literaryQuote') and str(w['id']) not in s['quotes']]
-    pending=[w for w in pending if now-int(s['attempts'].get(str(w['id']),{}).get('at',0))>=(0 if int(w['code'])>171 else 7*86400)]
-    pending.sort(key=lambda w:(int(s['attempts'].get(str(w['id']),{}).get('at',0)),-int(w['code'])))
-    # Process every newly imported photo first; retry unquoted recent imports before old backlog.
+    pools={str(w['id']):pool(w,s['quotes'].get(str(w['id']))) for w in archive}
+    reviewed=[q for options in pools.values() for q in options]
+    used={q['text'] for q in reviewed}
     import subprocess
     old=json.loads(subprocess.check_output(['git','show','HEAD:archive.json']))
     old_ids={str(w['id']) for w in old}
-    new=[w for w in archive if str(w['id']) not in old_ids and not w.get('literaryQuote') and str(w['id']) not in s['quotes']]
-    recent=[w for w in pending if int(w['code'])>171 and str(w['id']) in old_ids]
-    backlog=[w for w in pending if int(w['code'])<=171]
-    # Max 12 imported by sync_behold; additional backlog is bounded.
-    queue=new+recent[:a.limit]+backlog[:a.limit]
-    reviewed=[w['literaryQuote'] for w in archive if w.get('literaryQuote',{}).get('approved') is True]
-    # Only pre-existing reviewed editions are used as fallback, not model-generated metadata.
-    count=0
+    def options(w): return pools[str(w['id'])]
+    def last(w): return int(s['attempts'].get(str(w['id']),{}).get('at',0))
+    eligible=[w for w in archive if w.get('studyDescription') and len(options(w))<TARGET]
+    new=[w for w in eligible if str(w['id']) not in old_ids and not options(w)]
+    recent=sorted([w for w in eligible if str(w['id']) in old_ids and not options(w) and int(w['code'])>171],key=lambda w:(last(w),-int(w['code'])))
+    backlog=sorted([w for w in eligible if not options(w) and int(w['code'])<=171 and now-last(w)>=7*86400],key=lambda w:(last(w),-int(w['code'])))
+    # Reserve one rotation for already visible studies. Once a photograph has
+    # a quote, add one different author per later run, never replacing its pool.
+    variants=sorted([w for w in eligible if options(w) and now-last(w)>=5*3600],key=lambda w:(len(options(w)),last(w),-int(w['code'])))
+    queue=new+recent[:a.limit]+variants[:1]+backlog[:a.limit]
+    seen=set(); count=0
     deadline=time.monotonic()+300
     for w in queue:
         if time.monotonic()>deadline:
-            print('Literary time budget reached; remaining photos stay in Index',flush=True)
+            print('Literary time budget reached; remaining work stays queued',flush=True)
             break
-        ident=str(w['id']); status='no_verified_match'
+        ident=str(w['id'])
+        if ident in seen: continue
+        seen.add(ident)
+        current=options(w)
+        excluded=[q['author'] for q in current]
+        blocked={author_key(name) for name in excluded}
+        approved=None
+        status='no_verified_match'
         try:
             sources=[]
-            # Leave time for additional new photos; fallback does not require Gemini.
-            for title in (suggest(w) if time.monotonic()<deadline-120 else []):
+            for title in (suggest(w,excluded) if time.monotonic()<deadline-120 else []):
+                if time.monotonic()>deadline-60: break
                 try:
                     item=source(title)
-                    if item and item['revision'] not in {x['revision'] for x in sources}: sources.append(item)
+                    if item and item['revision'] not in {x['revision'] for x in sources} and not any(author_key(name) in blocked for name in item['authors']):
+                        sources.append(item)
                 except Exception as e:
                     print('Source skipped:',type(e).__name__,flush=True)
-            q=choose(w,sources,used) if sources else None
-            if q:
-                approved=prove(q)
-                if approved:
-                    s['quotes'][ident]=approved; used.add(q['text']); count+=1; status='published'
-                else: status='metadata_incomplete'
+            # Try another source when the best literary choice lacks evidence.
+            while sources and time.monotonic()<deadline-30:
+                q=choose(w,sources,used)
+                if not q: break
+                candidate=prove(q)
+                if candidate and author_key(candidate['author']) not in blocked:
+                    approved=candidate
+                    status='published'
+                    break
+                status='metadata_incomplete'
+                sources=[x for x in sources if x['revision']!=q['revision']]
         except Exception as e:
             status='temporary_error'
             print('Literary attempt failed:',type(e).__name__,flush=True)
-        if status!='published':
+        if not approved:
             try:
-                approved=fallback(w,reviewed,used)
-                if approved:
-                    s['quotes'][ident]=approved
-                    used.add(approved['text'])
-                    count+=1
-                    status='published_fallback'
+                approved=fallback(w,[q for q in reviewed if author_key(q['author']) not in blocked],used)
+                if approved: status='published_fallback'
             except Exception as e:
                 print('Literary fallback failed:',type(e).__name__,flush=True)
+        if approved:
+            merged=pool(w,current+[approved])
+            if len(merged)>len(current):
+                s['quotes'][ident]=merged
+                pools[ident]=merged
+                used.add(approved['text'])
+                reviewed.append(approved)
+                count+=1
+            else: status='duplicate_rejected'
         s['attempts'][ident]={'at':now,'status':status}
         save_state(s)
-        print('Literary FDR',w['code'],status,flush=True)
-    print('New verified quotes:',count,flush=True)
+        print('Literary FDR',w['code'],status,'options:',len(pools[ident]),flush=True)
+    print('New verified quotes:',count,'complete five-author pools:',sum(len(v)==TARGET for v in pools.values()),flush=True)
 
 if __name__=='__main__': main()

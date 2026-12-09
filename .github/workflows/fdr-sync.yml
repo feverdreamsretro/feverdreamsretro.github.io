@@ -1,0 +1,126 @@
+name: FDR - Sincronizar acervo e publicar
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      import_photos:
+        description: 'Importar novas fotografias do Behold antes de publicar'
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: fdr-archive-pages
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install image processor
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos)
+        run: python -m pip install 'Pillow>=11.3,<13'
+      - name: Test import locally without network or credentials
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos)
+        run: |
+          python - <<'PY'
+          import io, json, tempfile
+          from pathlib import Path
+          from PIL import Image
+          from sync_behold import sync
+          with tempfile.TemporaryDirectory() as d:
+              root = Path(d)
+              old = {'id':'12345','code':1}
+              (root/'archive.json').write_text(json.dumps([old]))
+              image = io.BytesIO()
+              Image.new('RGB',(1600,900),(80,90,100)).save(image,'PNG')
+              post = {'id':'12346','mediaType':'IMAGE','timestamp':'2026-01-01T00:00:00Z','sizes':{'large':{'mediaUrl':'https://behold.pictures/test.webp'}}}
+              feed = {'username':'fever.dreams.retro','posts':[post,dict(post,id='12345')]}
+              def describe(im):
+                  assert im.size == (1000,562) or im.size == (1000,563)
+                  return 'Synthetic Test', 'A rectangular test image contains a single flat color across its entire surface.'
+              opts = {'root':root,'downloader':lambda url:image.getvalue(),'describer':describe,'apply':True}
+              assert sync(feed,**opts)==1
+              records=json.loads((root/'archive.json').read_text())
+              assert len(records)==2 and records[1]==old
+              for key,maxsize in [('full',1000),('thumb',400)]:
+                  with Image.open(root/records[0][key]) as im:
+                      assert max(im.size)<=maxsize and im.format=='JPEG'
+              assert sync(feed,**opts)==0
+              print('Synthetic import and duplicate protection OK')
+          PY
+      - name: Import new photographs
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos)
+        env:
+          BEHOLD_FEED_URL: ${{ secrets.BEHOLD_FEED_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python sync_behold.py --apply
+      - name: Validate archive and regenerate site data
+        run: |
+          python - <<'PY'
+          import json, re, subprocess
+          from pathlib import Path
+          archive = json.loads(Path('archive.json').read_text())
+          old = json.loads(subprocess.check_output(['git','show','HEAD:archive.json']))
+          ids = {str(w['id']):w for w in archive}
+          assert len(ids)==len(archive)
+          assert len({w['code'] for w in archive})==len(archive)
+          assert all(ids.get(str(w['id']))==w for w in old), 'Existing photographs must not change'
+          for w in archive:
+              ident = str(w['id'])
+              assert re.fullmatch(r'[0-9]{5,30}',ident)
+              assert w['full']==f'photographs/full/{ident}.jpg'
+              assert w['thumb']==f'photographs/thumbnails/{ident}.jpg'
+              assert all(Path(w[k]).is_file() for k in ('full','thumb'))
+              assert w['studyTitle'].strip() and w['studyDescription'].strip()
+          changed = subprocess.check_output(['git','diff','--name-only','--','photographs'],text=True).strip()
+          assert not changed, 'Existing tracked image files must not change'
+          print(f'Archive validated: {len(archive)} photographs; {len(archive)-len(old)} new')
+          PY
+          python build_data.py
+      - name: Save newly imported photographs to main
+        run: |
+          git add -- archive.json data.js photographs/
+          if git diff --cached --quiet; then
+            echo 'No archive changes'
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Update Fever Dreams Retro photo archive'
+            git push origin HEAD:main
+          fi
+      - name: Prepare static site without scripts or credentials
+        run: |
+          mkdir -p _site
+          cp index.html style.css script.js data.js _site/
+          cp -r photographs _site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v4
+        id: deployment

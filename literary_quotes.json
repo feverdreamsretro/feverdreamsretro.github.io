@@ -118,6 +118,59 @@
           "anchorQuote": "The fourth was furnished and lighted with orange—the fifth with white—the sixth with violet."
         }
       }
+    ],
+    "18172170076466267": [
+      {
+        "text": "These plots of cottage-ground, these orchard-tufts, Which, at this season, with their unripe fruits, Among the woods and copses lose themselves",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true
+      },
+      {
+        "text": "Here once, through an alley Titanic, Of cypress, I roamed with my Soul— Of cypress, with Psyche, my Soul.",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Its Sybilic splendor is beaming With Hope and in Beauty to-night"
+        }
+      }
+    ],
+    "18136455931741820": [
+      {
+        "text": "That at the eastern extremity was hung, for example in blue—and vividly blue were its windows.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The fourth was furnished and lighted with orange—the fifth with white—the sixth with violet."
+        }
+      }
+    ],
+    "18111852905316551": [
+      {
+        "text": "but the figure in question had out-Heroded Herod, and gone beyond the bounds of even the prince's indefinite decorum.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The fourth was furnished and lighted with orange—the fifth with white—the sixth with violet."
+        }
+      }
     ]
   },
   "attempts": {
@@ -143,6 +196,18 @@
     },
     "18133326124874604": {
       "at": 1796824167,
+      "status": "published_fallback"
+    },
+    "18172170076466267": {
+      "at": 1796843601,
+      "status": "published_fallback"
+    },
+    "18136455931741820": {
+      "at": 1796843601,
+      "status": "published_fallback"
+    },
+    "18111852905316551": {
+      "at": 1796843601,
       "status": "published_fallback"
     }
   }

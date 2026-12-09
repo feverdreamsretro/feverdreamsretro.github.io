@@ -11,7 +11,15 @@
     "title": "",
     "alt": "Photograph by Fever Dreams Retro",
     "studyTitle": "Hillside Chapel",
-    "studyDescription": "A small white chapel stands in front of dark hills beneath a cloudy sky."
+    "studyDescription": "A small white chapel stands in front of dark hills beneath a cloudy sky.",
+    "literaryQuote": {
+      "text": "The landscape with the quiet of the sky",
+      "author": "William Wordsworth",
+      "work": "Lines written a few miles above Tintern Abbey",
+      "year": "1798",
+      "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+      "approved": true
+    }
   },
   {
     "id": "18021999872960505",
@@ -249,7 +257,15 @@
     "title": "",
     "alt": "Photograph by Fever Dreams Retro",
     "studyTitle": "Stadium Crowd",
-    "studyDescription": "Packed stadium stands surround a portion of a football pitch."
+    "studyDescription": "Packed stadium stands surround a portion of a football pitch.",
+    "literaryQuote": {
+      "text": "They swept proudly past, glittering in the morning sun in all the pride and splendor of war.",
+      "author": "William Howard Russell",
+      "work": "The Charge of the Light Brigade",
+      "year": "1854",
+      "url": "https://en.wikisource.org/wiki/Special:PermanentLink/16316666",
+      "approved": true
+    }
   },
   {
     "id": "18041274239908970",
@@ -487,7 +503,15 @@
     "title": "",
     "alt": "Photograph by Fever Dreams Retro",
     "studyTitle": "Historic Buildings",
-    "studyDescription": "Ornate buildings surround a garden seen through bare branches."
+    "studyDescription": "Ornate buildings surround a garden seen through bare branches.",
+    "literaryQuote": {
+      "text": "These plots of cottage-ground, these orchard-tufts, Which, at this season, with their unripe fruits, Among the woods and copses lose themselves",
+      "author": "William Wordsworth",
+      "work": "Lines written a few miles above Tintern Abbey",
+      "year": "1798",
+      "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+      "approved": true
+    }
   },
   {
     "id": "18109031438010351",
@@ -725,7 +749,15 @@
     "title": "",
     "alt": "Photograph by Fever Dreams Retro",
     "studyTitle": "Red Ramp",
-    "studyDescription": "A large red sloping structure crosses a spacious hall beneath a white ceiling."
+    "studyDescription": "A large red sloping structure crosses a spacious hall beneath a white ceiling.",
+    "literaryQuote": {
+      "text": "through the green to the orange—through this again to the white",
+      "author": "Edgar Allan Poe",
+      "work": "The Masque of the Red Death",
+      "year": "1842",
+      "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+      "approved": true
+    }
   },
   {
     "id": "17983816692137483",

@@ -20,7 +20,10 @@ function photo(w,scope,small=false){const a=node('a','photo');a.href='#work-'+co
 // Draw four distinct described photographs once on page load. No timer or route redraw.
 const candidates=archive.filter(w=>w.studyTitle?.trim()&&w.studyDescription?.trim());
 for(let i=candidates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]];}
+// During the literary pilot, ensure at least one approved study is visible.
 const studies=candidates.slice(0,4);
+const featured=candidates.find(w=>w.literaryQuote?.approved===true);
+if(featured&&!studies.some(w=>w.literaryQuote?.approved===true)&&studies.length===4){studies[Math.floor(Math.random()*studies.length)]=featured;}
 for(const w of studies){
  const article=node('article','collection-entry'),a=photo(w,'singular');
  a.classList.add('collection-cover');

@@ -164,3 +164,9 @@ body>header{padding-bottom:0;}
 /* V09.7: four individual studies, preserving alternating editorial alignment. */
 #collections .sectionhead{margin-bottom:clamp(40px,7vh,85px);}
 #collection-list .collection-entry .collection-cover.photo:hover{opacity:1;}
+
+/* Literary studies: published only after source review. */
+#collection-list .study-quote{margin:0;max-width:420px;display:grid;gap:15px;}
+#collection-list .study-quote blockquote{margin:0;font:italic clamp(17px,1.8vw,24px)/1.4 var(--serif);color:var(--muted);white-space:pre-line;}
+#collection-list .study-quote figcaption{display:grid;gap:4px;font:11px/1.6 var(--mono);color:var(--muted);text-transform:none;}
+#collection-list .study-quote a{color:inherit;width:fit-content;text-decoration:underline;text-underline-offset:4px;}

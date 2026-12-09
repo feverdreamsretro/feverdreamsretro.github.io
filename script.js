@@ -25,7 +25,16 @@ for(const w of studies){
  const article=node('article','collection-entry'),a=photo(w,'singular');
  a.classList.add('collection-cover');
  const copy=node('div','collection-copy'),h=node('h3','',w.studyTitle);
- copy.append(node('span','catalog-label','STUDY'),h,node('p','',w.studyDescription));
+ copy.append(node('span','catalog-label','STUDY'),h);
+ const q=w.literaryQuote;
+ let source;
+ try{source=new URL(q?.url);}catch{}
+ if(q?.approved===true&&q.text&&q.author&&q.work&&q.year&&source?.protocol==='https:'&&source.hostname==='en.wikisource.org'){
+  const f=node('figure','study-quote'), quote=node('blockquote','',q.text), cap=node('figcaption'), link=node('a','quiet-link',q.work);
+  link.href=source.href;link.target='_blank';link.rel='noopener noreferrer';
+  cap.append(node('span','quote-author',q.author+' · '+q.year),link);
+  f.append(quote,cap);copy.append(f);
+ }else{copy.append(node('p','',w.studyDescription));}
  article.append(a,copy);list.append(article);
 }
 for(const w of archive){const f=node('figure');f.append(photo(w,'archive',true));tiles.append(f);}

@@ -17,13 +17,14 @@ const code=w=>String(w.code).padStart(3,'0');
 function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
 function image(w,small=false){const im=node('img');im.src=small?w.thumb:w.full;im.alt=w.alt||'Photograph by Fever Dreams Retro';im.width=w.width;im.height=w.height;im.loading='lazy';im.decoding='async';return im;}
 function photo(w,scope,small=false){const a=node('a','photo');a.href='#work-'+code(w);a.dataset.work=w.id;a.dataset.scope=scope;a.setAttribute('aria-label','View photograph FDR '+code(w));a.append(image(w,small));return a;}
-// Draw four distinct described photographs once on page load. No timer or route redraw.
-const candidates=archive.filter(w=>w.studyTitle?.trim()&&w.studyDescription?.trim());
+// Singular is a literary gallery: only studies with a verified quotation enter.
+function hasLiteraryQuote(w){
+ const q=w.literaryQuote;
+ try{const url=new URL(q?.url);return !!(w.studyTitle?.trim()&&q?.approved===true&&q.text?.trim()&&q.author&&q.work&&q.year&&url.protocol==='https:'&&url.hostname==='en.wikisource.org');}catch{return false;}
+}
+const candidates=archive.filter(hasLiteraryQuote);
 for(let i=candidates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]];}
-// During the literary pilot, ensure at least one approved study is visible.
 const studies=candidates.slice(0,4);
-const featured=candidates.find(w=>w.literaryQuote?.approved===true);
-if(featured&&!studies.some(w=>w.literaryQuote?.approved===true)&&studies.length===4){studies[Math.floor(Math.random()*studies.length)]=featured;}
 for(const w of studies){
  const article=node('article','collection-entry'),a=photo(w,'singular');
  a.classList.add('collection-cover');
@@ -37,7 +38,7 @@ for(const w of studies){
   link.href=source.href;link.target='_blank';link.rel='noopener noreferrer';
   cap.append(node('span','quote-author',q.author+' · '+q.year),link);
   f.append(quote,cap);copy.append(f);
- }else{copy.append(node('p','',w.studyDescription));}
+ }
  article.append(a,copy);list.append(article);
 }
 for(const w of archive){const f=node('figure');f.append(photo(w,'archive',true));tiles.append(f);}

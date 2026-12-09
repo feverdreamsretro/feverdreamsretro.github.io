@@ -119,6 +119,57 @@ def self_test():
     with mock.patch(__name__+'.entity',return_value=None): assert prove(q) is None
     print('Literary metadata checks passed',flush=True)
 
+
+@lru_cache(maxsize=32)
+def verified_edition(rev):
+    # Fetch the exact previously reviewed revision, never a guessed text or new edition.
+    from bs4 import BeautifulSoup
+    p=wiki(action='parse',oldid=rev,prop='text|revid')['parse']
+    if p.get('revid')!=rev: return []
+    soup=BeautifulSoup(p['text'],'html.parser')
+    for el in soup.select('table, .ws-header, #headerContainer, #headercontainer, .header-container, .licenseContainer, .ws-license, .mw-editsection, .reference, .references, .reflist, .noprint, .navbox, .toc, .pagenum, script, style, sup, .sister-projects'):
+        if el.parent: el.decompose()
+    return [clean(el.get_text(' ',strip=True).replace('\u200b','').replace('\ufeff',''))
+            for el in soup.select('p, .poem') if not (el.name=='p' and el.find_parent(class_='poem'))]
+
+def fallback(work, reviewed, used):
+    # Reuse source metadata only, not the previously assigned quotation.
+    # The existing reviewed excerpt must occur in the same pinned revision.
+    candidates=[]
+    seen=set()
+    for q in reviewed:
+        m=re.fullmatch(r'https://en\.wikisource\.org/wiki/Special:PermanentLink/([0-9]+)',q.get('url',''))
+        if q.get('approved') is not True or not m or not all(q.get(k) for k in ('text','author','work','year')): continue
+        rev=int(m[1])
+        if rev in seen: continue
+        seen.add(rev)
+        try:
+            blocks=verified_edition(rev)
+        except Exception as e:
+            print('Reviewed edition unavailable:',type(e).__name__,flush=True)
+            continue
+        if not any(clean(q['text']) in block for block in blocks): continue
+        # Choose complete sentences or clauses; exact substring, never generated prose.
+        for block in blocks:
+            for sentence in re.split(r'(?<=[.!?;])\s+',block):
+                excerpt=clean(sentence)
+                if not 8<=len(excerpt.split())<=25 or excerpt in used or excerpt==q['text']: continue
+                if not re.search(r'[.!?;]["”’\']?\Z',excerpt): continue
+                if not re.search(r'[A-Za-z]',excerpt): continue
+                candidates.append((q,excerpt,rev))
+    if not candidates: return None
+    # Rank broad thematic overlap, allowing a distant association when overlap is zero.
+    stop={'the','and','with','that','from','this','their','there','have','into','upon','were','stands','seen','view','beside','above','beneath'}
+    keywords=set(re.findall(r'[a-z]{4,}',(work.get('studyTitle','')+' '+work.get('studyDescription','')).lower()))-stop
+    def rank(item):
+        q,excerpt,rev=item
+        words=set(re.findall(r'[a-z]{4,}',excerpt.lower()))-stop
+        return (len(keywords&words),-abs(len(excerpt.split())-16))
+    q,excerpt,rev=max(candidates,key=rank)
+    return {'text':excerpt,'author':q['author'],'work':q['work'],'year':q['year'],'url':q['url'],'approved':True,
+            'verification':{'revision':rev,'method':'exact excerpt from previously reviewed edition','anchorQuote':q['text']}}
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--limit',type=int,default=2)
@@ -131,14 +182,30 @@ def main():
     now=int(time.time())
     used={q['text'] for q in s['quotes'].values()}|{w['literaryQuote']['text'] for w in archive if w.get('literaryQuote',{}).get('text')}
     pending=[w for w in archive if w.get('studyDescription') and not w.get('literaryQuote') and str(w['id']) not in s['quotes']]
-    pending=[w for w in pending if now-int(s['attempts'].get(str(w['id']),{}).get('at',0))>=7*86400]
+    pending=[w for w in pending if now-int(s['attempts'].get(str(w['id']),{}).get('at',0))>=(0 if int(w['code'])>171 else 7*86400)]
     pending.sort(key=lambda w:(int(s['attempts'].get(str(w['id']),{}).get('at',0)),-int(w['code'])))
+    # Process every newly imported photo first; retry unquoted recent imports before old backlog.
+    import subprocess
+    old=json.loads(subprocess.check_output(['git','show','HEAD:archive.json']))
+    old_ids={str(w['id']) for w in old}
+    new=[w for w in archive if str(w['id']) not in old_ids and not w.get('literaryQuote') and str(w['id']) not in s['quotes']]
+    recent=[w for w in pending if int(w['code'])>171 and str(w['id']) in old_ids]
+    backlog=[w for w in pending if int(w['code'])<=171]
+    # Max 12 imported by sync_behold; additional backlog is bounded.
+    queue=new+recent[:a.limit]+backlog[:a.limit]
+    reviewed=[w['literaryQuote'] for w in archive if w.get('literaryQuote',{}).get('approved') is True]
+    # Only pre-existing reviewed editions are used as fallback, not model-generated metadata.
     count=0
-    for w in pending[:a.limit]:
+    deadline=time.monotonic()+300
+    for w in queue:
+        if time.monotonic()>deadline:
+            print('Literary time budget reached; remaining photos stay in Index',flush=True)
+            break
         ident=str(w['id']); status='no_verified_match'
         try:
             sources=[]
-            for title in suggest(w):
+            # Leave time for additional new photos; fallback does not require Gemini.
+            for title in (suggest(w) if time.monotonic()<deadline-120 else []):
                 try:
                     item=source(title)
                     if item and item['revision'] not in {x['revision'] for x in sources}: sources.append(item)
@@ -153,6 +220,16 @@ def main():
         except Exception as e:
             status='temporary_error'
             print('Literary attempt failed:',type(e).__name__,flush=True)
+        if status!='published':
+            try:
+                approved=fallback(w,reviewed,used)
+                if approved:
+                    s['quotes'][ident]=approved
+                    used.add(approved['text'])
+                    count+=1
+                    status='published_fallback'
+            except Exception as e:
+                print('Literary fallback failed:',type(e).__name__,flush=True)
         s['attempts'][ident]={'at':now,'status':status}
         save_state(s)
         print('Literary FDR',w['code'],status,flush=True)

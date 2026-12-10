@@ -242,6 +242,48 @@ def rank_patches(patches, candidates, label):
     print(f"{label}: finished comparing {count} images", flush=True)
     return best, count
 
+RECENT_MASTER_LIMIT=50
+
+def recent_confident(ranked):
+    return len(ranked)>=2 and ranked[0][0]>=.99 and ranked[0][0]-ranked[1][0]>=.05
+
+def rank_master(patches,candidates,limit=RECENT_MASTER_LIMIT,ranker=rank_patches,verify=None):
+    """Try recent originals first, expand only if a slot is not decisive.
+    Candidates must be in descending modification order. Never discard the
+    first pass when expanding, and never download an original twice to rank it.
+    """
+    from itertools import islice
+    stream=iter(candidates)
+    if limit==0:
+        best,n=ranker(patches,stream,"Master archive (complete)")
+        return best,n,"complete"
+    first,n=ranker(patches,islice(stream,limit),"Master archive (recent)")
+    if n<limit:
+        return first,n,"complete"
+    if first and all(recent_confident(x) for x in first) and (verify is None or verify(first)):
+        print(f"Recent search sufficient: {n} originals; older archive not scanned",flush=True)
+        return first,n,"recent"
+    print("Recent search inconclusive; expanding to older originals",flush=True)
+    rest,m=ranker(patches,stream,"Master archive (older)")
+    combined=[sorted(a+b,reverse=True)[:6] for a,b in zip(first,rest)]
+    return combined,n+m,"complete"
+
+def recent_self_test():
+    def fake_rank(patches,items,label):
+        rows=list(items)
+        return [sorted(rows,reverse=True)[:6] for _ in patches],len(rows)
+    records=[(.999,"recent"),(.70,"other"),(.30,"older"),(.20,"oldest")]
+    ranked,n,scope=rank_master([None],iter(records),2,fake_rank)
+    assert n==2 and scope=="recent" and ranked[0][0][1]=="recent"
+    ranked,n,scope=rank_master([None],iter(records),2,fake_rank,lambda _:False)
+    assert n==4 and scope=="complete"
+    records=[(.999,"recent"),(.980,"similar"),(.998,"older"),(.20,"oldest")]
+    ranked,n,scope=rank_master([None],iter(records),2,fake_rank)
+    assert n==4 and scope=="complete" and ranked[0][1][1]=="older"
+    ranked,n,scope=rank_master([None],iter(records),0,fake_rank)
+    assert n==4 and scope=="complete"
+    print("Recent-first search and full fallback tests passed",flush=True)
+
 def classify(ranked, slot, source):
     s = ranked[0][0] if ranked else -1.0
     runner = ranked[1][0] if len(ranked)>1 else -1.0
@@ -268,7 +310,7 @@ def site_candidates():
             raise ValueError("Unexpected site archive path")
         yield ident,(root/rel).read_bytes()
 
-def evaluate_site_first(screenshot, candidates, top_pct, rows, layout='auto', selected=None, loader=None):
+def evaluate_site_first(screenshot, candidates, top_pct, rows, layout='auto', selected=None, loader=None, master_limit=RECENT_MASTER_LIMIT, review_positions=None):
     patches=grid_patches(screenshot, top_pct, rows, layout)
     site_rank, site_count=rank_patches(patches,site_candidates(),"Published site")
     report={}
@@ -283,11 +325,22 @@ def evaluate_site_first(screenshot, candidates, top_pct, rows, layout='auto', se
             pending.append(i)
     print(f"Site pre-check: {len(report)} likely already on site; {len(pending)} need master comparison",flush=True)
     count=0
+    scope="not_needed"
     if pending:
-        master_rank,count=rank_patches([patches[i] for i in pending],candidates,"Master archive")
+        detail_boxes=auto_grid(screenshot)[0] if layout=="auto" and loader is not None else None
+        def verify_recent(ranks):
+            if detail_boxes is None: return False
+            for i,ranked in zip(pending,ranks):
+                x0,y0,x1,y1=detail_boxes[i]
+                ref=cv.resize(screenshot[y0:y1,x0:x1],(223,298),interpolation=cv.INTER_AREA)[6:260,6:217]
+                metrics=detail_metrics(decode(loader(ranked[0][1])),ref)
+                if metrics is None: return False
+                error,corr,edge=metrics
+                if error>8 or corr<.985 or edge<.85: return False
+            return True
+        master_rank,count,scope=rank_master([patches[i] for i in pending],candidates,master_limit,verify=verify_recent)
         if not count:
             raise ValueError("Empty candidate archive")
-        detail_boxes=auto_grid(screenshot)[0] if layout=="auto" and loader is not None else None
         for i, ranked in zip(pending,master_rank):
             item=report[i]=classify(ranked,i+1,"master")
             site_score=site_rank[i][0][0] if site_rank[i] else -1.0
@@ -299,14 +352,19 @@ def evaluate_site_first(screenshot, candidates, top_pct, rows, layout='auto', se
                 if resolved:
                     key,metrics=resolved
                     item.update(metrics,status="candidate_resolved",source="master_detail")
+            if item["status"]=="review" and review_positions is not None:
+                # Positions refer only to the private ordered listing, never raw IDs
+                # or image fingerprints. Resolve them using the owner's Drive access.
+                item["review_options"]=[dict(position=review_positions[key],score=round(s,4)) for s,key in ranked if ranked[0][0]-s<.03]
+                print(f"Manual review slot {i+1}: {item['review_options']}",flush=True)
             if selected is not None and site_score<.95:
                 if resolved:
                     selected.append((i+1,resolved[0]))
                 elif item["status"]=="candidate" and len(ranked)>=2 and ranked[0][0]>=.98 and ranked[0][0]-ranked[1][0]>=.03:
                     selected.append((i+1,ranked[0][1]))
-    return {"images_scanned":count,"site_images_scanned":site_count,"tiles":[report[i] for i in range(len(patches))],"mode":"diagnostic_only"}
+    return {"images_scanned":count,"site_images_scanned":site_count,"master_scope":scope,"tiles":[report[i] for i in range(len(patches))],"mode":"diagnostic_only"}
 
-def drive_run(top_pct, rows, full_scan=False, layout='auto', publish=False):
+def drive_run(top_pct, rows, full_scan=False, layout='auto', publish=False, master_limit=RECENT_MASTER_LIMIT):
     from google.oauth2 import service_account
     from google.auth.transport.requests import AuthorizedSession
     info=json.loads(os.environ["FDR_DRIVE_CREDENTIALS"])
@@ -360,6 +418,8 @@ def drive_run(top_pct, rows, full_scan=False, layout='auto', publish=False):
             return bytes(data)
         screens=listing(os.environ.get("FDR_SCREENSHOTS_FOLDER_ID","").strip(),"Screenshots")
         master=listing(os.environ.get("FDR_MASTER_FOLDER_ID","").strip(),"Master archive")
+        # Stable private review order, including deterministic ties.
+        master.sort(key=lambda f:(f.get("modifiedTime",""),f["id"]),reverse=True)
         if not screens: raise ValueError("No screenshots found")
         screen=decode(download(screens[0]))
         candidates=((f["id"],download(f)) for f in master)
@@ -367,7 +427,13 @@ def drive_run(top_pct, rows, full_scan=False, layout='auto', publish=False):
             return evaluate(screen,candidates,top_pct,rows,layout)
         selected=[]
         by_id={f['id']:f for f in master}
-        report=evaluate_site_first(screen,candidates,top_pct,rows,layout,selected if publish else None,lambda key:download(by_id[key]))
+        positions={f["id"]:i+1 for i,f in enumerate(master)}
+        report=evaluate_site_first(screen,candidates,top_pct,rows,layout,selected if publish else None,lambda key:download(by_id[key]),master_limit,positions)
+        if any(t.get("review_options") for t in report["tiles"]):
+            import hashlib
+            # Aggregate checksum only, to detect a changed listing before manual review.
+            report["review_order_checksum"]=hashlib.sha256("\n".join(f["id"] for f in master).encode()).hexdigest()
+            report["review_master_count"]=len(master)
         if publish:
             from sync_drive import plan, stable_id, MAX_NEW
             if len(selected)>MAX_NEW:
@@ -401,22 +467,25 @@ def main():
     p.add_argument("--local-screen",type=Path)
     p.add_argument("--local-dir",type=Path)
     p.add_argument("--full-scan",action="store_true")
+    p.add_argument("--full-master",action="store_true",help="Search the complete master after the site pre-check")
     p.add_argument("--publish",action="store_true")
     p.add_argument("--self-test",action="store_true")
     p.add_argument("--layout",choices=["auto","mobile","desktop_fireshot"],default="auto")
     a=p.parse_args()
     if a.self_test:
         detail_self_test()
+        recent_self_test()
         return
     if a.publish:
         detail_self_test()
+        recent_self_test()
     if a.publish and (a.full_scan or a.local_screen or a.local_dir or a.layout!="auto" or os.environ.get("FDR_ALLOW_VISUAL_IMPORT")!="1"):
         p.error("Publishing is restricted to the archive workflow, automatic grid and site-first scan")
     if a.local_screen and a.local_dir:
         candidates=((f.name,f.read_bytes()) for f in sorted(a.local_dir.iterdir()) if f.suffix.lower() in (".jpg",".jpeg",".png",".webp"))
         result=evaluate(decode(a.local_screen.read_bytes()),candidates,a.top_pct,a.rows,a.layout)
     else:
-        result=drive_run(a.top_pct,a.rows,a.full_scan,a.layout,a.publish)
+        result=drive_run(a.top_pct,a.rows,a.full_scan,a.layout,a.publish,0 if a.full_master else RECENT_MASTER_LIMIT)
     print(json.dumps(result,indent=2))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out:
@@ -425,6 +494,12 @@ def main():
             out.write("| Grid slot | Best score | Runner-up | Status | Source |\n|---:|---:|---:|---|---|\n")
             for t in result["tiles"]:
                 out.write(f"| {t['slot']} | {t['score']:.4f} | {t['runner_up']:.4f} | {t['status']} | {t['source']} |\n")
+            out.write("\nMaster search scope: "+result.get("master_scope","complete")+"\n")
+            for t in result["tiles"]:
+                if t.get("review_options"):
+                    out.write(f"\nManual review slot {t['slot']}: "+", ".join(f"position {o['position']} ({o['score']:.4f})" for o in t["review_options"])+"\n")
+            if result.get("review_order_checksum"):
+                out.write(f"\nPrivate listing verification: {result['review_master_count']} images; checksum {result['review_order_checksum']}\n")
             out.write("\nScores are correlations, not probabilities. Drive remains unchanged.\n")
             if a.publish: out.write(f"\nNew archive entries: {result['imported']}; deployment pending.\n")
 

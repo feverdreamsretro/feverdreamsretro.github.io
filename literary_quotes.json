@@ -141,6 +141,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "The fourth was furnished and lighted with orange—the fifth with white—the sixth with violet."
         }
+      },
+      {
+        "text": "yet a little while May I behold in thee what I was once, My dear, dear Sister!",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true,
+        "verification": {
+          "revision": 13392282,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Once again I see These hedge-rows, hardly hedge-rows, little lines Of sportive wood run wild;"
+        }
       }
     ],
     "18133326124874604": [
@@ -454,6 +467,36 @@
           "anchorQuote": "The second chamber was purple in its ornaments and tapestries, and here the panes were purple."
         }
       }
+    ],
+    "18650786749043543": [
+      {
+        "text": "It was in this apartment, also, that there stood against the western wall, a gigantic clock of ebony.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The second chamber was purple in its ornaments and tapestries, and here the panes were purple."
+        }
+      }
+    ],
+    "18185657908437127": [
+      {
+        "text": "Its Sybilic splendor is beaming With Hope and in Beauty to-night:— See!—it flickers up the sky through the night!",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "And we passed to the end of the vista, But were stopped by the door of a tomb"
+        }
+      }
     ]
   },
   "attempts": {
@@ -474,7 +517,7 @@
       "status": "published_fallback"
     },
     "17917133331481261": {
-      "at": 1796824167,
+      "at": 1796906638,
       "status": "published_fallback"
     },
     "18133326124874604": {
@@ -547,6 +590,14 @@
     },
     "18214745605321539": {
       "at": 1796869508,
+      "status": "published_fallback"
+    },
+    "18650786749043543": {
+      "at": 1796906638,
+      "status": "published_fallback"
+    },
+    "18185657908437127": {
+      "at": 1796906638,
       "status": "published_fallback"
     }
   }

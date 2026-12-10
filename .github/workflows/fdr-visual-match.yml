@@ -2,6 +2,11 @@ name: FDR - Visual Match
 on:
   workflow_dispatch:
     inputs:
+      layout:
+        description: 'Screenshot layout (desktop preset calibrated for today)'
+        type: choice
+        options: ['mobile', 'desktop_fireshot']
+        default: 'mobile'
       grid_top_pct:
         description: 'Position of first grid row, percent of screenshot height (11 for initial test)'
         required: true
@@ -45,7 +50,8 @@ jobs:
           GRID_TOP_PCT: ${{ inputs.grid_top_pct }}
           GRID_ROWS: ${{ inputs.rows }}
           FULL_SCAN: ${{ inputs.full_scan }}
+          GRID_LAYOUT: ${{ inputs.layout }}
         run: |
           args=()
           if [ "$FULL_SCAN" = "true" ]; then args+=(--full-scan); fi
-          python -u visual_match.py --top-pct "$GRID_TOP_PCT" --rows "$GRID_ROWS" "${args[@]}"
+          python -u visual_match.py --layout "$GRID_LAYOUT" --top-pct "$GRID_TOP_PCT" --rows "$GRID_ROWS" "${args[@]}"

@@ -3,17 +3,17 @@ on:
   workflow_dispatch:
     inputs:
       layout:
-        description: 'Screenshot layout (desktop preset calibrated for today)'
+        description: 'Automatic grid detection (manual presets as fallback)'
         type: choice
-        options: ['mobile', 'desktop_fireshot']
-        default: 'mobile'
+        options: ['auto', 'mobile', 'desktop_fireshot']
+        default: 'auto'
       grid_top_pct:
-        description: 'Position of first grid row, percent of screenshot height (11 for initial test)'
+        description: 'Manual mobile layout only: first row position in percent'
         required: true
         default: '11.0'
         type: string
       rows:
-        description: 'Number of complete rows of three tiles'
+        description: 'Manual layouts only: number of complete rows'
         required: true
         default: '4'
         type: choice

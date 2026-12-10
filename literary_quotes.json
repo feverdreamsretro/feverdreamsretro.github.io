@@ -276,6 +276,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "The fourth was furnished and lighted with orange—the fifth with white—the sixth with violet."
         }
+      },
+      {
+        "text": "The guide, the guardian of my heart, and soul Of all my moral being.",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true,
+        "verification": {
+          "revision": 13392282,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Once again I see These hedge-rows, hardly hedge-rows, little lines Of sportive wood run wild;"
+        }
       }
     ],
     "17884836909630872": [
@@ -686,6 +699,81 @@
           "anchorQuote": "His vesture was dabbled in blood —and his broad brow, with all the features of the face, was besprinkled with the scarlet horror."
         }
       }
+    ],
+    "92202603041027311690671581946": [
+      {
+        "text": "A strong and lofty wall girdled it in.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "There was no light of any kind emanating from lamp or candle within the suite of chambers."
+        }
+      }
+    ],
+    "90049504389655322642693590231": [
+      {
+        "text": "five summers, with the length Of five long winters!",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true,
+        "verification": {
+          "revision": 13392282,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Once again I see These hedge-rows, hardly hedge-rows, little lines Of sportive wood run wild;"
+        }
+      }
+    ],
+    "94286735150690835821416371309": [
+      {
+        "text": "but, in the next, his brow reddened with rage.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "There was no light of any kind emanating from lamp or candle within the suite of chambers."
+        }
+      }
+    ],
+    "18365400223217408": [
+      {
+        "text": "It was necessary to hear and see and touch him to be sure that he was not.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "There was no light of any kind emanating from lamp or candle within the suite of chambers."
+        }
+      }
+    ],
+    "17875952871673198": [
+      {
+        "text": "And so I dare to hope Though changed, no doubt, from what I was, when first I came among these hills;",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true,
+        "verification": {
+          "revision": 13392282,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Once again I see These hedge-rows, hardly hedge-rows, little lines Of sportive wood run wild;"
+        }
+      }
     ]
   },
   "attempts": {
@@ -726,7 +814,7 @@
       "status": "published_fallback"
     },
     "92566201592933600664778592795": {
-      "at": 1796868434,
+      "at": 1796947015,
       "status": "published_fallback"
     },
     "17884836909630872": {
@@ -827,6 +915,26 @@
     },
     "18087394661339788": {
       "at": 1796914409,
+      "status": "published_fallback"
+    },
+    "92202603041027311690671581946": {
+      "at": 1796947015,
+      "status": "published_fallback"
+    },
+    "90049504389655322642693590231": {
+      "at": 1796947015,
+      "status": "published_fallback"
+    },
+    "94286735150690835821416371309": {
+      "at": 1796947015,
+      "status": "published_fallback"
+    },
+    "18365400223217408": {
+      "at": 1796947015,
+      "status": "published_fallback"
+    },
+    "17875952871673198": {
+      "at": 1796947015,
       "status": "published_fallback"
     }
   }

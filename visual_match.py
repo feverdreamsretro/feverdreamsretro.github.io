@@ -26,8 +26,30 @@ def decode(data):
             raise ValueError("Unsupported image")
         return cv.cvtColor(np.asarray(ImageOps.exif_transpose(src).convert("RGB")), cv.COLOR_RGB2BGR)
 
-def grid_patches(screenshot, top_pct=11.0, rows=4):
+def grid_patches(screenshot, top_pct=11.0, rows=4, layout="mobile"):
     h, w = screenshot.shape[:2]
+    if layout == "desktop_fireshot":
+        # Calibrated only against the 1574 x 2480 capture of 2026-12-10.
+        # Reject different dimensions rather than silently comparing wrong crops.
+        if (w,h) != (1574,2480) or not 1 <= rows <= 4:
+            raise ValueError("Desktop preset requires 1574 x 2480 screenshot and 1-4 rows")
+        patches = []
+        for row in range(rows):
+            for col in range(4):
+                x = 71 + 346 * col
+                y = 635 + 461 * row
+                tile = screenshot[y:y+461,x:x+346]
+                if tile.shape[:2] != (461,346):
+                    raise ValueError("Incomplete desktop tile")
+                normalized = cv.resize(tile,(223,298),interpolation=cv.INTER_AREA)
+                patch = cv.resize(normalized[6:260,6:217],None,fx=.5,fy=.5,interpolation=cv.INTER_AREA)
+                if float(patch.std(axis=(0,1)).mean()) < 12:
+                    raise ValueError("Desktop grid contains a blank or low-information tile")
+                patches.append(patch)
+        print(f"Desktop preset: {len(patches)} tiles extracted",flush=True)
+        return patches
+    if layout != "mobile":
+        raise ValueError("Unknown grid layout")
     if h / w < 1.25 or not 0 <= top_pct <= 70 or not 1 <= rows <= 8:
         raise ValueError("Invalid screenshot geometry")
     s = cv.resize(screenshot, (670, round(h * 670 / w)), interpolation=cv.INTER_AREA)
@@ -81,8 +103,8 @@ def classify(ranked, slot, source):
     status = "candidate" if s >= .95 and s-runner >= .03 else "review" if s >= .95 else "no_match"
     return dict(slot=slot,score=round(s,4),runner_up=round(runner,4),status=status,source=source)
 
-def evaluate(screenshot, candidates, top_pct, rows):
-    patches = grid_patches(screenshot, top_pct, rows)
+def evaluate(screenshot, candidates, top_pct, rows, layout='mobile'):
+    patches = grid_patches(screenshot, top_pct, rows, layout)
     best, count = rank_patches(patches, candidates, "Master archive")
     if not count:
         raise ValueError("Empty candidate archive")
@@ -101,8 +123,8 @@ def site_candidates():
             raise ValueError("Unexpected site archive path")
         yield ident,(root/rel).read_bytes()
 
-def evaluate_site_first(screenshot, candidates, top_pct, rows):
-    patches=grid_patches(screenshot, top_pct, rows)
+def evaluate_site_first(screenshot, candidates, top_pct, rows, layout='mobile'):
+    patches=grid_patches(screenshot, top_pct, rows, layout)
     site_rank, site_count=rank_patches(patches,site_candidates(),"Published site")
     report={}
     pending=[]
@@ -124,7 +146,7 @@ def evaluate_site_first(screenshot, candidates, top_pct, rows):
             report[i]=classify(ranked,i+1,"master")
     return {"images_scanned":count,"site_images_scanned":site_count,"tiles":[report[i] for i in range(len(patches))],"mode":"diagnostic_only"}
 
-def drive_run(top_pct, rows, full_scan=False):
+def drive_run(top_pct, rows, full_scan=False, layout='mobile'):
     from google.oauth2 import service_account
     from google.auth.transport.requests import AuthorizedSession
     info=json.loads(os.environ["FDR_DRIVE_CREDENTIALS"])
@@ -179,8 +201,8 @@ def drive_run(top_pct, rows, full_scan=False):
         screen=decode(download(screens[0]))
         candidates=((f["id"],download(f)) for f in master)
         if full_scan:
-            return evaluate(screen,candidates,top_pct,rows)
-        return evaluate_site_first(screen,candidates,top_pct,rows)
+            return evaluate(screen,candidates,top_pct,rows,layout)
+        return evaluate_site_first(screen,candidates,top_pct,rows,layout)
 
 def main():
     p=argparse.ArgumentParser()
@@ -189,12 +211,13 @@ def main():
     p.add_argument("--local-screen",type=Path)
     p.add_argument("--local-dir",type=Path)
     p.add_argument("--full-scan",action="store_true")
+    p.add_argument("--layout",choices=["mobile","desktop_fireshot"],default="mobile")
     a=p.parse_args()
     if a.local_screen and a.local_dir:
         candidates=((f.name,f.read_bytes()) for f in sorted(a.local_dir.iterdir()) if f.suffix.lower() in (".jpg",".jpeg",".png",".webp"))
-        result=evaluate(decode(a.local_screen.read_bytes()),candidates,a.top_pct,a.rows)
+        result=evaluate(decode(a.local_screen.read_bytes()),candidates,a.top_pct,a.rows,a.layout)
     else:
-        result=drive_run(a.top_pct,a.rows,a.full_scan)
+        result=drive_run(a.top_pct,a.rows,a.full_scan,a.layout)
     print(json.dumps(result,indent=2))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out:

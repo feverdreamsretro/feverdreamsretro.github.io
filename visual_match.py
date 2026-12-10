@@ -1,0 +1,162 @@
+"""Read-only visual matching diagnostic for FDR.
+No publishing, no Drive writes, no network access except authenticated Drive reads.
+Only aggregate scores and grid positions are printed, never filenames or images.
+"""
+import argparse
+import io
+import json
+import os
+import re
+from pathlib import Path
+
+import cv2 as cv
+from PIL import Image, ImageOps
+import numpy as np
+
+Image.MAX_IMAGE_PIXELS = 60_000_000
+TYPES = {"image/jpeg", "image/png", "image/webp"}
+MAX_BYTES = 30_000_000
+MAX_FILES = 2000
+
+def decode(data):
+    if not 0 < len(data) <= MAX_BYTES:
+        raise ValueError("Invalid image size")
+    with Image.open(io.BytesIO(data)) as src:
+        if src.format not in {"JPEG", "PNG", "WEBP"}:
+            raise ValueError("Unsupported image")
+        return cv.cvtColor(np.asarray(ImageOps.exif_transpose(src).convert("RGB")), cv.COLOR_RGB2BGR)
+
+def grid_patches(screenshot, top_pct=11.0, rows=4):
+    h, w = screenshot.shape[:2]
+    if h / w < 1.25 or not 0 <= top_pct <= 70 or not 1 <= rows <= 8:
+        raise ValueError("Invalid screenshot geometry")
+    s = cv.resize(screenshot, (670, round(h * 670 / w)), interpolation=cv.INTER_AREA)
+    top = round(s.shape[0] * top_pct / 100)
+    patches = []
+    for r in range(rows):
+        y = top + r * 298
+        if y + 260 > s.shape[0]:
+            raise ValueError("Requested grid rows extend beyond screenshot")
+        for x in (0, 224, 448):
+            patch = s[y+6:y+260, x+6:x+217]
+            p = cv.resize(patch, None, fx=.5, fy=.5, interpolation=cv.INTER_AREA)
+            if float(p.std(axis=(0,1)).mean()) < 12:
+                raise ValueError("Grid contains a blank or low-information tile")
+            patches.append(p)
+    return patches
+
+def score_image(im, patches):
+    h, w = im.shape[:2]
+    results = [-1.0] * len(patches)
+    for factor in (.95, 1, 1.025, 1.05, 1.1, 1.2, 1.35):
+        scale = max(223 / w, 298 / h) * factor * .5
+        if max(h,w) * scale > 4000:
+            continue
+        a = cv.resize(im, None, fx=scale, fy=scale, interpolation=cv.INTER_AREA)
+        for i,p in enumerate(patches):
+            if a.shape[0] < p.shape[0] or a.shape[1] < p.shape[1]:
+                continue
+            v = float(cv.minMaxLoc(cv.matchTemplate(a,p,cv.TM_CCOEFF_NORMED))[1])
+            results[i] = max(results[i], v)
+    return results
+
+def evaluate(screenshot, candidates, top_pct, rows):
+    patches = grid_patches(screenshot, top_pct, rows)
+    best = [[] for _ in patches]
+    count = 0
+    for key, data in candidates:
+        scores = score_image(decode(data), patches)
+        count += 1
+        for i, score in enumerate(scores):
+            best[i].append((score,key))
+            best[i].sort(reverse=True)
+            del best[i][2:]
+    if not count:
+        raise ValueError("Empty candidate archive")
+    report = []
+    for i, ranked in enumerate(best):
+        s = ranked[0][0]
+        runner = ranked[1][0] if len(ranked)>1 else -1.0
+        status = "candidate" if s >= .95 and s-runner >= .03 else "review" if s >= .95 else "no_match"
+        report.append(dict(slot=i+1,score=round(s,4),runner_up=round(runner,4),status=status))
+    return {"images_scanned":count,"tiles":report,"mode":"diagnostic_only"}
+
+def drive_run(top_pct, rows):
+    from google.oauth2 import service_account
+    from google.auth.transport.requests import AuthorizedSession
+    info=json.loads(os.environ["FDR_DRIVE_CREDENTIALS"])
+    if info.get("type")!="service_account" or info.get("token_uri")!="https://oauth2.googleapis.com/token":
+        raise ValueError("Invalid service account")
+    cred=service_account.Credentials.from_service_account_info(info,scopes=["https://www.googleapis.com/auth/drive.readonly"])
+    api="https://www.googleapis.com/drive/v3/files"
+    with AuthorizedSession(cred) as session:
+        def get(url, **kwargs):
+            response=session.get(url, timeout=50, allow_redirects=False, **kwargs)
+            if response.status_code!=200:
+                status=response.status_code
+                response.close()
+                raise RuntimeError(f"Drive HTTP {status}: verify folder sharing and credentials")
+            return response
+        def listing(folder, label):
+            if not re.fullmatch(r"[A-Za-z0-9_-]{10,200}", folder):
+                raise ValueError(f"Missing or invalid {label} folder secret")
+            with get(api+"/"+folder,params={"fields":"mimeType,trashed,capabilities(canListChildren)","supportsAllDrives":"true"}) as r:
+                meta=r.json()
+            if meta.get("mimeType")!="application/vnd.google-apps.folder" or meta.get("trashed") or not meta.get("capabilities",{}).get("canListChildren"):
+                raise ValueError(f"{label} folder inaccessible")
+            result=[]
+            token=None
+            while True:
+                params={"q":f"'{folder}' in parents and trashed = false","fields":"nextPageToken,incompleteSearch,files(id,mimeType,size,modifiedTime,capabilities(canDownload))","orderBy":"modifiedTime desc","pageSize":100,"supportsAllDrives":"true","includeItemsFromAllDrives":"true"}
+                if token: params["pageToken"]=token
+                with get(api,params=params) as r: data=r.json()
+                if data.get("incompleteSearch"): raise RuntimeError("Incomplete folder listing")
+                result.extend(data.get("files",[]))
+                if len(result)>MAX_FILES: raise RuntimeError("Archive exceeds diagnostic limit")
+                token=data.get("nextPageToken")
+                if not token: break
+            print(f"{label}: {len(result)} items")
+            return [x for x in result if x.get("mimeType") in TYPES]
+        def download(f):
+            size=int(f.get("size",0))
+            if not f.get("capabilities",{}).get("canDownload") or not 0<size<=MAX_BYTES:
+                raise ValueError("Unavailable or oversized image")
+            ident=f["id"]
+            if not re.fullmatch(r"[A-Za-z0-9_-]{10,200}",ident): raise ValueError("Invalid file ID")
+            data=bytearray()
+            with get(api+"/"+ident,params={"alt":"media","supportsAllDrives":"true"},stream=True) as r:
+                for chunk in r.iter_content(65536):
+                    data.extend(chunk)
+                    if len(data)>MAX_BYTES: raise ValueError("Image too large")
+            if len(data)!=size: raise ValueError("Incomplete image")
+            return bytes(data)
+        screens=listing(os.environ.get("FDR_SCREENSHOTS_FOLDER_ID","").strip(),"Screenshots")
+        master=listing(os.environ.get("FDR_MASTER_FOLDER_ID","").strip(),"Master archive")
+        if not screens: raise ValueError("No screenshots found")
+        screen=decode(download(screens[0]))
+        return evaluate(screen, ((f["id"],download(f)) for f in master),top_pct,rows)
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--top-pct",type=float,default=11.0)
+    p.add_argument("--rows",type=int,default=4)
+    p.add_argument("--local-screen",type=Path)
+    p.add_argument("--local-dir",type=Path)
+    a=p.parse_args()
+    if a.local_screen and a.local_dir:
+        candidates=((f.name,f.read_bytes()) for f in sorted(a.local_dir.iterdir()) if f.suffix.lower() in (".jpg",".jpeg",".png",".webp"))
+        result=evaluate(decode(a.local_screen.read_bytes()),candidates,a.top_pct,a.rows)
+    else:
+        result=drive_run(a.top_pct,a.rows)
+    print(json.dumps(result,indent=2))
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out:
+            out.write("## FDR Visual Match — read-only diagnostic\n\n")
+            out.write(f"Images scanned: {result['images_scanned']}\n\n")
+            out.write("| Grid slot | Best score | Runner-up | Status |\n|---:|---:|---:|---|\n")
+            for t in result["tiles"]:
+                out.write(f"| {t['slot']} | {t['score']:.4f} | {t['runner_up']:.4f} | {t['status']} |\n")
+            out.write("\nScores are correlations, not probabilities. No publishing or Drive changes.\n")
+
+if __name__=="__main__":
+    main()

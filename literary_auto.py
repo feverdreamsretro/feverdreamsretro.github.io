@@ -193,7 +193,7 @@ def main():
     old_ids={str(w['id']) for w in old}
     def options(w): return pools[str(w['id'])]
     def last(w): return int(s['attempts'].get(str(w['id']),{}).get('at',0))
-    eligible=[w for w in archive if w.get('studyDescription') and len(options(w))<TARGET]
+    eligible=[w for w in archive if not w.get('descriptionPending') and w.get('studyDescription') and len(options(w))<TARGET]
     new=[w for w in eligible if str(w['id']) not in old_ids and not options(w)]
     recent=sorted([w for w in eligible if str(w['id']) in old_ids and not options(w) and int(w['code'])>171],key=lambda w:(last(w),-int(w['code'])))
     backlog=sorted([w for w in eligible if not options(w) and int(w['code'])<=171 and now-last(w)>=7*86400],key=lambda w:(last(w),-int(w['code'])))

@@ -23,8 +23,17 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Android SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: 12266719
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Verify Android SDK
+        run: |
+          command -v sdkmanager
+          sdkmanager --version
+          test -f "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/platforms/android-35/android.jar"
+          test -x "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools/35.0.0/apksigner"
       - name: Build debug APK
         working-directory: android-bridge
         run: gradle assembleDebug --no-daemon --stacktrace
@@ -32,7 +41,7 @@ jobs:
         run: |
           mkdir -p bridge-release
           cp android-bridge/build/outputs/apk/debug/android-bridge-debug.apk bridge-release/FDR-Bridge-0.1.0.apk || cp android-bridge/build/outputs/apk/debug/*-debug.apk bridge-release/FDR-Bridge-0.1.0.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs bridge-release/FDR-Bridge-0.1.0.apk | tee bridge-release/signature.txt
+          "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools/35.0.0/apksigner" verify --verbose --print-certs bridge-release/FDR-Bridge-0.1.0.apk | tee bridge-release/signature.txt
           sha256sum bridge-release/FDR-Bridge-0.1.0.apk > bridge-release/sha256.txt
       - uses: actions/upload-artifact@v4
         with:

@@ -50,15 +50,43 @@ public final class BridgeWorker extends Worker {
                     status(c,"Fotos locais prontas. Conecte o Google Drive.");return Result.success();
                 }
                 List<Store.Photo> all=s.all();boolean pending=false;
-                for(Store.Photo p:all)if(p.master==null||(p.decision==1&&!p.stage.equals("PUBLISHED"))){pending=true;break;}
+                for(Store.Photo p:all){
+                    if(p.decision==3){if(!p.stage.equals("DELETED")&&!p.stage.equals("DELETE_BLOCKED")){pending=true;break;}}
+                    else if(p.master==null||(p.decision==1&&!p.stage.equals("PUBLISHED"))){pending=true;break;}
+                }
                 if(!pending){status(c,"Acervo sincronizado.");return Result.success();}
                 Cloud drive=new Cloud(Cloud.silent(c,email));drive.verifyAccount(email);
                 String master=drive.folder("FDR_Master Archive"),queue=drive.folder("FDR_To_Publish"),posted=drive.folder("FDR_Posted");
                 List<JSONObject> masters=drive.contents(master),queues=drive.contents(queue),posts=drive.contents(posted);
-                Set<String> live=Collections.emptySet();try{live=Cloud.deployed();}catch(Exception ignored){}
-                int writes=0;
+                Set<String> live=Collections.emptySet();boolean liveVerified=false;
+                try{live=Cloud.deployed();liveVerified=true;}catch(Exception ignored){}
+                int writes=0;boolean deletionWaiting=false;
+                // Process only never-approved photos. A failure to verify the live site is fail-closed.
                 for(Store.Photo p:all){
                     if(isStopped()||writes>=20)break;
+                    if(p.decision!=3||p.stage.equals("DELETED")||p.stage.equals("DELETE_BLOCKED"))continue;
+                    if(!liveVerified){deletionWaiting=true;continue;}
+                    if(p.queue!=null||p.posted!=null||live.contains(p.id())||Cloud.find(queues,p)!=null||Cloud.find(posts,p)!=null){
+                        s.stage(p.hash,"DELETE_BLOCKED",null,null,null);continue;
+                    }
+                    ArrayList<JSONObject> matching=new ArrayList<>();
+                    for(JSONObject f:masters)if(Cloud.matches(f,p))matching.add(f);
+                    if(matching.size()>1||(matching.size()==1&&!Cloud.bridgeOwned(matching.get(0),p))){
+                        s.stage(p.hash,"DELETE_BLOCKED",null,null,null);continue;
+                    }
+                    if(matching.size()==1){
+                        JSONObject f=matching.get(0);
+                        if(p.master!=null&&!p.master.equals(f.getString("id"))){
+                            s.stage(p.hash,"DELETE_BLOCKED",null,null,null);continue;
+                        }
+                        drive.trashMaster(f.getString("id"),master,p);masters.remove(f);writes++;
+                    }
+                    s.finishDelete(p);
+                }
+                for(Store.Photo snapshot:all){
+                    if(isStopped()||writes>=20)break;
+                    Store.Photo p=s.find(snapshot.hash);
+                    if(p==null||p.decision==3)continue;
                     JSONObject m=Cloud.find(masters,p);
                     if(m==null){if(!p.file(c).isFile())throw new java.io.IOException("Original local indisponível.");m=drive.upload(master,p,p.file(c));masters.add(m);writes++;}
                     String mid=m.getString("id");
@@ -78,6 +106,7 @@ public final class BridgeWorker extends Worker {
                         s.stage(p.hash,"QUEUED",mid,q.getString("id"),null);
                     }
                 }
+                if(deletionWaiting){status(c,"Exclusão pendente: não foi possível verificar o site. Nova tentativa automática.");return Result.retry();}
                 status(c,"Sincronização concluída. A fila é publicada pelo GitHub; fotos semelhantes podem exigir revisão.");
                 return Result.success();
             }catch(Exception e){

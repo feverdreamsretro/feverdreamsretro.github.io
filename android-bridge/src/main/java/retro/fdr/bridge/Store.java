@@ -38,10 +38,25 @@ final class Store extends SQLiteOpenHelper {
         } return out;
     }
     Photo find(String hash) { for(Photo p:all()) if(p.hash.equals(hash)) return p; return null; }
-    void decide(String hash,int decision) {
-        if(decision!=1&&decision!=2)return;
+    boolean decide(String hash,int decision) {
+        if(decision!=1&&decision!=2)return false;
         ContentValues v=new ContentValues();v.put("decision",decision);
-        getWritableDatabase().update("photos",v,"hash=? AND decision!=1 AND (queue IS NULL OR queue='') AND stage!='PUBLISHED'",new String[]{hash});
+        return getWritableDatabase().update("photos",v,"hash=? AND decision IN (0,2) AND (queue IS NULL OR queue='') AND (posted IS NULL OR posted='') AND stage NOT IN ('PUBLISHED','QUEUED')",new String[]{hash})==1;
+    }
+    boolean requestDelete(String hash) {
+        ContentValues v=new ContentValues();v.put("decision",3);v.put("stage","DELETE_PENDING");
+        return getWritableDatabase().update("photos",v,"hash=? AND decision IN (0,2) AND (queue IS NULL OR queue='') AND (posted IS NULL OR posted='') AND stage NOT IN ('PUBLISHED','QUEUED')",new String[]{hash})==1;
+    }
+    boolean restoreBlocked(String hash) {
+        ContentValues v=new ContentValues();v.put("decision",2);v.put("stage","LOCAL");v.putNull("master");
+        return getWritableDatabase().update("photos",v,"hash=? AND decision=3 AND stage='DELETE_BLOCKED'",new String[]{hash})==1;
+    }
+    void finishDelete(Photo p)throws IOException {
+        File f=p.file(ctx);
+        if(f.exists()&&!f.delete())throw new IOException("Não foi possível excluir a cópia interna.");
+        // Keep the hash as a tombstone; never recreate an identical photo during a scan.
+        ContentValues v=new ContentValues();v.put("stage","DELETED");v.putNull("master");v.putNull("queue");v.putNull("posted");
+        getWritableDatabase().update("photos",v,"hash=? AND decision=3",new String[]{p.hash});
     }
     void stage(String hash,String stage,String master,String queue,String posted) {
         ContentValues v=new ContentValues();v.put("stage",stage);
@@ -50,6 +65,32 @@ final class Store extends SQLiteOpenHelper {
     }
     boolean seen(String k) { try(Cursor c=getReadableDatabase().rawQuery("SELECT 1 FROM seen WHERE k=?",new String[]{k})){return c.moveToFirst();} }
     void mark(String k) {ContentValues v=new ContentValues();v.put("k",k);getWritableDatabase().insertWithOnConflict("seen",null,v,SQLiteDatabase.CONFLICT_IGNORE);}
+    // Import selected original bytes without resetting the monitored folder's starting date.
+    boolean importSelected(Uri doc)throws Exception {
+        String mime=ctx.getContentResolver().getType(doc);
+        if(!Arrays.asList("image/jpeg","image/png","image/webp").contains(mime))throw new IOException("Formato de imagem não suportado.");
+        String name="foto."+("image/png".equals(mime)?"png":"image/webp".equals(mime)?"webp":"jpeg");
+        try(Cursor c=ctx.getContentResolver().query(doc,new String[]{android.provider.OpenableColumns.DISPLAY_NAME},null,null,null)){
+            if(c!=null&&c.moveToFirst()&&!c.isNull(0))name=c.getString(0);
+        }
+        File dir=new File(ctx.getFilesDir(),"originals");
+        if(!dir.exists()&&!dir.mkdirs())throw new IOException("Armazenamento indisponível.");
+        File tmp=File.createTempFile("import-",".tmp",dir);
+        try{
+            MessageDigest sha=MessageDigest.getInstance("SHA-256"),md5=MessageDigest.getInstance("MD5");long n=0;
+            try(InputStream in=ctx.getContentResolver().openInputStream(doc);OutputStream out=new FileOutputStream(tmp)){
+                if(in==null)throw new IOException("Imagem indisponível.");
+                byte[] buf=new byte[65536];int count;
+                while((count=in.read(buf))!=-1){n+=count;if(n>MAX_BYTES)throw new IOException("Imagem muito grande.");sha.update(buf,0,count);md5.update(buf,0,count);out.write(buf,0,count);}
+            }
+            BitmapFactory.Options o=new BitmapFactory.Options();o.inJustDecodeBounds=true;BitmapFactory.decodeFile(tmp.getPath(),o);
+            if(n==0||o.outWidth<=0||o.outHeight<=0||(long)o.outWidth*o.outHeight>60_000_000L)throw new IOException("Imagem inválida ou muito grande.");
+            String hash=hex(sha.digest());if(find(hash)!=null)return false;
+            File dest=new File(dir,hash);if(!dest.exists()&&!tmp.renameTo(dest))throw new IOException("Não foi possível preservar o original.");
+            ContentValues v=new ContentValues();v.put("hash",hash);v.put("md5",hex(md5.digest()));v.put("name",name);v.put("mime",mime);v.put("size",n);v.put("added",System.currentTimeMillis());
+            return getWritableDatabase().insertWithOnConflict("photos",null,v,SQLiteDatabase.CONFLICT_IGNORE)!=-1;
+        }finally{tmp.delete();}
+    }
     static String hex(byte[] a){StringBuilder b=new StringBuilder();for(byte x:a)b.append(String.format(Locale.ROOT,"%02x",x&255));return b.toString();}
     static Bitmap thumb(File f,int target) {
         BitmapFactory.Options o=new BitmapFactory.Options();o.inJustDecodeBounds=true;BitmapFactory.decodeFile(f.getPath(),o);
@@ -91,6 +132,8 @@ final class Store extends SQLiteOpenHelper {
                 BitmapFactory.Options o=new BitmapFactory.Options();o.inJustDecodeBounds=true;BitmapFactory.decodeFile(tmp.getPath(),o);
                 if(o.outWidth<=0||o.outHeight<=0||(long)o.outWidth*o.outHeight>60_000_000L)continue;
                 String hash=hex(sha.digest()),m=hex(md5.digest());File dest=new File(dir,hash);
+                Photo existing=find(hash);
+                if(existing!=null&&existing.decision==3){mark(key);continue;}
                 if(!dest.exists()&&!tmp.renameTo(dest))throw new IOException("Não foi possível preservar o original.");
                 ContentValues v=new ContentValues();v.put("hash",hash);v.put("md5",m);v.put("name",r[1]);v.put("mime",r[2]);v.put("size",n);v.put("added",Long.parseLong(r[4]));
                 long inserted=getWritableDatabase().insertWithOnConflict("photos",null,v,SQLiteDatabase.CONFLICT_IGNORE);mark(key);

@@ -58,20 +58,20 @@ jobs:
           apk=(android-bridge/build/outputs/apk/release/*-unsigned.apk)
           test "${#apk[@]}" -eq 1
           "$tools/zipalign" -P 16 -f 4 "${apk[0]}" "$signing_dir/aligned.apk"
-          "$tools/apksigner" sign --ks "$signing_dir/release.jks" --ks-type JKS --ks-key-alias fdr --ks-pass env:FDR_KEYSTORE_PASSWORD --key-pass env:FDR_KEY_PASSWORD --out bridge-release/FDR-Bridge-0.1.1.apk "$signing_dir/aligned.apk"
+          "$tools/apksigner" sign --ks "$signing_dir/release.jks" --ks-type JKS --ks-key-alias fdr --ks-pass env:FDR_KEYSTORE_PASSWORD --key-pass env:FDR_KEY_PASSWORD --out bridge-release/FDR-Bridge-0.1.2.apk "$signing_dir/aligned.apk"
       - name: Verify signature and prepare install artifact
         shell: bash
         run: |
           set -euo pipefail
           tools="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools/35.0.0"
-          "$tools/apksigner" verify --verbose --print-certs bridge-release/FDR-Bridge-0.1.1.apk | tee bridge-release/signature.txt
-          "$tools/zipalign" -c -P 16 4 bridge-release/FDR-Bridge-0.1.1.apk
-          sha256sum bridge-release/FDR-Bridge-0.1.1.apk > bridge-release/sha256.txt
+          "$tools/apksigner" verify --verbose --print-certs bridge-release/FDR-Bridge-0.1.2.apk | tee bridge-release/signature.txt
+          "$tools/zipalign" -c -P 16 4 bridge-release/FDR-Bridge-0.1.2.apk
+          sha256sum bridge-release/FDR-Bridge-0.1.2.apk > bridge-release/sha256.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: FDR-Bridge-0.1.1
+          name: FDR-Bridge-0.1.2
           path: |
-            bridge-release/FDR-Bridge-0.1.1.apk
+            bridge-release/FDR-Bridge-0.1.2.apk
             bridge-release/signature.txt
             bridge-release/sha256.txt
           if-no-files-found: error

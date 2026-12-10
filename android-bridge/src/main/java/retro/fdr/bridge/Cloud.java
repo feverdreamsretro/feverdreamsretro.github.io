@@ -72,6 +72,20 @@ final class Cloud {
         return !sha.isEmpty()?sha.equalsIgnoreCase(p.hash):f.optString("md5Checksum","").equalsIgnoreCase(p.md5);
     }
     static JSONObject find(List<JSONObject> fs,Store.Photo p){for(JSONObject f:fs)if(matches(f,p))return f;return null;}
+    static boolean bridgeOwned(JSONObject f,Store.Photo p){
+        JSONObject props=f.optJSONObject("appProperties");
+        return props!=null&&p.hash.equals(props.optString("fdrBridgeSha256"))&&matches(f,p);
+    }
+    void trashMaster(String id,String parent,Store.Photo p)throws Exception {
+        String fields=FIELDS+",parents,trashed,capabilities(canTrash)";
+        JSONObject f=json("GET","/files/"+enc(id)+"?fields="+enc(fields),null);
+        if(f.optBoolean("trashed"))return;
+        JSONArray parents=f.optJSONArray("parents");JSONObject caps=f.optJSONObject("capabilities");
+        if(!bridgeOwned(f,p)||parents==null||parents.length()!=1||!parent.equals(parents.optString(0))||caps==null||!caps.optBoolean("canTrash"))
+            throw new IOException("Exclusão bloqueada: origem ou permissão do arquivo não confirmada.");
+        JSONObject changed=json("PATCH","/files/"+enc(id)+"?fields="+enc("id,trashed"),new JSONObject().put("trashed",true));
+        if(!id.equals(changed.optString("id"))||!changed.optBoolean("trashed"))throw new IOException("Drive não confirmou o envio à lixeira.");
+    }
     JSONObject metadata(String folder,Store.Photo p)throws Exception{
         return new JSONObject().put("name",p.name).put("parents",new JSONArray().put(folder))
             .put("appProperties",new JSONObject().put("fdrBridgeSha256",p.hash));

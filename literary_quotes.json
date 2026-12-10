@@ -49,6 +49,19 @@
             }
           ]
         }
+      },
+      {
+        "text": "And I have felt A presence that disturbs me with the joy Of elevated thoughts;",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true,
+        "verification": {
+          "revision": 13392282,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The landscape with the quiet of the sky"
+        }
       }
     ],
     "18480153421188132": [
@@ -239,6 +252,152 @@
           "anchorQuote": "The fourth was furnished and lighted with orange—the fifth with white—the sixth with violet."
         }
       }
+    ],
+    "90296105021733351815304321013": [
+      {
+        "text": "The second chamber was purple in its ornaments and tapestries, and here the panes were purple.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "It was in the blue room where stood the prince, with a group of pale courtiers by his side."
+        }
+      }
+    ],
+    "96693947536854455448011009006": [
+      {
+        "text": "And we passed to the end of the vista, But were stopped by the door of a tomb",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "93574051295750548887581151012": [
+      {
+        "text": "Once again I see These hedge-rows, hardly hedge-rows, little lines Of sportive wood run wild;",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true,
+        "verification": {
+          "revision": 13392282,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The landscape with the quiet of the sky"
+        }
+      }
+    ],
+    "99098299062065519550890478158": [
+      {
+        "text": "It was in the eastern or blue chamber in which stood the Prince Prospero as he uttered these words.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "It was in the blue room where stood the prince, with a group of pale courtiers by his side."
+        }
+      }
+    ],
+    "95291623391937312700167909366": [
+      {
+        "text": "and that I, so long A worshipper of Nature, hither came, Unwearied in that service: rather say With warmer love, oh!",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true,
+        "verification": {
+          "revision": 13392282,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The landscape with the quiet of the sky"
+        }
+      }
+    ],
+    "92916594314363833267327481845": [
+      {
+        "text": "But these other apartments were densely crowded, and in them beat feverishly the heart of life.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "It was in the blue room where stood the prince, with a group of pale courtiers by his side."
+        }
+      }
+    ],
+    "18011090135791785": [
+      {
+        "text": "There are chords in the hearts of the most reckless which cannot be touched without emotion.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "It was in the blue room where stood the prince, with a group of pale courtiers by his side."
+        }
+      }
+    ],
+    "18134343841934784": [
+      {
+        "text": "Here once, through an alley Titanic, Of cypress, I roamed with my Soul",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
     ]
   },
   "attempts": {
@@ -247,8 +406,8 @@
       "status": "published_fallback"
     },
     "18021999872960505": {
-      "at": 1796803054,
-      "status": "published"
+      "at": 1796869098,
+      "status": "published_fallback"
     },
     "18480153421188132": {
       "at": 1796803054,
@@ -293,6 +452,38 @@
     "17879546697587334": {
       "at": 1796868434,
       "status": "published_fallback"
+    },
+    "90296105021733351815304321013": {
+      "at": 1796869098,
+      "status": "published_fallback"
+    },
+    "96693947536854455448011009006": {
+      "at": 1796869098,
+      "status": "published"
+    },
+    "93574051295750548887581151012": {
+      "at": 1796869098,
+      "status": "published_fallback"
+    },
+    "99098299062065519550890478158": {
+      "at": 1796869098,
+      "status": "published_fallback"
+    },
+    "95291623391937312700167909366": {
+      "at": 1796869098,
+      "status": "published_fallback"
+    },
+    "92916594314363833267327481845": {
+      "at": 1796869098,
+      "status": "published_fallback"
+    },
+    "18011090135791785": {
+      "at": 1796869098,
+      "status": "published_fallback"
+    },
+    "18134343841934784": {
+      "at": 1796869098,
+      "status": "published"
     }
   }
 }

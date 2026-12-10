@@ -18,6 +18,10 @@ on:
         default: '4'
         type: choice
         options: ['1', '2', '3', '4', '5', '6', '7', '8']
+      full_master:
+        description: 'Complete master search for manual review; still skip photographs already on site'
+        type: boolean
+        default: false
       full_scan:
         description: 'Compare all master photos, even if already on site (diagnostic only)'
         type: boolean
@@ -42,6 +46,7 @@ jobs:
         run: |
           python -m pip install 'opencv-python-headless>=4.10,<5' 'numpy>=2,<3' 'Pillow>=11.3,<13' 'google-auth>=2.40,<3' 'requests>=2.32,<3'
           python -m py_compile visual_match.py
+          python visual_match.py --self-test
       - name: Compare latest screenshot with private master archive
         env:
           FDR_DRIVE_CREDENTIALS: ${{ secrets.FDR_DRIVE_CREDENTIALS }}
@@ -50,8 +55,10 @@ jobs:
           GRID_TOP_PCT: ${{ inputs.grid_top_pct }}
           GRID_ROWS: ${{ inputs.rows }}
           FULL_SCAN: ${{ inputs.full_scan }}
+          FULL_MASTER: ${{ inputs.full_master }}
           GRID_LAYOUT: ${{ inputs.layout }}
         run: |
           args=()
           if [ "$FULL_SCAN" = "true" ]; then args+=(--full-scan); fi
+          if [ "$FULL_MASTER" = "true" ]; then args+=(--full-master); fi
           python -u visual_match.py --layout "$GRID_LAYOUT" --top-pct "$GRID_TOP_PCT" --rows "$GRID_ROWS" "${args[@]}"

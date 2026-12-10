@@ -60,8 +60,7 @@ def score_image(im, patches):
             results[i] = max(results[i], v)
     return results
 
-def evaluate(screenshot, candidates, top_pct, rows):
-    patches = grid_patches(screenshot, top_pct, rows)
+def rank_patches(patches, candidates, label):
     best = [[] for _ in patches]
     count = 0
     for key, data in candidates:
@@ -71,17 +70,61 @@ def evaluate(screenshot, candidates, top_pct, rows):
             best[i].append((score,key))
             best[i].sort(reverse=True)
             del best[i][2:]
+        if count % 25 == 0:
+            print(f"{label}: {count} images compared", flush=True)
+    print(f"{label}: finished comparing {count} images", flush=True)
+    return best, count
+
+def classify(ranked, slot, source):
+    s = ranked[0][0] if ranked else -1.0
+    runner = ranked[1][0] if len(ranked)>1 else -1.0
+    status = "candidate" if s >= .95 and s-runner >= .03 else "review" if s >= .95 else "no_match"
+    return dict(slot=slot,score=round(s,4),runner_up=round(runner,4),status=status,source=source)
+
+def evaluate(screenshot, candidates, top_pct, rows):
+    patches = grid_patches(screenshot, top_pct, rows)
+    best, count = rank_patches(patches, candidates, "Master archive")
     if not count:
         raise ValueError("Empty candidate archive")
-    report = []
-    for i, ranked in enumerate(best):
-        s = ranked[0][0]
-        runner = ranked[1][0] if len(ranked)>1 else -1.0
-        status = "candidate" if s >= .95 and s-runner >= .03 else "review" if s >= .95 else "no_match"
-        report.append(dict(slot=i+1,score=round(s,4),runner_up=round(runner,4),status=status))
-    return {"images_scanned":count,"tiles":report,"mode":"diagnostic_only"}
+    report = [classify(ranked,i+1,"master") for i, ranked in enumerate(best)]
+    return {"images_scanned":count,"site_images_scanned":0,"tiles":report,"mode":"diagnostic_only"}
 
-def drive_run(top_pct, rows):
+def site_candidates():
+    root=Path(__file__).resolve().parent
+    archive=json.loads((root/"archive.json").read_text())
+    for record in archive:
+        ident=str(record["id"])
+        if not re.fullmatch(r"[0-9]{5,30}",ident):
+            raise ValueError("Invalid site archive ID")
+        rel=f"photographs/full/{ident}.jpg"
+        if record["full"] != rel:
+            raise ValueError("Unexpected site archive path")
+        yield ident,(root/rel).read_bytes()
+
+def evaluate_site_first(screenshot, candidates, top_pct, rows):
+    patches=grid_patches(screenshot, top_pct, rows)
+    site_rank, site_count=rank_patches(patches,site_candidates(),"Published site")
+    report={}
+    pending=[]
+    for i, ranked in enumerate(site_rank):
+        item=classify(ranked,i+1,"site")
+        # More conservative threshold for skipping a private-archive search.
+        if item["score"] >= .97 and item["score"]-item["runner_up"] >= .03:
+            item["status"]="already_on_site_candidate"
+            report[i]=item
+        else:
+            pending.append(i)
+    print(f"Site pre-check: {len(report)} likely already on site; {len(pending)} need master comparison",flush=True)
+    count=0
+    if pending:
+        master_rank,count=rank_patches([patches[i] for i in pending],candidates,"Master archive")
+        if not count:
+            raise ValueError("Empty candidate archive")
+        for i, ranked in zip(pending,master_rank):
+            report[i]=classify(ranked,i+1,"master")
+    return {"images_scanned":count,"site_images_scanned":site_count,"tiles":[report[i] for i in range(len(patches))],"mode":"diagnostic_only"}
+
+def drive_run(top_pct, rows, full_scan=False):
     from google.oauth2 import service_account
     from google.auth.transport.requests import AuthorizedSession
     info=json.loads(os.environ["FDR_DRIVE_CREDENTIALS"])
@@ -134,7 +177,10 @@ def drive_run(top_pct, rows):
         master=listing(os.environ.get("FDR_MASTER_FOLDER_ID","").strip(),"Master archive")
         if not screens: raise ValueError("No screenshots found")
         screen=decode(download(screens[0]))
-        return evaluate(screen, ((f["id"],download(f)) for f in master),top_pct,rows)
+        candidates=((f["id"],download(f)) for f in master)
+        if full_scan:
+            return evaluate(screen,candidates,top_pct,rows)
+        return evaluate_site_first(screen,candidates,top_pct,rows)
 
 def main():
     p=argparse.ArgumentParser()
@@ -142,20 +188,21 @@ def main():
     p.add_argument("--rows",type=int,default=4)
     p.add_argument("--local-screen",type=Path)
     p.add_argument("--local-dir",type=Path)
+    p.add_argument("--full-scan",action="store_true")
     a=p.parse_args()
     if a.local_screen and a.local_dir:
         candidates=((f.name,f.read_bytes()) for f in sorted(a.local_dir.iterdir()) if f.suffix.lower() in (".jpg",".jpeg",".png",".webp"))
         result=evaluate(decode(a.local_screen.read_bytes()),candidates,a.top_pct,a.rows)
     else:
-        result=drive_run(a.top_pct,a.rows)
+        result=drive_run(a.top_pct,a.rows,a.full_scan)
     print(json.dumps(result,indent=2))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out:
             out.write("## FDR Visual Match — read-only diagnostic\n\n")
-            out.write(f"Images scanned: {result['images_scanned']}\n\n")
-            out.write("| Grid slot | Best score | Runner-up | Status |\n|---:|---:|---:|---|\n")
+            out.write(f"Master images scanned: {result['images_scanned']}; site images scanned: {result['site_images_scanned']}\n\n")
+            out.write("| Grid slot | Best score | Runner-up | Status | Source |\n|---:|---:|---:|---|---|\n")
             for t in result["tiles"]:
-                out.write(f"| {t['slot']} | {t['score']:.4f} | {t['runner_up']:.4f} | {t['status']} |\n")
+                out.write(f"| {t['slot']} | {t['score']:.4f} | {t['runner_up']:.4f} | {t['status']} | {t['source']} |\n")
             out.write("\nScores are correlations, not probabilities. No publishing or Drive changes.\n")
 
 if __name__=="__main__":

@@ -34,18 +34,45 @@ jobs:
           sdkmanager --version
           test -f "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/platforms/android-35/android.jar"
           test -x "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools/35.0.0/apksigner"
-      - name: Build debug APK
+      - name: Build unsigned release APK
         working-directory: android-bridge
-        run: gradle assembleDebug --no-daemon --stacktrace
-      - name: Verify signature and prepare install artifact
+        run: gradle assembleRelease --no-daemon --stacktrace
+      - name: Sign release APK with permanent key
+        env:
+          FDR_KEYSTORE_BASE64: ${{ secrets.FDR_KEYSTORE_BASE64 }}
+          FDR_KEYSTORE_PASSWORD: ${{ secrets.FDR_KEYSTORE_PASSWORD }}
+          FDR_KEY_PASSWORD: ${{ secrets.FDR_KEY_PASSWORD }}
+        shell: bash
         run: |
+          set -euo pipefail
+          : "${FDR_KEYSTORE_BASE64:?Missing signing keystore secret}"
+          : "${FDR_KEYSTORE_PASSWORD:?Missing keystore password secret}"
+          : "${FDR_KEY_PASSWORD:?Missing key password secret}"
+          umask 077
+          signing_dir="$(mktemp -d "${RUNNER_TEMP}/fdr-signing.XXXXXX")"
+          trap 'rm -rf "$signing_dir"' EXIT
+          printf '%s' "$FDR_KEYSTORE_BASE64" | base64 --decode > "$signing_dir/release.jks"
+          unset FDR_KEYSTORE_BASE64
+          tools="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools/35.0.0"
           mkdir -p bridge-release
-          cp android-bridge/build/outputs/apk/debug/android-bridge-debug.apk bridge-release/FDR-Bridge-0.1.0.apk || cp android-bridge/build/outputs/apk/debug/*-debug.apk bridge-release/FDR-Bridge-0.1.0.apk
-          "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools/35.0.0/apksigner" verify --verbose --print-certs bridge-release/FDR-Bridge-0.1.0.apk | tee bridge-release/signature.txt
-          sha256sum bridge-release/FDR-Bridge-0.1.0.apk > bridge-release/sha256.txt
+          apk=(android-bridge/build/outputs/apk/release/*-unsigned.apk)
+          test "${#apk[@]}" -eq 1
+          "$tools/zipalign" -P 16 -f 4 "${apk[0]}" "$signing_dir/aligned.apk"
+          "$tools/apksigner" sign --ks "$signing_dir/release.jks" --ks-type JKS --ks-key-alias fdr --ks-pass env:FDR_KEYSTORE_PASSWORD --key-pass env:FDR_KEY_PASSWORD --out bridge-release/FDR-Bridge-0.1.1.apk "$signing_dir/aligned.apk"
+      - name: Verify signature and prepare install artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools/35.0.0"
+          "$tools/apksigner" verify --verbose --print-certs bridge-release/FDR-Bridge-0.1.1.apk | tee bridge-release/signature.txt
+          "$tools/zipalign" -c -P 16 4 bridge-release/FDR-Bridge-0.1.1.apk
+          sha256sum bridge-release/FDR-Bridge-0.1.1.apk > bridge-release/sha256.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: FDR-Bridge-0.1.0
-          path: bridge-release/
+          name: FDR-Bridge-0.1.1
+          path: |
+            bridge-release/FDR-Bridge-0.1.1.apk
+            bridge-release/signature.txt
+            bridge-release/sha256.txt
           if-no-files-found: error
           retention-days: 30

@@ -26,7 +26,79 @@ def decode(data):
             raise ValueError("Unsupported image")
         return cv.cvtColor(np.asarray(ImageOps.exif_transpose(src).convert("RGB")), cv.COLOR_RGB2BGR)
 
-def grid_patches(screenshot, top_pct=11.0, rows=4, layout="mobile"):
+def auto_grid(screenshot):
+    h,w=screenshot.shape[:2]
+    if min(h,w)<250 or max(h,w)>18000:
+        raise ValueError('Unsupported screenshot dimensions')
+    # Bounded geometry image; crops are taken from the original.
+    scale=min(1.,1600/max(h,w))
+    s=cv.resize(screenshot,(round(w*scale),round(h*scale)),interpolation=cv.INTER_AREA) if scale<1 else screenshot
+    sh,sw=s.shape[:2]
+    k=max(4,round(min(sh,sw)*.015))
+    corners=np.concatenate((s[:k,:k].reshape(-1,3),s[:k,-k:].reshape(-1,3)))
+    bg=np.median(corners,axis=0)
+    if np.mean(np.max(np.abs(corners.astype('float32')-bg),axis=1)<18)<.8:
+        raise ValueError('Cannot identify screenshot background; use manual layout')
+    fg=np.max(np.abs(s.astype('float32')-bg),axis=2)>22
+    rr=np.flatnonzero(fg.mean(axis=1)>.48)
+    if not len(rr): raise ValueError('No grid band found')
+    bands=np.split(rr,np.where(np.diff(rr)>max(5,round(sh*.006)))[0]+1)
+    band=max(bands,key=len)
+    t,b=int(band[0]),int(band[-1])+1
+    xs=np.flatnonzero(fg[t:b].mean(axis=0)>.35)
+    if not len(xs): raise ValueError('No grid width found')
+    l,r=int(xs[0]),int(xs[-1])+1
+    width=r-l
+    if width<sw*.45 or b-t<sh*.18: raise ValueError('Grid band too small')
+    g=cv.cvtColor(s[t:b,l:r],cv.COLOR_BGR2GRAY).astype('float32')
+    vx=np.abs(np.diff(g,axis=1)).mean(axis=0)
+    vy=np.abs(np.diff(g,axis=0)).mean(axis=1)
+    def peak(signal,pos,tol):
+        lo=max(0,round(pos)-tol); hi=min(len(signal),round(pos)+tol+1)
+        if hi<=lo: return 0.
+        return float(signal[lo:hi].max())
+    options=[]
+    for n in range(2,9):
+        tw=width/n; pitch=tw*4/3
+        if tw<48: continue
+        tol=max(3,round(tw*.025))
+        x_scores=[peak(vx,i*tw,tol) for i in range(1,n)]
+        if min(x_scores)<max(15.,float(np.median(vx))*3): continue
+        rows=min(20,int((b-t+pitch*.035)//pitch))
+        if rows<2: continue
+        y_scores=[peak(vy,i*pitch,max(4,round(pitch*.035))) for i in range(1,rows)]
+        if min(y_scores)<max(15.,float(np.median(vy))*3): continue
+        options.append((n,rows,tw,pitch))
+    # A coarser harmonic of the same grid may also match. Prefer the
+    # finest validated grid only if every competing count divides it.
+    if options:
+        finest=max(options,key=lambda o:o[0])
+        if all(finest[0] % o[0] == 0 for o in options): options=[finest]
+    if len(options)!=1: raise ValueError(f'Grid geometry ambiguous ({len(options)} candidates); use manual layout')
+    n,rows,tw,pitch=options[0]
+    boxes=[]
+    for row in range(rows):
+        for col in range(n):
+            x0=round((l+col*tw)*w/sw); x1=round((l+(col+1)*tw)*w/sw)
+            y0=round((t+row*pitch)*h/sh); y1=min(h,round((t+(row+1)*pitch)*h/sh))
+            if (y1-y0)/(x1-x0)<1.27: raise ValueError('Incomplete grid row')
+            boxes.append((x0,y0,x1,y1))
+    return boxes,n,rows
+
+def auto_patches(screenshot):
+    boxes,n,rows=auto_grid(screenshot)
+    patches=[]
+    for x0,y0,x1,y1 in boxes:
+        normalized=cv.resize(screenshot[y0:y1,x0:x1],(223,298),interpolation=cv.INTER_AREA)
+        p=cv.resize(normalized[6:260,6:217],None,fx=.5,fy=.5,interpolation=cv.INTER_AREA)
+        if float(p.std(axis=(0,1)).mean())<12: raise ValueError('Grid contains a blank or low-information tile')
+        patches.append(p)
+    print(f'Automatic grid: {n} columns x {rows} rows; {len(patches)} tiles',flush=True)
+    return patches
+
+def grid_patches(screenshot, top_pct=11.0, rows=4, layout="auto"):
+    if layout == "auto":
+        return auto_patches(screenshot)
     h, w = screenshot.shape[:2]
     if layout == "desktop_fireshot":
         # Calibrated only against the 1574 x 2480 capture of 2026-12-10.
@@ -103,7 +175,7 @@ def classify(ranked, slot, source):
     status = "candidate" if s >= .95 and s-runner >= .03 else "review" if s >= .95 else "no_match"
     return dict(slot=slot,score=round(s,4),runner_up=round(runner,4),status=status,source=source)
 
-def evaluate(screenshot, candidates, top_pct, rows, layout='mobile'):
+def evaluate(screenshot, candidates, top_pct, rows, layout='auto'):
     patches = grid_patches(screenshot, top_pct, rows, layout)
     best, count = rank_patches(patches, candidates, "Master archive")
     if not count:
@@ -123,7 +195,7 @@ def site_candidates():
             raise ValueError("Unexpected site archive path")
         yield ident,(root/rel).read_bytes()
 
-def evaluate_site_first(screenshot, candidates, top_pct, rows, layout='mobile'):
+def evaluate_site_first(screenshot, candidates, top_pct, rows, layout='auto'):
     patches=grid_patches(screenshot, top_pct, rows, layout)
     site_rank, site_count=rank_patches(patches,site_candidates(),"Published site")
     report={}
@@ -146,7 +218,7 @@ def evaluate_site_first(screenshot, candidates, top_pct, rows, layout='mobile'):
             report[i]=classify(ranked,i+1,"master")
     return {"images_scanned":count,"site_images_scanned":site_count,"tiles":[report[i] for i in range(len(patches))],"mode":"diagnostic_only"}
 
-def drive_run(top_pct, rows, full_scan=False, layout='mobile'):
+def drive_run(top_pct, rows, full_scan=False, layout='auto'):
     from google.oauth2 import service_account
     from google.auth.transport.requests import AuthorizedSession
     info=json.loads(os.environ["FDR_DRIVE_CREDENTIALS"])
@@ -211,7 +283,7 @@ def main():
     p.add_argument("--local-screen",type=Path)
     p.add_argument("--local-dir",type=Path)
     p.add_argument("--full-scan",action="store_true")
-    p.add_argument("--layout",choices=["mobile","desktop_fireshot"],default="mobile")
+    p.add_argument("--layout",choices=["auto","mobile","desktop_fireshot"],default="auto")
     a=p.parse_args()
     if a.local_screen and a.local_dir:
         candidates=((f.name,f.read_bytes()) for f in sorted(a.local_dir.iterdir()) if f.suffix.lower() in (".jpg",".jpeg",".png",".webp"))

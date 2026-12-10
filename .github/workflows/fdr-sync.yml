@@ -38,7 +38,6 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install image processor
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos)
         run: python -m pip install 'Pillow>=11.3,<13'
       - name: Test Behold import locally without network or credentials
         if: github.event_name == 'workflow_dispatch' && inputs.import_photos && inputs.source == 'behold'
@@ -69,6 +68,16 @@ jobs:
               assert sync(feed,**opts)==0
               print('Synthetic import and duplicate protection OK')
           PY
+      - name: Complete pending photo descriptions (optional, bounded)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos)
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python -m py_compile description_auto.py
+          python description_auto.py --self-test
+          python description_auto.py --limit 3
       - name: Import new photographs from Behold
         if: github.event_name == 'workflow_dispatch' && inputs.import_photos && inputs.source == 'behold'
         env:
@@ -125,12 +134,13 @@ jobs:
           python - <<'PY'
           import json, re, subprocess
           from pathlib import Path
+          from description_auto import allowed_change, pending
           archive = json.loads(Path('archive.json').read_text())
           old = json.loads(subprocess.check_output(['git','show','HEAD:archive.json']))
           ids = {str(w['id']):w for w in archive}
           assert len(ids)==len(archive)
           assert len({w['code'] for w in archive})==len(archive)
-          assert all(ids.get(str(w['id']))==w for w in old), 'Existing photographs must not change'
+          assert all(str(w['id']) in ids and allowed_change(w,ids[str(w['id'])]) for w in old), 'Existing records must remain unchanged except verified pending description completion'
           for w in archive:
               ident = str(w['id'])
               assert re.fullmatch(r'[0-9]{5,30}',ident)
@@ -138,6 +148,7 @@ jobs:
               assert w['thumb']==f'photographs/thumbnails/{ident}.jpg'
               assert all(Path(w[k]).is_file() for k in ('full','thumb'))
               assert w['studyTitle'].strip() and w['studyDescription'].strip()
+              assert 'descriptionPending' not in w or pending(w), 'Invalid pending description marker'
           changed = subprocess.check_output(['git','diff','--name-only','--','photographs'],text=True).strip()
           assert not changed, 'Existing tracked image files must not change'
           print(f'Archive validated: {len(archive)} photographs; {len(archive)-len(old)} new')

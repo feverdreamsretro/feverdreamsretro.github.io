@@ -1,0 +1,203 @@
+"""Plan imports from an explicitly shared, private Google Drive queue.
+Default is read-only: no Gemini calls, no archive writes, no Drive writes.
+Only --apply permits new local archive entries. Existing works never change.
+"""
+import argparse, hashlib, io, json, os, re
+from pathlib import Path
+from datetime import datetime, timezone
+from PIL import Image, ImageOps, ImageChops, ImageStat
+from google.oauth2 import service_account
+from google.auth.transport.requests import AuthorizedSession
+from sync_behold import analyze
+ROOT = Path(__file__).resolve().parent
+API = "https://www.googleapis.com/drive/v3/files"
+MAX_BYTES = 30_000_000
+MAX_NEW = 12
+Image.MAX_IMAGE_PIXELS = 60_000_000
+TYPES = {"image/jpeg", "image/png", "image/webp"}
+
+def decode(data):
+    if not 0 < len(data) <= MAX_BYTES:
+        raise ValueError("Image exceeds configured size limit")
+    with Image.open(io.BytesIO(data)) as source:
+        if source.format not in {"JPEG","PNG","WEBP"}:
+            raise ValueError("Unsupported image format")
+        return ImageOps.exif_transpose(source).convert("RGB")
+
+def stable_id(data):
+    # Reserved 29-digit numeric namespace, compatible with existing archive.
+    return "9" + str(int.from_bytes(hashlib.sha256(data).digest()[:16], "big") % 10**28).zfill(28)
+
+def signature(im):
+    w,h = im.size
+    return w/h, im.resize((48,48), Image.Resampling.LANCZOS)
+
+def near(a,b):
+    # Conservative review trigger for similar aspect ratio and pixel layout.
+    # Not proof of identity, especially for alternate crops or color treatments.
+    if abs(a[0]/b[0]-1) > .05:
+        return False
+    diff = ImageStat.Stat(ImageChops.difference(a[1],b[1])).mean
+    return sum(diff)/3 <= 12
+
+def jpeg(im,limit,quality):
+    im=im.copy()
+    im.thumbnail((limit,limit),Image.Resampling.LANCZOS)
+    out=io.BytesIO()
+    im.save(out,format="JPEG",quality=quality,optimize=True)
+    return out.getvalue(),im.size
+
+def plan(entries, root=ROOT, apply=False, describer=None):
+    path=root/"archive.json"
+    archive=json.loads(path.read_text(encoding="utf-8"))
+    known={str(x["id"]) for x in archive}
+    code=max((x["code"] for x in archive),default=0)
+    refs=[]
+    for x in archive:
+        with Image.open(root/x["thumb"]) as im:
+            refs.append((x["code"],signature(im.convert("RGB"))))
+    candidates=[]
+    reviewed=0
+    repeated=0
+    for data,created in entries:
+        ident=stable_id(data)
+        if ident in known:
+            repeated+=1
+            continue
+        im=decode(data)
+        sig=signature(im)
+        matches=[c for c,s in refs if near(sig,s)]
+        if matches:
+            print("Review required: possible match with FDR "+", ".join(map(str,matches)))
+            reviewed+=1
+            continue
+        known.add(ident)
+        refs.append((code+len(candidates)+1,sig))
+        candidates.append((ident,im,created))
+    print(f"Drive plan: {len(candidates)} new; {repeated} already imported; {reviewed} for review")
+    if not apply:
+        return 0
+    if reviewed:
+        raise ValueError("Resolve possible duplicates before applying")
+    if len(candidates)>MAX_NEW:
+        raise ValueError("Too many new photographs")
+    if not candidates:
+        return 0
+    new=[]
+    encoded=[]
+    for ident,im,created in candidates:
+        full=f"photographs/full/{ident}.jpg"
+        thumb=f"photographs/thumbnails/{ident}.jpg"
+        full_data,(w,h)=jpeg(im,1000,88)
+        thumb_data,_=jpeg(im,400,84)
+        with Image.open(io.BytesIO(full_data)) as web:
+            title,desc=(describer(web) if describer else analyze(web,os.environ["GEMINI_API_KEY"]))
+        code+=1
+        new.append(dict(id=ident,code=code,date=created,caption="",width=w,height=h,full=full,thumb=thumb,title="",alt=desc,studyTitle=title,studyDescription=desc))
+        encoded.extend([(full,full_data),(thumb,thumb_data)])
+    for rel,data in encoded:
+        target=root/rel
+        if target.exists():
+            raise ValueError("Refusing to overwrite image")
+    for rel,data in encoded:
+        target=root/rel
+        target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_bytes(data)
+    temp=path.with_suffix(".tmp")
+    temp.write_text(json.dumps(list(reversed(new))+archive,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    temp.replace(path)
+    return len(new)
+
+def read_queue():
+    folder=os.environ.get("FDR_DRIVE_FOLDER_ID","").strip()
+    if not re.fullmatch(r"[A-Za-z0-9_-]{10,200}",folder):
+        raise ValueError("Missing queue folder ID")
+    info=json.loads(os.environ["FDR_DRIVE_CREDENTIALS"])
+    if info.get("type")!="service_account" or info.get("token_uri")!="https://oauth2.googleapis.com/token":
+        raise ValueError("Invalid credentials")
+    cred=service_account.Credentials.from_service_account_info(info,scopes=["https://www.googleapis.com/auth/drive.readonly"])
+    with AuthorizedSession(cred) as session:
+        def get(url,**kwargs):
+            resp=session.get(url,timeout=40,allow_redirects=False,**kwargs)
+            if resp.status_code!=200:
+                code=resp.status_code
+                resp.close()
+                raise RuntimeError(f"Drive HTTP {code}")
+            return resp
+        with get(API+"/"+folder,params={"fields":"mimeType,trashed,capabilities(canListChildren)","supportsAllDrives":"true"}) as resp:
+            meta=resp.json()
+        if meta.get("mimeType")!="application/vnd.google-apps.folder" or meta.get("trashed") or not meta.get("capabilities",{}).get("canListChildren"):
+            raise ValueError("Queue inaccessible")
+        page=None
+        files=[]
+        for _ in range(100):
+            params={"q":"'"+folder+"' in parents and trashed = false","fields":"nextPageToken,incompleteSearch,files(id,mimeType,size,createdTime,capabilities(canDownload))","orderBy":"createdTime","pageSize":100,"supportsAllDrives":"true","includeItemsFromAllDrives":"true"}
+            if page:
+                params["pageToken"]=page
+            with get(API,params=params) as resp:
+                result=resp.json()
+            if result.get("incompleteSearch"):
+                raise RuntimeError("Incomplete queue listing")
+            files.extend(result.get("files",[]))
+            page=result.get("nextPageToken")
+            if not page:
+                break
+        else:
+            raise RuntimeError("Pagination limit")
+        print(f"Queue contains {len(files)} items")
+        for f in files:
+            if f.get("mimeType") not in TYPES:
+                continue
+            if not f.get("capabilities",{}).get("canDownload") or not 0<int(f.get("size",0))<=MAX_BYTES:
+                raise ValueError("Queue contains an unavailable or oversized image")
+            ident=f["id"]
+            if not re.fullmatch(r"[A-Za-z0-9_-]{10,200}",ident):
+                raise ValueError("Invalid file ID")
+            data=bytearray()
+            with get(API+"/"+ident,params={"alt":"media","supportsAllDrives":"true"},stream=True) as resp:
+                for chunk in resp.iter_content(65536):
+                    data.extend(chunk)
+                    if len(data)>MAX_BYTES:
+                        raise ValueError("Image exceeds limit")
+            if len(data)!=int(f["size"]):
+                raise ValueError("Incomplete image")
+            yield bytes(data),f.get("createdTime",datetime.now(timezone.utc).isoformat())
+
+def self_test():
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        root=Path(d)
+        (root/"archive.json").write_text("[]")
+        image=Image.new("RGB",(1600,900),(50,100,150))
+        data,_=jpeg(image,1600,95)
+        entry=(data,"2026-01-01T00:00:00Z")
+        assert plan([entry],root)==0
+        assert json.loads((root/"archive.json").read_text())==[]
+        assert plan([entry],root,True,lambda im:("Synthetic Test","An image contains one color over the whole area."))==1
+        old=(root/"archive.json").read_bytes()
+        assert plan([entry],root,True)==0
+        assert (root/"archive.json").read_bytes()==old
+        image2=Image.new("RGB",(1600,900),(51,101,151))
+        data2,_=jpeg(image2,1600,95)
+        try:
+            plan([(data2,entry[1])],root,True)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Similar image must block apply")
+        assert (root/"archive.json").read_bytes()==old
+    print("Drive import offline tests passed")
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--apply",action="store_true")
+    parser.add_argument("--self-test",action="store_true")
+    args=parser.parse_args()
+    if args.self_test:
+        self_test()
+    else:
+        try:
+            print("Imported:",plan(read_queue(),apply=args.apply))
+        except Exception as exc:
+            print("Drive import failed:",type(exc).__name__)
+            raise SystemExit(1)

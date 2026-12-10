@@ -1,5 +1,47 @@
 [
   {
+    "id": "99582516756816752989695421173",
+    "code": 181,
+    "date": "2026-12-10T14:01:22.540373+00:00",
+    "caption": "",
+    "width": 753,
+    "height": 1000,
+    "full": "photographs/full/99582516756816752989695421173.jpg",
+    "thumb": "photographs/thumbnails/99582516756816752989695421173.jpg",
+    "title": "",
+    "studyTitle": "Urban Street With Buildings",
+    "studyDescription": "This low-angle photograph shows multiple parked white cars on a street with overhead utility lines and various concrete and brick buildings under an overcast sky.",
+    "alt": "This low-angle photograph shows multiple parked white cars on a street with overhead utility lines and various concrete and brick buildings under an overcast sky."
+  },
+  {
+    "id": "95663897727009671060626178329",
+    "code": 180,
+    "date": "2026-12-10T14:01:21.014256+00:00",
+    "caption": "",
+    "width": 1000,
+    "height": 750,
+    "full": "photographs/full/95663897727009671060626178329.jpg",
+    "thumb": "photographs/thumbnails/95663897727009671060626178329.jpg",
+    "title": "",
+    "studyTitle": "Large Office Space",
+    "studyDescription": "A wide angle interior shot of a large office space features numerous desks, people working, and a complex grid of overhead neon lights.",
+    "alt": "A wide angle interior shot of a large office space features numerous desks, people working, and a complex grid of overhead neon lights."
+  },
+  {
+    "id": "94357208792724556459071787602",
+    "code": 179,
+    "date": "2026-12-10T14:01:19.770389+00:00",
+    "caption": "",
+    "width": 1000,
+    "height": 727,
+    "full": "photographs/full/94357208792724556459071787602.jpg",
+    "thumb": "photographs/thumbnails/94357208792724556459071787602.jpg",
+    "title": "",
+    "studyTitle": "Historic Stone Architecture",
+    "studyDescription": "This low-angle photograph shows the detailed stone facade and architectural features of an old building, featuring a prominent circular rose window and multi-pane windows.",
+    "alt": "This low-angle photograph shows the detailed stone facade and architectural features of an old building, featuring a prominent circular rose window and multi-pane windows."
+  },
+  {
     "id": "90296105021733351815304321013",
     "code": 178,
     "date": "2026-12-10T01:45:14.059Z",

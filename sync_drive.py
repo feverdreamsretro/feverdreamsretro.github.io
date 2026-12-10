@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from PIL import Image, ImageOps, ImageChops, ImageStat
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
-from sync_behold import analyze
+from description_auto import describe, PENDING, pending
 ROOT = Path(__file__).resolve().parent
 API = "https://www.googleapis.com/drive/v3/files"
 MAX_BYTES = 30_000_000
@@ -85,15 +85,26 @@ def plan(entries, root=ROOT, apply=False, describer=None):
         return 0
     new=[]
     encoded=[]
+    service_available=True
     for ident,im,created in candidates:
         full=f"photographs/full/{ident}.jpg"
         thumb=f"photographs/thumbnails/{ident}.jpg"
         full_data,(w,h)=jpeg(im,1000,88)
         thumb_data,_=jpeg(im,400,84)
         with Image.open(io.BytesIO(full_data)) as web:
-            title,desc=(describer(web) if describer else analyze(web,os.environ["GEMINI_API_KEY"]))
+            if describer is not None:
+                title,desc=describer(web)
+                metadata=dict(studyTitle=title,studyDescription=desc,alt=desc)
+            elif service_available:
+                metadata=describe(web,os.environ.get("GEMINI_API_KEY",""))
+            else:
+                metadata=None
+        if metadata is None:
+            metadata=dict(PENDING)
+            service_available=False
+            print("Description deferred; photograph remains eligible for publication",flush=True)
         code+=1
-        new.append(dict(id=ident,code=code,date=created,caption="",width=w,height=h,full=full,thumb=thumb,title="",alt=desc,studyTitle=title,studyDescription=desc))
+        new.append(dict(id=ident,code=code,date=created,caption="",width=w,height=h,full=full,thumb=thumb,title="",**metadata))
         encoded.extend([(full,full_data),(thumb,thumb_data)])
     for rel,data in encoded:
         target=root/rel
@@ -186,6 +197,17 @@ def self_test():
         else:
             raise AssertionError("Similar image must block apply")
         assert (root/"archive.json").read_bytes()==old
+    # A failed description service must not block safe import or alter old images.
+    from unittest.mock import patch
+    with tempfile.TemporaryDirectory() as d:
+        root=Path(d)
+        (root/"archive.json").write_text("[]")
+        with patch(__name__+".describe",return_value=None):
+            assert plan([entry],root,True)==1
+        records=json.loads((root/"archive.json").read_text())
+        assert len(records)==1 and pending(records[0])
+        assert all((root/records[0][k]).is_file() for k in ("full","thumb"))
+        assert plan([entry],root,True)==0
     print("Drive import offline tests passed")
 
 if __name__=="__main__":

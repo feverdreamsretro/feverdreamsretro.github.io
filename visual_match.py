@@ -154,6 +154,79 @@ def score_image(im, patches):
             results[i] = max(results[i], v)
     return results
 
+def detail_metrics(im, reference):
+    # Align an unmodified original to the higher-resolution screenshot crop.
+    # Raw color residual distinguishes edits that normalized correlation cannot.
+    h,w=im.shape[:2]
+    ph,pw=reference.shape[:2]
+    ref=cv.GaussianBlur(reference,(3,3),.6).astype(np.float32)
+    rg=cv.cvtColor(ref,cv.COLOR_BGR2GRAY)
+    def edges(g):
+        return cv.magnitude(cv.Sobel(g,cv.CV_32F,1,0,ksize=3),
+                            cv.Sobel(g,cv.CV_32F,0,1,ksize=3))
+    re=edges(rg)[3:-3,3:-3]
+    best=None
+    base=max(223/w,298/h)
+    if max(h,w)*base*1.37>2200:
+        return None
+    # Fine scale search; translation is optimized by template matching.
+    for factor in np.arange(.94,1.371,.01):
+        scale=base*factor
+        a=cv.resize(im,None,fx=scale,fy=scale,interpolation=cv.INTER_AREA if scale<1 else cv.INTER_LINEAR)
+        if a.shape[0]<ph or a.shape[1]<pw: continue
+        _,corr,_,(x,y)=cv.minMaxLoc(cv.matchTemplate(a,reference,cv.TM_CCOEFF_NORMED))
+        if not np.isfinite(corr) or corr<.92: continue
+        matched=cv.GaussianBlur(a[y:y+ph,x:x+pw],(3,3),.6).astype(np.float32)
+        mae=float(np.abs(matched[3:-3,3:-3]-ref[3:-3,3:-3]).mean())
+        me=edges(cv.cvtColor(matched,cv.COLOR_BGR2GRAY))[3:-3,3:-3]
+        if re.std()<1 or me.std()<1: continue
+        edge=float(cv.matchTemplate(me,re,cv.TM_CCOEFF_NORMED)[0,0])
+        if not np.isfinite(edge): continue
+        result=(mae,float(corr),edge)
+        if best is None or result[0]<best[0]: best=result
+    return best
+
+def resolve_ambiguous(ranked, reference, loader):
+    # Keep the original threshold. Only a second, stricter decision may
+    # promote an ambiguous slot. Never choose based on a tiny score difference.
+    if len(ranked)<2 or ranked[0][0]<.985:
+        return None
+    contenders=[(s,k) for s,k in ranked if ranked[0][0]-s<.03]
+    if len(contenders)<2 or len(contenders)>5:
+        return None
+    results=[]
+    for primary,key in contenders:
+        metrics=detail_metrics(decode(loader(key)),reference)
+        if metrics is None: return None
+        results.append((metrics,key,primary))
+    results.sort(key=lambda x:x[0][0])
+    (error,corr,edge),key,primary=results[0]
+    rival_error=results[1][0][0]
+    # Both stages must agree on the winner. Reject identical or nearly
+    # identical edits unless the raw residual is decisively better.
+    if (key!=ranked[0][1] or primary<.985 or corr<.985 or edge<.85
+            or error>8 or rival_error-error<2 or error>.70*rival_error):
+        print(f"Detail review retained: best error {error:.2f}; rival {rival_error:.2f}",flush=True)
+        return None
+    print(f"Detail review resolved: best error {error:.2f}; rival {rival_error:.2f}; edge {edge:.3f}",flush=True)
+    return key,dict(detail_mae=round(error,3),detail_rival_mae=round(rival_error,3),detail_correlation=round(corr,4),detail_edge=round(edge,4))
+
+def detail_self_test():
+    rng=np.random.default_rng(1234)
+    a=rng.integers(0,225,(298,223,3),dtype=np.uint8)
+    a=cv.GaussianBlur(a,(7,7),1.4)
+    b=np.clip(a.astype(np.int16)+20,0,255).astype(np.uint8)
+    def encode(im):
+        ok,buf=cv.imencode(".png",im)
+        assert ok
+        return buf.tobytes()
+    data={"a":encode(a),"b":encode(b),"same":encode(a)}
+    ref=a[6:260,6:217].copy()
+    assert resolve_ambiguous([(.999,"a"),(.998,"b")],ref,data.__getitem__)[0]=="a"
+    assert resolve_ambiguous([(.999,"a"),(.998,"same")],ref,data.__getitem__) is None
+    assert resolve_ambiguous([(.999,"b"),(.998,"a")],ref,data.__getitem__) is None
+    print("Detail resolver synthetic safety checks passed",flush=True)
+
 def rank_patches(patches, candidates, label):
     best = [[] for _ in patches]
     count = 0
@@ -163,7 +236,7 @@ def rank_patches(patches, candidates, label):
         for i, score in enumerate(scores):
             best[i].append((score,key))
             best[i].sort(reverse=True)
-            del best[i][2:]
+            del best[i][6:]
         if count % 25 == 0:
             print(f"{label}: {count} images compared", flush=True)
     print(f"{label}: finished comparing {count} images", flush=True)
@@ -195,7 +268,7 @@ def site_candidates():
             raise ValueError("Unexpected site archive path")
         yield ident,(root/rel).read_bytes()
 
-def evaluate_site_first(screenshot, candidates, top_pct, rows, layout='auto', selected=None):
+def evaluate_site_first(screenshot, candidates, top_pct, rows, layout='auto', selected=None, loader=None):
     patches=grid_patches(screenshot, top_pct, rows, layout)
     site_rank, site_count=rank_patches(patches,site_candidates(),"Published site")
     report={}
@@ -214,10 +287,23 @@ def evaluate_site_first(screenshot, candidates, top_pct, rows, layout='auto', se
         master_rank,count=rank_patches([patches[i] for i in pending],candidates,"Master archive")
         if not count:
             raise ValueError("Empty candidate archive")
+        detail_boxes=auto_grid(screenshot)[0] if layout=="auto" and loader is not None else None
         for i, ranked in zip(pending,master_rank):
-            report[i]=classify(ranked,i+1,"master")
-            if selected is not None and report[i]["status"]=="candidate" and len(ranked)>=2 and ranked[0][0]>=.98 and ranked[0][0]-ranked[1][0]>=.03 and site_rank[i][0][0]<.95:
-                selected.append((i+1,ranked[0][1]))
+            item=report[i]=classify(ranked,i+1,"master")
+            site_score=site_rank[i][0][0] if site_rank[i] else -1.0
+            resolved=None
+            if item["status"]=="review" and detail_boxes is not None and site_score<.95:
+                x0,y0,x1,y1=detail_boxes[i]
+                reference=cv.resize(screenshot[y0:y1,x0:x1],(223,298),interpolation=cv.INTER_AREA)[6:260,6:217]
+                resolved=resolve_ambiguous(ranked,reference,loader)
+                if resolved:
+                    key,metrics=resolved
+                    item.update(metrics,status="candidate_resolved",source="master_detail")
+            if selected is not None and site_score<.95:
+                if resolved:
+                    selected.append((i+1,resolved[0]))
+                elif item["status"]=="candidate" and len(ranked)>=2 and ranked[0][0]>=.98 and ranked[0][0]-ranked[1][0]>=.03:
+                    selected.append((i+1,ranked[0][1]))
     return {"images_scanned":count,"site_images_scanned":site_count,"tiles":[report[i] for i in range(len(patches))],"mode":"diagnostic_only"}
 
 def drive_run(top_pct, rows, full_scan=False, layout='auto', publish=False):
@@ -280,7 +366,8 @@ def drive_run(top_pct, rows, full_scan=False, layout='auto', publish=False):
         if full_scan:
             return evaluate(screen,candidates,top_pct,rows,layout)
         selected=[]
-        report=evaluate_site_first(screen,candidates,top_pct,rows,layout,selected if publish else None)
+        by_id={f['id']:f for f in master}
+        report=evaluate_site_first(screen,candidates,top_pct,rows,layout,selected if publish else None,lambda key:download(by_id[key]))
         if publish:
             from sync_drive import plan, stable_id, MAX_NEW
             if len(selected)>MAX_NEW:
@@ -315,8 +402,14 @@ def main():
     p.add_argument("--local-dir",type=Path)
     p.add_argument("--full-scan",action="store_true")
     p.add_argument("--publish",action="store_true")
+    p.add_argument("--self-test",action="store_true")
     p.add_argument("--layout",choices=["auto","mobile","desktop_fireshot"],default="auto")
     a=p.parse_args()
+    if a.self_test:
+        detail_self_test()
+        return
+    if a.publish:
+        detail_self_test()
     if a.publish and (a.full_scan or a.local_screen or a.local_dir or a.layout!="auto" or os.environ.get("FDR_ALLOW_VISUAL_IMPORT")!="1"):
         p.error("Publishing is restricted to the archive workflow, automatic grid and site-first scan")
     if a.local_screen and a.local_dir:

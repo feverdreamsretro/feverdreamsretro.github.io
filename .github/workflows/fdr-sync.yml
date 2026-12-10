@@ -5,9 +5,16 @@ on:
   workflow_dispatch:
     inputs:
       import_photos:
-        description: 'Importar novas fotografias do Behold antes de publicar'
+        description: 'Importar novas fotografias antes de publicar'
         type: boolean
         default: true
+      source:
+        description: 'Fonte de importacao (Drive em teste; Behold para reconciliacao)'
+        type: choice
+        options:
+          - drive
+          - behold
+        default: drive
   push:
     branches: [main]
 permissions:
@@ -32,8 +39,8 @@ jobs:
       - name: Install image processor
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos)
         run: python -m pip install 'Pillow>=11.3,<13'
-      - name: Test import locally without network or credentials
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos)
+      - name: Test Behold import locally without network or credentials
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos && inputs.source == 'behold')
         run: |
           python - <<'PY'
           import io, json, tempfile
@@ -61,12 +68,25 @@ jobs:
               assert sync(feed,**opts)==0
               print('Synthetic import and duplicate protection OK')
           PY
-      - name: Import new photographs
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos)
+      - name: Import new photographs from Behold
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos && inputs.source == 'behold')
         env:
           BEHOLD_FEED_URL: ${{ secrets.BEHOLD_FEED_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python sync_behold.py --apply
+      - name: Install and test Drive import client
+        if: github.event_name == 'workflow_dispatch' && inputs.import_photos && inputs.source == 'drive'
+        run: |
+          python -m pip install 'google-auth>=2.40,<3' 'requests>=2.32,<3'
+          python -m py_compile sync_drive.py
+          python sync_drive.py --self-test
+      - name: Import new photographs from Drive
+        if: github.event_name == 'workflow_dispatch' && inputs.import_photos && inputs.source == 'drive'
+        env:
+          FDR_DRIVE_CREDENTIALS: ${{ secrets.FDR_DRIVE_CREDENTIALS }}
+          FDR_DRIVE_FOLDER_ID: ${{ secrets.FDR_DRIVE_FOLDER_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python sync_drive.py --apply
       - name: Enrich literary studies (optional, bounded)
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos)
         continue-on-error: true

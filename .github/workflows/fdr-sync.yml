@@ -9,13 +9,14 @@ on:
         type: boolean
         default: true
       source:
-        description: 'Fonte: fila Drive, reconhecimento visual ou Behold manual'
+        description: 'auto: fila de aprovados + print do Instagram; drive/visual/behold: fontes isoladas'
         type: choice
         options:
+          - auto
           - drive
           - visual
           - behold
-        default: drive
+        default: auto
   push:
     branches: [main]
 permissions:
@@ -85,26 +86,27 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python sync_behold.py --apply
       - name: Install and test Drive import client
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos && inputs.source == 'drive')
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos && (inputs.source == 'auto' || inputs.source == 'drive'))
         run: |
           python -m pip install 'google-auth>=2.40,<3' 'requests>=2.32,<3'
           python -m py_compile sync_drive.py
           python sync_drive.py --self-test
       - name: Import new photographs from Drive
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos && inputs.source == 'drive')
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos && (inputs.source == 'auto' || inputs.source == 'drive'))
         env:
           FDR_DRIVE_CREDENTIALS: ${{ secrets.FDR_DRIVE_CREDENTIALS }}
           FDR_DRIVE_FOLDER_ID: ${{ secrets.FDR_DRIVE_FOLDER_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python sync_drive.py --apply
       - name: Install and validate Visual Match
-        if: github.event_name == 'workflow_dispatch' && inputs.import_photos && inputs.source == 'visual'
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos && (inputs.source == 'auto' || inputs.source == 'visual'))
         run: |
           python -m pip install 'opencv-python-headless>=4.10,<5' 'numpy>=2,<3' 'google-auth>=2.40,<3' 'requests>=2.32,<3'
           python -m py_compile visual_match.py sync_drive.py
           python sync_drive.py --self-test
+          python visual_match.py --self-test
       - name: Import confirmed originals from visual matching
-        if: github.event_name == 'workflow_dispatch' && inputs.import_photos && inputs.source == 'visual'
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos && (inputs.source == 'auto' || inputs.source == 'visual'))
         timeout-minutes: 45
         env:
           FDR_ALLOW_VISUAL_IMPORT: '1'

@@ -171,6 +171,74 @@
           "anchorQuote": "The fourth was furnished and lighted with orange—the fifth with white—the sixth with violet."
         }
       }
+    ],
+    "92566201592933600664778592795": [
+      {
+        "text": "It was in the blue room where stood the prince, with a group of pale courtiers by his side.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The fourth was furnished and lighted with orange—the fifth with white—the sixth with violet."
+        }
+      }
+    ],
+    "17884836909630872": [
+      {
+        "text": "through the green to the orange—through this again to the white",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true
+      },
+      {
+        "text": "and again I hear These waters, rolling from their mountain-springs With a sweet inland murmur.",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true,
+        "verification": {
+          "revision": 13392282,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The landscape with the quiet of the sky"
+        }
+      }
+    ],
+    "18135773446788978": [
+      {
+        "text": "The figure was tall and gaunt, and shrouded from head to foot in the habiliments of the grave.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The fourth was furnished and lighted with orange—the fifth with white—the sixth with violet."
+        }
+      }
+    ],
+    "17879546697587334": [
+      {
+        "text": "But in this chamber only, the color of the windows failed to correspond with the decorations.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The fourth was furnished and lighted with orange—the fifth with white—the sixth with violet."
+        }
+      }
     ]
   },
   "attempts": {
@@ -208,6 +276,22 @@
     },
     "18111852905316551": {
       "at": 1796843601,
+      "status": "published_fallback"
+    },
+    "92566201592933600664778592795": {
+      "at": 1796868434,
+      "status": "published_fallback"
+    },
+    "17884836909630872": {
+      "at": 1796868434,
+      "status": "published_fallback"
+    },
+    "18135773446788978": {
+      "at": 1796868434,
+      "status": "published_fallback"
+    },
+    "17879546697587334": {
+      "at": 1796868434,
       "status": "published_fallback"
     }
   }

@@ -220,6 +220,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "The fourth was furnished and lighted with orange—the fifth with white—the sixth with violet."
         }
+      },
+      {
+        "text": "Surely that handful of men were not going to charge an army in position?",
+        "author": "William Howard Russell",
+        "work": "The Charge of the Light Brigade",
+        "year": "1854",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/16316666",
+        "approved": true,
+        "verification": {
+          "revision": 16316666,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "They advanced in two lines, quickening the pace as they closed towards the enemy."
+        }
       }
     ],
     "18111852905316551": [
@@ -585,6 +598,36 @@
           "anchorQuote": "The second chamber was purple in its ornaments and tapestries, and here the panes were purple."
         }
       }
+    ],
+    "18041274239908970": [
+      {
+        "text": "This was an extensive and magnificent structure, the creation of the prince's own eccentric yet august taste.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "His vesture was dabbled in blood —and his broad brow, with all the features of the face, was besprinkled with the scarlet horror."
+        }
+      }
+    ],
+    "18130778599672227": [
+      {
+        "text": "Their flight was marked by instant gaps in our ranks, the dead men and horses, by steeds flying wounded or riderless across the plain.",
+        "author": "William Howard Russell",
+        "work": "The Charge of the Light Brigade",
+        "year": "1854",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/16316666",
+        "approved": true,
+        "verification": {
+          "revision": 16316666,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "They advanced in two lines, quickening the pace as they closed towards the enemy."
+        }
+      }
     ]
   },
   "attempts": {
@@ -617,7 +660,7 @@
       "status": "published_fallback"
     },
     "18136455931741820": {
-      "at": 1796843601,
+      "at": 1796912426,
       "status": "published_fallback"
     },
     "18111852905316551": {
@@ -706,6 +749,14 @@
     },
     "18069857978513113": {
       "at": 1796911307,
+      "status": "published_fallback"
+    },
+    "18041274239908970": {
+      "at": 1796912426,
+      "status": "published_fallback"
+    },
+    "18130778599672227": {
+      "at": 1796912426,
       "status": "published_fallback"
     }
   }

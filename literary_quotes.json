@@ -248,6 +248,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "The fourth was furnished and lighted with orange—the fifth with white—the sixth with violet."
         }
+      },
+      {
+        "text": "Therefore am I still A lover of the meadows and the woods, And mountains;",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true,
+        "verification": {
+          "revision": 13392282,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Once again I see These hedge-rows, hardly hedge-rows, little lines Of sportive wood run wild;"
+        }
       }
     ],
     "92566201592933600664778592795": [
@@ -628,6 +641,51 @@
           "anchorQuote": "They advanced in two lines, quickening the pace as they closed towards the enemy."
         }
       }
+    ],
+    "90290530301378171699503923652": [
+      {
+        "text": "There was no light of any kind emanating from lamp or candle within the suite of chambers.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "His vesture was dabbled in blood —and his broad brow, with all the features of the face, was besprinkled with the scarlet horror."
+        }
+      }
+    ],
+    "17918044692286066": [
+      {
+        "text": "Felt in the blood, and felt along the heart, And passing even into my purer mind With tranquil restoration:—feelings too Of unremembered pleasure;",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true,
+        "verification": {
+          "revision": 13392282,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Once again I see These hedge-rows, hardly hedge-rows, little lines Of sportive wood run wild;"
+        }
+      }
+    ],
+    "18087394661339788": [
+      {
+        "text": "But when the echoes had fully ceased, a light laughter at once pervaded the assembly;",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "His vesture was dabbled in blood —and his broad brow, with all the features of the face, was besprinkled with the scarlet horror."
+        }
+      }
     ]
   },
   "attempts": {
@@ -664,7 +722,7 @@
       "status": "published_fallback"
     },
     "18111852905316551": {
-      "at": 1796843601,
+      "at": 1796914409,
       "status": "published_fallback"
     },
     "92566201592933600664778592795": {
@@ -757,6 +815,18 @@
     },
     "18130778599672227": {
       "at": 1796912426,
+      "status": "published_fallback"
+    },
+    "90290530301378171699503923652": {
+      "at": 1796914409,
+      "status": "published_fallback"
+    },
+    "17918044692286066": {
+      "at": 1796914409,
+      "status": "published_fallback"
+    },
+    "18087394661339788": {
+      "at": 1796914409,
       "status": "published_fallback"
     }
   }

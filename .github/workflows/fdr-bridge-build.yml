@@ -1,0 +1,42 @@
+name: FDR Bridge - Build Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'android-bridge/**'
+      - '.github/workflows/fdr-bridge-build.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build debug APK
+        working-directory: android-bridge
+        run: gradle assembleDebug --no-daemon --stacktrace
+      - name: Verify signature and prepare install artifact
+        run: |
+          mkdir -p bridge-release
+          cp android-bridge/build/outputs/apk/debug/android-bridge-debug.apk bridge-release/FDR-Bridge-0.1.0.apk || cp android-bridge/build/outputs/apk/debug/*-debug.apk bridge-release/FDR-Bridge-0.1.0.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs bridge-release/FDR-Bridge-0.1.0.apk | tee bridge-release/signature.txt
+          sha256sum bridge-release/FDR-Bridge-0.1.0.apk > bridge-release/sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FDR-Bridge-0.1.0
+          path: bridge-release/
+          if-no-files-found: error
+          retention-days: 30

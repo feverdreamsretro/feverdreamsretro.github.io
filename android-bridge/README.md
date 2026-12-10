@@ -1,0 +1,14 @@
+# FDR Bridge · Android prototype 0.1.0
+
+The application monitors a user-selected Snapseed export directory through the Storage Access Framework. It stages byte-identical originals privately on the device, detects duplicates by SHA-256, and provides approve/archive actions in notifications and in-app. New files only by default; importing older files is an explicit action. WorkManager checks periodically (minimum 15 minutes, Android may delay) and on opening the app.
+
+## Build
+Run the FDR Bridge - Build Android workflow. Download the APK artifact. This is a debug prototype signed with a build-specific key, not a Play Store release.
+
+## Google Drive
+Before direct Drive sync is available, enable Drive API in your Google Cloud project and register an Android OAuth client with package `retro.fdr.bridge` and SHA-1 of the actual installed APK certificate (provided in the build artifact). Configure the OAuth consent screen and your own Google account as test user, if applicable. The app requests the Drive scope to access existing folders; no passwords, private keys or tokens are bundled. A stable private signing key is needed before distributing future upgrades.
+
+Select the exact Snapseed folder, allow notifications, enter the Google account in the app, and consent. The app checks the authenticated account and requires exactly one writable folder with each of the existing names in My Drive root: FDR_Master Archive, FDR_To_Publish, FDR_Posted. It does not create or rename these folders. Every eligible edit is backed up; only approved originals are copied into the publication queue. The existing GitHub scheduled importer publishes them. The app checks the deployed site's data by the existing deterministic ID before moving its own queue copy to Posted. Manual queue files are never removed by the app. No Instagram login or claim of Instagram publication verification.
+
+## Prototype limits
+End-to-end permission, notifications, background scanning, and Drive operations must be tested on a real Android device. No deletion of local original or archive. Android may delay background jobs. A photo approved before the actual Instagram post may reach the site first. Similarity review in the existing server importer still applies. Local staging retains originals for retry.

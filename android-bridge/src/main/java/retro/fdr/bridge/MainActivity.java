@@ -1,0 +1,108 @@
+package retro.fdr.bridge;
+
+import android.app.*;
+import android.content.*;
+import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.net.Uri;
+import android.os.*;
+import android.provider.DocumentsContract;
+import android.view.*;
+import android.widget.*;
+import com.google.android.gms.auth.api.identity.*;
+import java.util.*;
+
+public final class MainActivity extends Activity {
+    static final int BG=0xff141414,FG=0xffece8df,MUTED=0xffa7a29b,PANEL=0xff222222;
+    static final int PICK=11,AUTH=12,NOTIFY=13;
+    final Handler handler=new Handler(Looper.getMainLooper());
+    LinearLayout root,items;TextView state;String filter="Inbox";
+    String focused="";
+    final Runnable tick=new Runnable(){public void run(){if(!isFinishing()){renderList();handler.postDelayed(this,5000);}}};
+    @Override public void onCreate(Bundle b){
+        super.onCreate(b);getWindow().setStatusBarColor(BG);getWindow().setNavigationBarColor(BG);
+        focused=getIntent().getStringExtra("hash");if(focused==null)focused="";
+        if(Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=PackageManager.PERMISSION_GRANTED)requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},NOTIFY);
+        build();BridgeWorker.schedule(this);BridgeWorker.kick(this);
+    }
+    @Override protected void onResume(){super.onResume();BridgeWorker.kick(this);handler.removeCallbacks(tick);handler.post(tick);}
+    @Override protected void onPause(){handler.removeCallbacks(tick);super.onPause();}
+    int dp(float x){return Math.round(x*getResources().getDisplayMetrics().density);}
+    TextView text(String s,int size,int color){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(color);t.setPadding(0,dp(4),0,dp(4));return t;}
+    LinearLayout col(){LinearLayout v=new LinearLayout(this);v.setOrientation(LinearLayout.VERTICAL);return v;}
+    Button btn(String s,Runnable r){Button b=new Button(this);b.setText(s);b.setAllCaps(false);b.setTextColor(FG);b.setOnClickListener(v->r.run());return b;}
+    void build(){
+        root=col();root.setBackgroundColor(BG);root.setPadding(dp(18),dp(20),dp(18),dp(12));
+        if(Build.VERSION.SDK_INT>=35)root.setOnApplyWindowInsetsListener((v,in)->{android.graphics.Insets x=in.getInsets(WindowInsets.Type.systemBars());v.setPadding(dp(18)+x.left,dp(14)+x.top,dp(18)+x.right,dp(8)+x.bottom);return in;});
+        TextView logo=text("fever",38,FG);logo.setTypeface(Typeface.create("serif",Typeface.NORMAL));root.addView(logo);root.addView(text("FDR BRIDGE    /    PHOTO ARCHIVE",12,MUTED));
+        LinearLayout controls=new LinearLayout(this);controls.addView(btn("Pasta Snapseed",this::pick),new LinearLayout.LayoutParams(0,-2,1));controls.addView(btn("Google Drive",this::account),new LinearLayout.LayoutParams(0,-2,1));root.addView(controls);
+        state=text("",13,MUTED);root.addView(state);
+        LinearLayout bar=new LinearLayout(this);for(String n:new String[]{"Inbox","Archive","Queue","Posted"}){bar.addView(btn(n,()->{filter=n;focused="";renderList();}),new LinearLayout.LayoutParams(0,-2,1));}root.addView(bar);
+        LinearLayout actions=new LinearLayout(this);actions.addView(btn("Sincronizar",()->{BridgeWorker.kick(this);toast("Verificação solicitada.");}),new LinearLayout.LayoutParams(0,-2,1));actions.addView(btn("Incluir anteriores",this::old),new LinearLayout.LayoutParams(0,-2,1));root.addView(actions);
+        ScrollView scroll=new ScrollView(this);items=col();scroll.addView(items);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));setContentView(root);renderList();
+    }
+    String label(Store.Photo p){if(p.stage.equals("PUBLISHED"))return "Publicado no site";if(p.decision==1)return p.stage.equals("QUEUED")?"Na fila do GitHub":"Aprovado · aguardando envio";return p.stage.equals("BACKED_UP")?"Backup confirmado no Drive":"Original preservado localmente";}
+    void renderList(){
+        if(items==null)return;
+        android.content.SharedPreferences pref=Store.prefs(this);
+        state.setText((pref.getString("tree","").isEmpty()?"Selecione a pasta de exportação do Snapseed.":"Pasta conectada.")+"\n"+pref.getString("status","Aguardando primeira verificação."));
+        items.removeAllViews();int n=0;
+        try(Store s=new Store(this)){
+            for(Store.Photo p:s.all()){
+                boolean show=filter.equals("Inbox")?p.decision==0:filter.equals("Archive")?p.decision!=1:filter.equals("Queue")?p.decision==1&&!p.stage.equals("PUBLISHED"):p.stage.equals("PUBLISHED");
+                if(!show&&!p.hash.equals(focused))continue;
+                if(++n>50)break;
+                LinearLayout card=col();card.setPadding(dp(10),dp(10),dp(10),dp(10));card.setBackgroundColor(PANEL);
+                android.graphics.Bitmap bm=Store.thumb(p.file(this),360);
+                if(bm!=null){ImageView image=new ImageView(this);image.setImageBitmap(bm);image.setScaleType(ImageView.ScaleType.FIT_CENTER);card.addView(image,new LinearLayout.LayoutParams(-1,dp(190)));}
+                card.addView(text(p.name,15,FG));card.addView(text(label(p),12,MUTED));
+                if(p.decision!=1){
+                    card.addView(btn("Sim, publicar no site",()->decide(p,1)));
+                    if(p.decision==0)card.addView(btn("Só arquivar",()->decide(p,2)));
+                }
+                LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.bottomMargin=dp(12);items.addView(card,lp);
+            }
+        }
+        if(n==0)items.addView(text("Nenhuma fotografia nesta seção.",15,MUTED));
+    }
+    void decide(Store.Photo p,int d){
+        try(Store s=new Store(this)){s.decide(p.hash,d);}
+        getSystemService(NotificationManager.class).cancel(p.hash.hashCode());focused="";BridgeWorker.kick(this);renderList();
+        toast(d==1?"Aprovada para publicação no site.":"Mantida no acervo.");
+    }
+    void pick(){
+        Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+        startActivityForResult(i,PICK);
+    }
+    void old(){
+        if(Store.prefs(this).getString("tree","").isEmpty()){toast("Escolha a pasta primeiro.");return;}
+        new AlertDialog.Builder(this).setTitle("Incluir fotos anteriores?").setMessage("Todas as imagens elegíveis da pasta serão copiadas para o acervo local e, quando conectado, para o Master Archive. Nenhuma será publicada sem aprovação.").setNegativeButton("Cancelar",null).setPositiveButton("Incluir",(d,w)->{Store.prefs(this).edit().putLong("since",0).apply();BridgeWorker.kick(this);}).show();
+    }
+    void account(){
+        EditText email=new EditText(this);email.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);email.setSingleLine(true);email.setText(Store.prefs(this).getString("email",""));
+        new AlertDialog.Builder(this).setTitle("Conectar Google Drive").setMessage("Use a conta que contém as três pastas FDR. O Google exige autorização de Drive para acessar pastas existentes. O Bridge usa somente as pastas FDR, sem salvar a senha ou token.").setView(email)
+        .setNegativeButton("Cancelar",null).setPositiveButton("Autorizar",(d,w)->{
+            String e=email.getText().toString().trim();if(!android.util.Patterns.EMAIL_ADDRESS.matcher(e).matches()){toast("Informe um e-mail válido.");return;}
+            Store.prefs(this).edit().putString("email",e).putBoolean("authorized",false).apply();authorize(e);
+        }).show();
+    }
+    void authorize(String email){
+        Identity.getAuthorizationClient(this).authorize(Cloud.request(email)).addOnSuccessListener(r->{
+            if(r.hasResolution()){
+                try{startIntentSenderForResult(r.getPendingIntent().getIntentSender(),AUTH,null,0,0,0);}catch(Exception e){toast("Não foi possível abrir a autorização.");}
+            }else if(r.getAccessToken()!=null)authorized();else toast("Autorização não concluída.");
+        }).addOnFailureListener(e->{BridgeWorker.status(this,"Google Drive: autorização indisponível. Verifique o cliente OAuth e a assinatura do APK.");renderList();toast("Falha de autorização. Verifique a configuração OAuth.");});
+    }
+    void authorized(){Store.prefs(this).edit().putBoolean("authorized",true).apply();BridgeWorker.kick(this);toast("Autorização recebida. Validando pastas.");}
+    @Override protected void onActivityResult(int req,int res,Intent data){
+        super.onActivityResult(req,res,data);if(res!=RESULT_OK||data==null)return;
+        if(req==PICK){
+            Uri tree=data.getData();if(tree==null)return;
+            try{getContentResolver().takePersistableUriPermission(tree,Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                Store.prefs(this).edit().putString("tree",tree.toString()).putLong("since",System.currentTimeMillis()).apply();BridgeWorker.kick(this);toast("Pasta selecionada. Novas exportações serão detectadas.");renderList();
+            }catch(Exception e){toast("Não foi possível persistir o acesso à pasta.");}
+        }else if(req==AUTH){try{AuthorizationResult r=Identity.getAuthorizationClient(this).getAuthorizationResultFromIntent(data);if(r.getAccessToken()!=null)authorized();}catch(Exception e){toast("Autorização não concluída.");}}
+    }
+    void toast(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
+}

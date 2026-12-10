@@ -1,6 +1,6 @@
-"""Read-only visual matching diagnostic for FDR.
-No publishing, no Drive writes, no network access except authenticated Drive reads.
-Only aggregate scores and grid positions are printed, never filenames or images.
+"""FDR visual matching. Default is diagnostic; --publish requires the archive workflow.
+Drive access remains read-only. Only strongly matched originals enter the existing archive importer.
+Never print private file IDs, names or unpublished images.
 """
 import argparse
 import io
@@ -195,7 +195,7 @@ def site_candidates():
             raise ValueError("Unexpected site archive path")
         yield ident,(root/rel).read_bytes()
 
-def evaluate_site_first(screenshot, candidates, top_pct, rows, layout='auto'):
+def evaluate_site_first(screenshot, candidates, top_pct, rows, layout='auto', selected=None):
     patches=grid_patches(screenshot, top_pct, rows, layout)
     site_rank, site_count=rank_patches(patches,site_candidates(),"Published site")
     report={}
@@ -216,9 +216,11 @@ def evaluate_site_first(screenshot, candidates, top_pct, rows, layout='auto'):
             raise ValueError("Empty candidate archive")
         for i, ranked in zip(pending,master_rank):
             report[i]=classify(ranked,i+1,"master")
+            if selected is not None and report[i]["status"]=="candidate" and len(ranked)>=2 and ranked[0][0]>=.98 and ranked[0][0]-ranked[1][0]>=.03 and site_rank[i][0][0]<.95:
+                selected.append((i+1,ranked[0][1]))
     return {"images_scanned":count,"site_images_scanned":site_count,"tiles":[report[i] for i in range(len(patches))],"mode":"diagnostic_only"}
 
-def drive_run(top_pct, rows, full_scan=False, layout='auto'):
+def drive_run(top_pct, rows, full_scan=False, layout='auto', publish=False):
     from google.oauth2 import service_account
     from google.auth.transport.requests import AuthorizedSession
     info=json.loads(os.environ["FDR_DRIVE_CREDENTIALS"])
@@ -244,7 +246,7 @@ def drive_run(top_pct, rows, full_scan=False, layout='auto'):
             result=[]
             token=None
             while True:
-                params={"q":f"'{folder}' in parents and trashed = false","fields":"nextPageToken,incompleteSearch,files(id,mimeType,size,modifiedTime,capabilities(canDownload))","orderBy":"modifiedTime desc","pageSize":100,"supportsAllDrives":"true","includeItemsFromAllDrives":"true"}
+                params={"q":f"'{folder}' in parents and trashed = false","fields":"nextPageToken,incompleteSearch,files(id,mimeType,size,modifiedTime,md5Checksum,capabilities(canDownload))","orderBy":"modifiedTime desc","pageSize":100,"supportsAllDrives":"true","includeItemsFromAllDrives":"true"}
                 if token: params["pageToken"]=token
                 with get(api,params=params) as r: data=r.json()
                 if data.get("incompleteSearch"): raise RuntimeError("Incomplete folder listing")
@@ -266,6 +268,9 @@ def drive_run(top_pct, rows, full_scan=False, layout='auto'):
                     data.extend(chunk)
                     if len(data)>MAX_BYTES: raise ValueError("Image too large")
             if len(data)!=size: raise ValueError("Incomplete image")
+            if f.get("md5Checksum"):
+                import hashlib
+                if hashlib.md5(data).hexdigest()!=f["md5Checksum"]: raise ValueError("Image changed during scan")
             return bytes(data)
         screens=listing(os.environ.get("FDR_SCREENSHOTS_FOLDER_ID","").strip(),"Screenshots")
         master=listing(os.environ.get("FDR_MASTER_FOLDER_ID","").strip(),"Master archive")
@@ -274,7 +279,33 @@ def drive_run(top_pct, rows, full_scan=False, layout='auto'):
         candidates=((f["id"],download(f)) for f in master)
         if full_scan:
             return evaluate(screen,candidates,top_pct,rows,layout)
-        return evaluate_site_first(screen,candidates,top_pct,rows,layout)
+        selected=[]
+        report=evaluate_site_first(screen,candidates,top_pct,rows,layout,selected if publish else None)
+        if publish:
+            from sync_drive import plan, stable_id, MAX_NEW
+            if len(selected)>MAX_NEW:
+                raise ValueError("Too many new visual matches; manual review required")
+            if len({key for _,key in selected})!=len(selected):
+                raise ValueError("One original matched multiple tiles; manual review required")
+            import hashlib
+            from datetime import datetime, timezone
+            by_id={f["id"]:f for f in master}
+            entries=[]
+            patches=grid_patches(screen,top_pct,rows,layout)
+            for slot,key in sorted(selected,reverse=True):
+                f=by_id[key]
+                data=download(f)
+                if not f.get("md5Checksum") or hashlib.md5(data).hexdigest()!=f["md5Checksum"]:
+                    raise ValueError("Selected original changed or checksum unavailable")
+                if score_image(decode(data),[patches[slot-1]])[0]<.98:
+                    raise ValueError("Selected original failed repeat verification")
+                entries.append((data,datetime.now(timezone.utc).isoformat()))
+                print(f"Approved grid slot {slot}; archive ID {stable_id(data)}; source fingerprint {hashlib.sha256(key.encode()).hexdigest()}",flush=True)
+            report["imported"]=plan(entries,apply=True) if entries else 0
+            report["mode"]="visual_archive_import"
+            report["approved_slots"]=[slot for slot,_ in selected]
+            print(f"Visual import: {report['imported']} new archive entries; ambiguous tiles not imported",flush=True)
+        return report
 
 def main():
     p=argparse.ArgumentParser()
@@ -283,22 +314,26 @@ def main():
     p.add_argument("--local-screen",type=Path)
     p.add_argument("--local-dir",type=Path)
     p.add_argument("--full-scan",action="store_true")
+    p.add_argument("--publish",action="store_true")
     p.add_argument("--layout",choices=["auto","mobile","desktop_fireshot"],default="auto")
     a=p.parse_args()
+    if a.publish and (a.full_scan or a.local_screen or a.local_dir or a.layout!="auto" or os.environ.get("FDR_ALLOW_VISUAL_IMPORT")!="1"):
+        p.error("Publishing is restricted to the archive workflow, automatic grid and site-first scan")
     if a.local_screen and a.local_dir:
         candidates=((f.name,f.read_bytes()) for f in sorted(a.local_dir.iterdir()) if f.suffix.lower() in (".jpg",".jpeg",".png",".webp"))
         result=evaluate(decode(a.local_screen.read_bytes()),candidates,a.top_pct,a.rows,a.layout)
     else:
-        result=drive_run(a.top_pct,a.rows,a.full_scan,a.layout)
+        result=drive_run(a.top_pct,a.rows,a.full_scan,a.layout,a.publish)
     print(json.dumps(result,indent=2))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out:
-            out.write("## FDR Visual Match — read-only diagnostic\n\n")
+            out.write("## FDR Visual Match — "+result["mode"]+"\n\n")
             out.write(f"Master images scanned: {result['images_scanned']}; site images scanned: {result['site_images_scanned']}\n\n")
             out.write("| Grid slot | Best score | Runner-up | Status | Source |\n|---:|---:|---:|---|---|\n")
             for t in result["tiles"]:
                 out.write(f"| {t['slot']} | {t['score']:.4f} | {t['runner_up']:.4f} | {t['status']} | {t['source']} |\n")
-            out.write("\nScores are correlations, not probabilities. No publishing or Drive changes.\n")
+            out.write("\nScores are correlations, not probabilities. Drive remains unchanged.\n")
+            if a.publish: out.write(f"\nNew archive entries: {result['imported']}; deployment pending.\n")
 
 if __name__=="__main__":
     main()

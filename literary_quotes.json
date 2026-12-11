@@ -480,6 +480,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "It was in the blue room where stood the prince, with a group of pale courtiers by his side."
         }
+      },
+      {
+        "text": "how oft, In darkness, and amid the many shapes Of joyless day-light;",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true,
+        "verification": {
+          "revision": 13392282,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "and of all that we behold From this green earth;"
+        }
       }
     ],
     "95291623391937312700167909366": [
@@ -1169,6 +1182,66 @@
           "anchorQuote": "There were buffoons, there were improvisatori, there were ballet-dancers, there were musicians, there was Beauty, there was wine."
         }
       }
+    ],
+    "95849781254409195957876769222": [
+      {
+        "text": "But, in spite of these things, it was a gay and magnificent revel.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "“Who dares?” he demanded hoarsely of the courtiers who stood near him—“who dares insult us with this blasphemous mockery?"
+        }
+      }
+    ],
+    "97569525626550695029299533683": [
+      {
+        "text": "when like a roe I bounded o'er the mountains, by the sides Of the deep rivers, and the lonely streams, Wherever nature led;",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true,
+        "verification": {
+          "revision": 13392282,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "and of all that we behold From this green earth;"
+        }
+      }
+    ],
+    "18109031438010351": [
+      {
+        "text": "His plans were bold and fiery, and his conceptions glowed with barbaric lustre.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "“Who dares?” he demanded hoarsely of the courtiers who stood near him—“who dares insult us with this blasphemous mockery?"
+        }
+      }
+    ],
+    "18135087424695118": [
+      {
+        "text": "And Darkness and Decay and the Red Death held illimitable dominion over all.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "“Who dares?” he demanded hoarsely of the courtiers who stood near him—“who dares insult us with this blasphemous mockery?"
+        }
+      }
     ]
   },
   "attempts": {
@@ -1237,7 +1310,7 @@
       "status": "published_fallback"
     },
     "99098299062065519550890478158": {
-      "at": 1796869098,
+      "at": 1797019500,
       "status": "published_fallback"
     },
     "95291623391937312700167909366": {
@@ -1422,6 +1495,22 @@
     },
     "18110300690639521": {
       "at": 1797003918,
+      "status": "published_fallback"
+    },
+    "95849781254409195957876769222": {
+      "at": 1797019500,
+      "status": "published_fallback"
+    },
+    "97569525626550695029299533683": {
+      "at": 1797019500,
+      "status": "published_fallback"
+    },
+    "18109031438010351": {
+      "at": 1797019500,
+      "status": "published_fallback"
+    },
+    "18135087424695118": {
+      "at": 1797019500,
       "status": "published_fallback"
     }
   }

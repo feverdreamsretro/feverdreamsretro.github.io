@@ -1,5 +1,33 @@
 [
   {
+    "id": "95849781254409195957876769222",
+    "code": 200,
+    "date": "2026-12-11T19:43:24.814Z",
+    "caption": "",
+    "width": 1000,
+    "height": 753,
+    "full": "photographs/full/95849781254409195957876769222.jpg",
+    "thumb": "photographs/thumbnails/95849781254409195957876769222.jpg",
+    "title": "",
+    "studyTitle": "City Street and Buildings",
+    "studyDescription": "A low-resolution photograph captures several multi-story buildings and dark trees under a bright blue sky filled with white clouds, with vehicles parked along the bottom.",
+    "alt": "A low-resolution photograph captures several multi-story buildings and dark trees under a bright blue sky filled with white clouds, with vehicles parked along the bottom."
+  },
+  {
+    "id": "97569525626550695029299533683",
+    "code": 199,
+    "date": "2026-12-11T18:50:45.267Z",
+    "caption": "",
+    "width": 1000,
+    "height": 563,
+    "full": "photographs/full/97569525626550695029299533683.jpg",
+    "thumb": "photographs/thumbnails/97569525626550695029299533683.jpg",
+    "title": "",
+    "studyTitle": "Outdoor Market Aisle",
+    "studyDescription": "An outdoor market aisle features large orange awnings overhead, stacked goods on wooden tables lining the sides, and a few people walking through the center.",
+    "alt": "An outdoor market aisle features large orange awnings overhead, stacked goods on wooden tables lining the sides, and a few people walking through the center."
+  },
+  {
     "id": "90328524105854924708247945944",
     "code": 198,
     "date": "2026-12-11T13:57:59.024Z",

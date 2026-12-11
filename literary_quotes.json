@@ -327,6 +327,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "The fourth was furnished and lighted with orange—the fifth with white—the sixth with violet."
         }
+      },
+      {
+        "text": "Thou wanderer through the woods, How often has my spirit turned to thee!",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true,
+        "verification": {
+          "revision": 13392282,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "five summers, with the length Of five long winters!"
+        }
       }
     ],
     "17879546697587334": [
@@ -759,6 +772,36 @@
           "anchorQuote": "Once again I see These hedge-rows, hardly hedge-rows, little lines Of sportive wood run wild;"
         }
       }
+    ],
+    "18365806783223166": [
+      {
+        "text": "To and fro in the seven chambers there stalked, in fact, a multitude of dreams.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "A strong and lofty wall girdled it in."
+        }
+      }
+    ],
+    "18082874246408285": [
+      {
+        "text": "But now there were twelve strokes to be sounded by the bell of the clock;",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "A strong and lofty wall girdled it in."
+        }
+      }
     ]
   },
   "attempts": {
@@ -807,7 +850,7 @@
       "status": "published_fallback"
     },
     "18135773446788978": {
-      "at": 1796868434,
+      "at": 1796948316,
       "status": "published_fallback"
     },
     "17879546697587334": {
@@ -920,6 +963,14 @@
     },
     "17875952871673198": {
       "at": 1796947015,
+      "status": "published_fallback"
+    },
+    "18365806783223166": {
+      "at": 1796948316,
+      "status": "published_fallback"
+    },
+    "18082874246408285": {
+      "at": 1796948316,
       "status": "published_fallback"
     }
   }

@@ -508,6 +508,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "The landscape with the quiet of the sky"
         }
+      },
+      {
+        "text": "The “Red Death” had long devastated the country.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "But, in spite of these things, it was a gay and magnificent revel."
+        }
       }
     ],
     "92916594314363833267327481845": [
@@ -1242,6 +1255,111 @@
           "anchorQuote": "“Who dares?” he demanded hoarsely of the courtiers who stood near him—“who dares insult us with this blasphemous mockery?"
         }
       }
+    ],
+    "90527451870974640833406847252": [
+      {
+        "text": "I replied—\"This is nothing but dreaming: Let us on by this tremulous light!",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "And we passed to the end of the vista, But were stopped by the door of a tomb"
+        }
+      }
+    ],
+    "99888004648738165753948934722": [
+      {
+        "text": "Its pendulum swung to and fro with a dull, heavy, monotonous clang;",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "But, in spite of these things, it was a gay and magnificent revel."
+        }
+      }
+    ],
+    "90796376228395367760576349729": [
+      {
+        "text": "The landscape with the quiet of the sky.",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true,
+        "verification": {
+          "revision": 13392282,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "when like a roe I bounded o'er the mountains, by the sides Of the deep rivers, and the lonely streams, Wherever nature led;"
+        }
+      }
+    ],
+    "90374488409023887946784102422": [
+      {
+        "text": "—Once again Do I behold these steep and lofty cliffs, Which on a wild secluded scene impress Thoughts of more deep seclusion;",
+        "author": "William Wordsworth",
+        "work": "Lines written a few miles above Tintern Abbey",
+        "year": "1798",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13392282",
+        "approved": true,
+        "verification": {
+          "revision": 13392282,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "when like a roe I bounded o'er the mountains, by the sides Of the deep rivers, and the lonely streams, Wherever nature led;"
+        }
+      }
+    ],
+    "93488255196946628875332085282": [
+      {
+        "text": "He had directed, in great part, the moveable embellishments of the seven chambers, upon occasion of this great fete ;",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "But, in spite of these things, it was a gay and magnificent revel."
+        }
+      }
+    ],
+    "18121732088104012": [
+      {
+        "text": "and there was an uneasy cessation of all things as before.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "But, in spite of these things, it was a gay and magnificent revel."
+        }
+      }
+    ],
+    "18136591720794325": [
+      {
+        "text": "But to the chamber which lies most westwardly of the seven, there are now none of the maskers who venture;",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "But, in spite of these things, it was a gay and magnificent revel."
+        }
+      }
     ]
   },
   "attempts": {
@@ -1314,7 +1432,7 @@
       "status": "published_fallback"
     },
     "95291623391937312700167909366": {
-      "at": 1796869098,
+      "at": 1797023881,
       "status": "published_fallback"
     },
     "92916594314363833267327481845": {
@@ -1511,6 +1629,34 @@
     },
     "18135087424695118": {
       "at": 1797019500,
+      "status": "published_fallback"
+    },
+    "90527451870974640833406847252": {
+      "at": 1797023881,
+      "status": "published_fallback"
+    },
+    "99888004648738165753948934722": {
+      "at": 1797023881,
+      "status": "published_fallback"
+    },
+    "90796376228395367760576349729": {
+      "at": 1797023881,
+      "status": "published_fallback"
+    },
+    "90374488409023887946784102422": {
+      "at": 1797023881,
+      "status": "published_fallback"
+    },
+    "93488255196946628875332085282": {
+      "at": 1797023881,
+      "status": "published_fallback"
+    },
+    "18121732088104012": {
+      "at": 1797023881,
+      "status": "published_fallback"
+    },
+    "18136591720794325": {
+      "at": 1797023881,
       "status": "published_fallback"
     }
   }

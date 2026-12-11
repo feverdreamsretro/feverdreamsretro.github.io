@@ -1,6 +1,8 @@
 name: FDR - Sincronizar acervo e publicar
 on:
   schedule:
+    - cron: '17,47 0-10,12-22 * * *'
+    - cron: '47 11,23 * * *'
     - cron: '17 11,23 * * *'
   workflow_dispatch:
     inputs:
@@ -9,14 +11,12 @@ on:
         type: boolean
         default: true
       source:
-        description: 'auto: fila de aprovados + print do Instagram; drive/visual/behold: fontes isoladas'
+        description: 'drive: fila aprovada; visual: reconhecimento manual de contingência'
         type: choice
         options:
-          - auto
           - drive
           - visual
-          - behold
-        default: auto
+        default: drive
   push:
     branches: [main]
 permissions:
@@ -31,6 +31,8 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: write
+    outputs:
+      deploy_needed: ${{ steps.publish_check.outputs.needed }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -40,37 +42,8 @@ jobs:
           python-version: '3.12'
       - name: Install image processor
         run: python -m pip install 'Pillow>=11.3,<13'
-      - name: Test Behold import locally without network or credentials
-        if: github.event_name == 'workflow_dispatch' && inputs.import_photos && inputs.source == 'behold'
-        run: |
-          python - <<'PY'
-          import io, json, tempfile
-          from pathlib import Path
-          from PIL import Image
-          from sync_behold import sync
-          with tempfile.TemporaryDirectory() as d:
-              root = Path(d)
-              old = {'id':'12345','code':1}
-              (root/'archive.json').write_text(json.dumps([old]))
-              image = io.BytesIO()
-              Image.new('RGB',(1600,900),(80,90,100)).save(image,'PNG')
-              post = {'id':'12346','mediaType':'IMAGE','timestamp':'2026-01-01T00:00:00Z','sizes':{'large':{'mediaUrl':'https://behold.pictures/test.webp'}}}
-              feed = {'username':'fever.dreams.retro','posts':[post,dict(post,id='12345')]}
-              def describe(im):
-                  assert im.size == (1000,562) or im.size == (1000,563)
-                  return 'Synthetic Test', 'A rectangular test image contains a single flat color across its entire surface.'
-              opts = {'root':root,'downloader':lambda url:image.getvalue(),'describer':describe,'apply':True}
-              assert sync(feed,**opts)==1
-              records=json.loads((root/'archive.json').read_text())
-              assert len(records)==2 and records[1]==old
-              for key,maxsize in [('full',1000),('thumb',400)]:
-                  with Image.open(root/records[0][key]) as im:
-                      assert max(im.size)<=maxsize and im.format=='JPEG'
-              assert sync(feed,**opts)==0
-              print('Synthetic import and duplicate protection OK')
-          PY
       - name: Complete pending photo descriptions (optional, bounded)
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos)
+        if: (github.event_name == 'schedule' && github.event.schedule == '17 11,23 * * *') || (github.event_name == 'workflow_dispatch' && inputs.import_photos)
         continue-on-error: true
         timeout-minutes: 8
         env:
@@ -79,34 +52,28 @@ jobs:
           python -m py_compile description_auto.py
           python description_auto.py --self-test
           python description_auto.py --limit 3
-      - name: Import new photographs from Behold
-        if: github.event_name == 'workflow_dispatch' && inputs.import_photos && inputs.source == 'behold'
-        env:
-          BEHOLD_FEED_URL: ${{ secrets.BEHOLD_FEED_URL }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python sync_behold.py --apply
       - name: Install and test Drive import client
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos && (inputs.source == 'auto' || inputs.source == 'drive'))
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos && inputs.source == 'drive')
         run: |
           python -m pip install 'google-auth>=2.40,<3' 'requests>=2.32,<3'
           python -m py_compile sync_drive.py
           python sync_drive.py --self-test
       - name: Import new photographs from Drive
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos && (inputs.source == 'auto' || inputs.source == 'drive'))
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos && inputs.source == 'drive')
         env:
           FDR_DRIVE_CREDENTIALS: ${{ secrets.FDR_DRIVE_CREDENTIALS }}
           FDR_DRIVE_FOLDER_ID: ${{ secrets.FDR_DRIVE_FOLDER_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python sync_drive.py --apply
       - name: Install and validate Visual Match
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos && (inputs.source == 'auto' || inputs.source == 'visual'))
+        if: github.event_name == 'workflow_dispatch' && inputs.import_photos && inputs.source == 'visual'
         run: |
           python -m pip install 'opencv-python-headless>=4.10,<5' 'numpy>=2,<3' 'google-auth>=2.40,<3' 'requests>=2.32,<3'
           python -m py_compile visual_match.py sync_drive.py
           python sync_drive.py --self-test
           python visual_match.py --self-test
       - name: Import confirmed originals from visual matching
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos && (inputs.source == 'auto' || inputs.source == 'visual'))
+        if: github.event_name == 'workflow_dispatch' && inputs.import_photos && inputs.source == 'visual'
         timeout-minutes: 45
         env:
           FDR_ALLOW_VISUAL_IMPORT: '1'
@@ -115,8 +82,16 @@ jobs:
           FDR_SCREENSHOTS_FOLDER_ID: ${{ secrets.FDR_SCREENSHOTS_FOLDER_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -u visual_match.py --layout auto --publish
+      - name: Check for new archive entries
+        id: new_entries
+        run: |
+          if git diff --quiet -- archive.json; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Enrich literary studies (optional, bounded)
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.import_photos)
+        if: steps.new_entries.outputs.changed == 'true' || (github.event_name == 'schedule' && github.event.schedule == '17 11,23 * * *') || (github.event_name == 'workflow_dispatch' && inputs.import_photos)
         continue-on-error: true
         timeout-minutes: 8
         env:
@@ -156,6 +131,32 @@ jobs:
           print(f'Archive validated: {len(archive)} photographs; {len(archive)-len(old)} new')
           PY
           python build_data.py
+      - name: Determine whether deployment is needed
+        id: publish_check
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python - <<'PY'
+          import os, hashlib, time, urllib.request
+          from pathlib import Path
+          needed = True
+          if os.environ['EVENT_NAME'] == 'schedule':
+              try:
+                  current = Path('data.js').read_bytes()
+                  digest = hashlib.sha256(current).hexdigest()[:20]
+                  url = 'https://feverdreamsretro.github.io/'
+                  suffix = '?fdrcheck=' + str(time.time_ns())
+                  with urllib.request.urlopen(url + 'data.js' + suffix, timeout=20) as res:
+                      live = res.read(12_000_001)
+                  with urllib.request.urlopen(url + suffix, timeout=20) as res:
+                      html = res.read(2_000_001).decode('utf-8')
+                  needed = live != current or ('data.js?v=' + digest) not in html
+              except Exception:
+                  print('Live revision unavailable; deploying for recovery')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write('needed=' + str(needed).lower() + '\n')
+          print('Deployment needed:', needed)
+          PY
       - name: Save newly imported photographs to main
         run: |
           git add -- archive.json data.js photographs/ literary_quotes.json
@@ -168,6 +169,7 @@ jobs:
             git push origin HEAD:main
           fi
       - name: Prepare static site without scripts or credentials
+        if: steps.publish_check.outputs.needed == 'true'
         run: |
           mkdir -p _site
           cp index.html style.css script.js data.js _site/
@@ -188,10 +190,12 @@ jobs:
           print(f'Archive cache version: {digest}')
           PY
       - uses: actions/upload-pages-artifact@v4
+        if: steps.publish_check.outputs.needed == 'true'
         with:
           path: _site
   deploy:
     needs: prepare
+    if: needs.prepare.outputs.deploy_needed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

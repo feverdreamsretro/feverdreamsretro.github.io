@@ -355,6 +355,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "The fourth was furnished and lighted with orange—the fifth with white—the sixth with violet."
         }
+      },
+      {
+        "text": "The Russians opened on them with guns from the redoubts on the right, with volleys of musketry and rifles.",
+        "author": "William Howard Russell",
+        "work": "The Charge of the Light Brigade",
+        "year": "1854",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/16316666",
+        "approved": true,
+        "verification": {
+          "revision": 16316666,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "They advanced in two lines, quickening the pace as they closed towards the enemy."
+        }
       }
     ],
     "90296105021733351815304321013": [
@@ -802,6 +815,66 @@
           "anchorQuote": "A strong and lofty wall girdled it in."
         }
       }
+    ],
+    "99684814039050473527132084201": [
+      {
+        "text": "At 11:00 our Light Cavalry Brigade rushed to the front...",
+        "author": "William Howard Russell",
+        "work": "The Charge of the Light Brigade",
+        "year": "1854",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/16316666",
+        "approved": true,
+        "verification": {
+          "revision": 16316666,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "They advanced in two lines, quickening the pace as they closed towards the enemy."
+        }
+      }
+    ],
+    "92786533541999469348328784495": [
+      {
+        "text": "And the life of the ebony clock went out with that of the last of the gay.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "A strong and lofty wall girdled it in."
+        }
+      }
+    ],
+    "18134374933691612": [
+      {
+        "text": "and thus it happened, perhaps that more of thought crept, with more of time, into the meditations of the thoughtful among those who revelled.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "A strong and lofty wall girdled it in."
+        }
+      }
+    ],
+    "18159483376528389": [
+      {
+        "text": "They were exposed to an oblique fire from the batteries on the hills on both sides, as well as to a direct fire of musketry.",
+        "author": "William Howard Russell",
+        "work": "The Charge of the Light Brigade",
+        "year": "1854",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/16316666",
+        "approved": true,
+        "verification": {
+          "revision": 16316666,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "They advanced in two lines, quickening the pace as they closed towards the enemy."
+        }
+      }
     ]
   },
   "attempts": {
@@ -854,7 +927,7 @@
       "status": "published_fallback"
     },
     "17879546697587334": {
-      "at": 1796868434,
+      "at": 1796953789,
       "status": "published_fallback"
     },
     "90296105021733351815304321013": {
@@ -971,6 +1044,22 @@
     },
     "18082874246408285": {
       "at": 1796948316,
+      "status": "published_fallback"
+    },
+    "99684814039050473527132084201": {
+      "at": 1796953789,
+      "status": "published_fallback"
+    },
+    "92786533541999469348328784495": {
+      "at": 1796953789,
+      "status": "published_fallback"
+    },
+    "18134374933691612": {
+      "at": 1796953789,
+      "status": "published_fallback"
+    },
+    "18159483376528389": {
+      "at": 1796953789,
       "status": "published_fallback"
     }
   }

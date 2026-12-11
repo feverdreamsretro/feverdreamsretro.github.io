@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parent
 API = "https://www.googleapis.com/drive/v3/files"
 MAX_BYTES = 30_000_000
 MAX_NEW = 12
+# Explicitly withdrawn archive IDs; also applies to visual_match via plan().
+WITHDRAWN_IDS = {"94286735150690835821416371309"}
 Image.MAX_IMAGE_PIXELS = 60_000_000
 TYPES = {"image/jpeg", "image/png", "image/webp"}
 
@@ -61,6 +63,9 @@ def plan(entries, root=ROOT, apply=False, describer=None):
     repeated=0
     for data,created in entries:
         ident=stable_id(data)
+        if ident in WITHDRAWN_IDS:
+            print("Withdrawn photograph skipped")
+            continue
         if ident in known:
             repeated+=1
             continue
@@ -183,6 +188,10 @@ def self_test():
         data,_=jpeg(image,1600,95)
         entry=(data,"2026-01-01T00:00:00Z")
         assert plan([entry],root)==0
+        assert json.loads((root/"archive.json").read_text())==[]
+        from unittest.mock import patch
+        with patch(__name__+".WITHDRAWN_IDS",{stable_id(data)}):
+            assert plan([entry],root,True)==0
         assert json.loads((root/"archive.json").read_text())==[]
         assert plan([entry],root,True,lambda im:("Synthetic Test","An image contains one color over the whole area."))==1
         old=(root/"archive.json").read_bytes()

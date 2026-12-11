@@ -172,6 +172,21 @@ jobs:
           mkdir -p _site
           cp index.html style.css script.js data.js _site/
           cp -r photographs _site/
+          # Give each archive revision its own browser cache key. Keep data.js
+          # at its original path for the Android Bridge and direct consumers.
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          root = Path('_site')
+          index = root / 'index.html'
+          html = index.read_text(encoding='utf-8')
+          old = 'src="data.js"'
+          assert html.count(old) == 1, 'Expected exactly one archive script'
+          digest = hashlib.sha256((root/'data.js').read_bytes()).hexdigest()[:20]
+          html = html.replace(old, f'src="data.js?v={digest}"')
+          index.write_text(html, encoding='utf-8')
+          print(f'Archive cache version: {digest}')
+          PY
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

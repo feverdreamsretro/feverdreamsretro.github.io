@@ -424,6 +424,19 @@
             }
           ]
         }
+      },
+      {
+        "text": "The Russian gunners, when the storm of cavalry passed, returned to their guns.",
+        "author": "William Howard Russell",
+        "work": "The Charge of the Light Brigade",
+        "year": "1854",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/16316666",
+        "approved": true,
+        "verification": {
+          "revision": 16316666,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The first line was broken -- it was joined by the second, they never halted or checked their speed an instant."
+        }
       }
     ],
     "93574051295750548887581151012": [
@@ -1068,6 +1081,36 @@
           "anchorQuote": "And the life of the ebony clock went out with that of the last of the gay."
         }
       }
+    ],
+    "18043947473647951": [
+      {
+        "text": "Blood was its Avator and its seal—the redness and the horror of blood.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "There were buffoons, there were improvisatori, there were ballet-dancers, there were musicians, there was Beauty, there was wine."
+        }
+      }
+    ],
+    "18118539995172663": [
+      {
+        "text": "It was night in the lonesome October Of my most immemorial year;",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "And we passed to the end of the vista, But were stopped by the door of a tomb"
+        }
+      }
     ]
   },
   "attempts": {
@@ -1128,8 +1171,8 @@
       "status": "published_fallback"
     },
     "96693947536854455448011009006": {
-      "at": 1796869098,
-      "status": "published"
+      "at": 1796992618,
+      "status": "published_fallback"
     },
     "93574051295750548887581151012": {
       "at": 1796869098,
@@ -1301,6 +1344,14 @@
     },
     "18137709034814208": {
       "at": 1796966446,
+      "status": "published_fallback"
+    },
+    "18043947473647951": {
+      "at": 1796992618,
+      "status": "published_fallback"
+    },
+    "18118539995172663": {
+      "at": 1796992618,
       "status": "published_fallback"
     }
   }

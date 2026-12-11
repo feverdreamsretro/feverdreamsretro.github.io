@@ -452,6 +452,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "The landscape with the quiet of the sky"
         }
+      },
+      {
+        "text": "The courtiers, having entered, brought furnaces and massy hammers and welded the bolts.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "There were buffoons, there were improvisatori, there were ballet-dancers, there were musicians, there was Beauty, there was wine."
+        }
       }
     ],
     "99098299062065519550890478158": [
@@ -1111,6 +1124,51 @@
           "anchorQuote": "And we passed to the end of the vista, But were stopped by the door of a tomb"
         }
       }
+    ],
+    "90328524105854924708247945944": [
+      {
+        "text": "“Who dares?” he demanded hoarsely of the courtiers who stood near him—“who dares insult us with this blasphemous mockery?",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "There were buffoons, there were improvisatori, there were ballet-dancers, there were musicians, there was Beauty, there was wine."
+        }
+      }
+    ],
+    "18121248919999955": [
+      {
+        "text": "But first let me tell of the rooms in which it was held.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "There were buffoons, there were improvisatori, there were ballet-dancers, there were musicians, there was Beauty, there was wine."
+        }
+      }
+    ],
+    "18110300690639521": [
+      {
+        "text": "as might have been expected from the duke's love of the bizarre .",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "There were buffoons, there were improvisatori, there were ballet-dancers, there were musicians, there was Beauty, there was wine."
+        }
+      }
     ]
   },
   "attempts": {
@@ -1175,7 +1233,7 @@
       "status": "published_fallback"
     },
     "93574051295750548887581151012": {
-      "at": 1796869098,
+      "at": 1797003918,
       "status": "published_fallback"
     },
     "99098299062065519550890478158": {
@@ -1352,6 +1410,18 @@
     },
     "18118539995172663": {
       "at": 1796992618,
+      "status": "published_fallback"
+    },
+    "90328524105854924708247945944": {
+      "at": 1797003918,
+      "status": "published_fallback"
+    },
+    "18121248919999955": {
+      "at": 1797003918,
+      "status": "published_fallback"
+    },
+    "18110300690639521": {
+      "at": 1797003918,
       "status": "published_fallback"
     }
   }

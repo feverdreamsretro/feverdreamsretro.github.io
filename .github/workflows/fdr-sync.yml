@@ -152,7 +152,9 @@ jobs:
                       live = res.read(12_000_001)
                   with urllib.request.urlopen(url + suffix, timeout=20) as res:
                       html = res.read(2_000_001).decode('utf-8')
-                  needed = live != current or ('data.js?v=' + digest) not in html
+                  assets = ('index.html','style.css','script.js','analytics.js')
+                  revision = hashlib.sha256(b''.join(hashlib.sha256(Path(p).read_bytes()).digest() for p in assets)).hexdigest()[:20]
+                  needed = live != current or ('data.js?v=' + digest) not in html or ('content="' + revision + '" name="fdr-build"') not in html
               except Exception:
                   print('Live revision unavailable; deploying for recovery')
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
@@ -188,6 +190,16 @@ jobs:
           assert html.count(old) == 1, 'Expected exactly one archive script'
           digest = hashlib.sha256((root/'data.js').read_bytes()).hexdigest()[:20]
           html = html.replace(old, f'src="data.js?v={digest}"')
+          # Version static scripts and styles too, including code-only deployments.
+          import re
+          for asset in ('style.css','script.js','analytics.js'):
+              version = hashlib.sha256((root/asset).read_bytes()).hexdigest()[:20]
+              pattern = r'((?:src|href)=")' + re.escape(asset) + r'(?:\?[^"]*)?"'
+              html, count = re.subn(pattern,lambda m: m.group(1)+asset+'?v='+version+'"',html)
+              assert count == 1, f'Expected exactly one reference to {asset}'
+          assets = ('index.html','style.css','script.js','analytics.js')
+          revision = hashlib.sha256(b''.join(hashlib.sha256((root/p).read_bytes()).digest() for p in assets)).hexdigest()[:20]
+          html = html.replace('</head>',f'<meta content="{revision}" name="fdr-build"/></head>')
           index.write_text(html, encoding='utf-8')
           print(f'Archive cache version: {digest}')
           PY

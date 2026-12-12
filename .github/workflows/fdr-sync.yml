@@ -106,6 +106,8 @@ jobs:
           python -m py_compile literary_pool.py literary_auto.py enrich_quotes.py build_data.py
           python literary_pool.py
           node --check script.js
+          node --check analytics.js
+          node analytics.test.cjs
       - name: Validate archive and regenerate site data
         run: |
           python - <<'PY'
@@ -172,7 +174,7 @@ jobs:
         if: steps.publish_check.outputs.needed == 'true'
         run: |
           mkdir -p _site
-          cp index.html style.css script.js data.js _site/
+          cp index.html style.css script.js analytics.js data.js _site/
           cp -r photographs _site/
           # Give each archive revision its own browser cache key. Keep data.js
           # at its original path for the Android Bridge and direct consumers.

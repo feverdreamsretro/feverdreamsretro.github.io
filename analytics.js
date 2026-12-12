@@ -51,8 +51,8 @@
  }
  function requestScan(){if(granted&&!frame)frame=requestAnimationFrame(scan);}
  function watchStudies(){
-  if(observer||!granted||!('IntersectionObserver' in window))return;
-  observer=new IntersectionObserver(entries=>{
+  if(!granted||!('IntersectionObserver' in window))return;
+  if(!observer)observer=new IntersectionObserver(entries=>{
    if(!granted||document.hidden||document.querySelector('.viewer')?.open)return;
    for(const e of entries){
     if(!e.isIntersecting||e.intersectionRatio<.5)continue;

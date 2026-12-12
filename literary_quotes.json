@@ -536,6 +536,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "It was in the blue room where stood the prince, with a group of pale courtiers by his side."
         }
+      },
+      {
+        "text": "but ere they were lost from view, the plain was strewed with their bodies and with the carcasses of horses.",
+        "author": "William Howard Russell",
+        "work": "The Charge of the Light Brigade",
+        "year": "1854",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/16316666",
+        "approved": true,
+        "verification": {
+          "revision": 16316666,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The first line was broken -- it was joined by the second, they never halted or checked their speed an instant."
+        }
       }
     ],
     "18011090135791785": [
@@ -1360,6 +1373,51 @@
           "anchorQuote": "But, in spite of these things, it was a gay and magnificent revel."
         }
       }
+    ],
+    "97061776530879865644002571244": [
+      {
+        "text": "Thus I pacified Psyche and kissed her, And tempted her out of her gloom— And conquered her scruples and gloom;",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "I replied—\"This is nothing but dreaming: Let us on by this tremulous light!"
+        }
+      }
+    ],
+    "18172414738485625": [
+      {
+        "text": "so that, unimpeded, he passed within a yard of the prince's person;",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Its pendulum swung to and fro with a dull, heavy, monotonous clang;"
+        }
+      }
+    ],
+    "17875347606647374": [
+      {
+        "text": "They resolved to leave means neither of ingress or egress to the sudden impulses of despair or of frenzy from within.",
+        "author": "Edgar Allan Poe",
+        "work": "The Masque of the Red Death",
+        "year": "1842",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14967671",
+        "approved": true,
+        "verification": {
+          "revision": 14967671,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Its pendulum swung to and fro with a dull, heavy, monotonous clang;"
+        }
+      }
     ]
   },
   "attempts": {
@@ -1436,7 +1494,7 @@
       "status": "published_fallback"
     },
     "92916594314363833267327481845": {
-      "at": 1796869098,
+      "at": 1797034325,
       "status": "published_fallback"
     },
     "18011090135791785": {
@@ -1657,6 +1715,18 @@
     },
     "18136591720794325": {
       "at": 1797023881,
+      "status": "published_fallback"
+    },
+    "97061776530879865644002571244": {
+      "at": 1797034325,
+      "status": "published_fallback"
+    },
+    "18172414738485625": {
+      "at": 1797034325,
+      "status": "published_fallback"
+    },
+    "17875347606647374": {
+      "at": 1797034325,
       "status": "published_fallback"
     }
   }

@@ -79,13 +79,17 @@ def plan(entries, root=ROOT, apply=False, describer=None):
         known.add(ident)
         refs.append((code+len(candidates)+1,sig))
         candidates.append((ident,im,created))
+        # The Drive queue is ordered by creation time. Stop after a bounded
+        # batch of new, distinct photos; unconsumed files stay in Drive.
+        # Already imported IDs do not consume batch slots on the next run.
+        if apply and len(candidates)==MAX_NEW:
+            print(f"Batch limit reached ({MAX_NEW}); any remaining entries will be checked next run",flush=True)
+            break
     print(f"Drive plan: {len(candidates)} new; {repeated} already imported; {reviewed} for review")
     if not apply:
         return 0
     if reviewed:
         raise ValueError("Resolve possible duplicates before applying")
-    if len(candidates)>MAX_NEW:
-        raise ValueError("Too many new photographs")
     if not candidates:
         return 0
     new=[]
@@ -217,6 +221,38 @@ def self_test():
         assert len(records)==1 and pending(records[0])
         assert all((root/records[0][k]).is_file() for k in ("full","thumb"))
         assert plan([entry],root,True)==0
+    # A backlog must drain in bounded FIFO batches even if the app has not
+    # yet moved already-published copies out of the queue.
+    from itertools import product
+    with tempfile.TemporaryDirectory() as d:
+        root=Path(d)
+        (root/"archive.json").write_text("[]")
+        backlog=[]
+        for i,color in enumerate(list(product((0,85,170,255),repeat=3))[:30]):
+            payload,_=jpeg(Image.new("RGB",(80,60),color),80,95)
+            backlog.append((payload,f"2026-01-01T00:{i:02d}:00Z"))
+        expected=[stable_id(payload) for payload,_ in backlog]
+        assert len(set(expected))==30
+        describe_test=lambda im: ("Synthetic Batch","A solid color test image.")
+        def records():
+            return json.loads((root/"archive.json").read_text())
+        assert plan(iter(backlog),root)==0
+        assert records()==[]
+        assert plan(iter(backlog),root,True,describe_test)==12
+        assert [x["id"] for x in reversed(records())]==expected[:12]
+        first=records()
+        old_images={x[k]:(root/x[k]).read_bytes() for x in first for k in ("full","thumb")}
+        assert plan(iter(backlog),root,True,describe_test)==12
+        assert [x["id"] for x in reversed(records())]==expected[:24]
+        assert plan(iter(backlog),root,True,describe_test)==6
+        assert [x["id"] for x in reversed(records())]==expected
+        assert [x["code"] for x in reversed(records())]==list(range(1,31))
+        assert records()[-12:]==first
+        assert all((root/rel).read_bytes()==payload for rel,payload in old_images.items())
+        old=(root/"archive.json").read_bytes()
+        assert plan(iter(backlog),root,True,describe_test)==0
+        assert (root/"archive.json").read_bytes()==old
+        print("Backlog test passed: 12 + 12 + 6 + 0; no duplicate or changed records")
     print("Drive import offline tests passed")
 
 if __name__=="__main__":

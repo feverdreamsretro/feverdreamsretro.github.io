@@ -2191,8 +2191,8 @@
       "status": "temporary_error"
     },
     "17918044692286066": {
-      "at": 1796914409,
-      "status": "published_fallback"
+      "at": 1797252921,
+      "status": "metadata_incomplete"
     },
     "18087394661339788": {
       "at": 1796914409,
@@ -2611,12 +2611,12 @@
       "status": "metadata_incomplete"
     },
     "98300177230591323652768499236": {
-      "at": 1797142203,
-      "status": "temporary_error"
+      "at": 1797252921,
+      "status": "metadata_incomplete"
     },
     "92947432360665812004368266219": {
-      "at": 1797142203,
-      "status": "temporary_error"
+      "at": 1797252921,
+      "status": "metadata_incomplete"
     },
     "90542113488012264552291790614": {
       "at": 1797142203,
@@ -2824,6 +2824,14 @@
     },
     "18122511698092492": {
       "at": 1797234022,
+      "status": "temporary_error"
+    },
+    "18121445312006354": {
+      "at": 1797252921,
+      "status": "temporary_error"
+    },
+    "18122867957600492": {
+      "at": 1797252921,
       "status": "temporary_error"
     }
   }

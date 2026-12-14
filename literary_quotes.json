@@ -2027,6 +2027,34 @@
           ]
         }
       }
+    ],
+    "95439792122386500164992118685": [
+      {
+        "text": "And star-dials pointed to morn— As the star-dials hinted of morn—",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
     ]
   },
   "attempts": {
@@ -2151,8 +2179,8 @@
       "status": "metadata_incomplete"
     },
     "18041274239908970": {
-      "at": 1796912426,
-      "status": "published_fallback"
+      "at": 1797212919,
+      "status": "temporary_error"
     },
     "18130778599672227": {
       "at": 1796912426,
@@ -2507,12 +2535,12 @@
       "status": "metadata_incomplete"
     },
     "95033737877088164971787557223": {
-      "at": 1797121048,
+      "at": 1797212919,
       "status": "metadata_incomplete"
     },
     "93046741845536651274603831607": {
-      "at": 1797121048,
-      "status": "metadata_incomplete"
+      "at": 1797212919,
+      "status": "no_verified_match"
     },
     "96397054337603923819840848566": {
       "at": 1797142203,
@@ -2709,6 +2737,62 @@
     "18157856761534842": {
       "at": 1797207021,
       "status": "metadata_incomplete"
+    },
+    "97538203995798257690341036880": {
+      "at": 1797212919,
+      "status": "metadata_incomplete"
+    },
+    "99925438977756868850307006377": {
+      "at": 1797212919,
+      "status": "metadata_incomplete"
+    },
+    "97647725616554102835313723896": {
+      "at": 1797212919,
+      "status": "metadata_incomplete"
+    },
+    "94625604460871016112177902861": {
+      "at": 1797212919,
+      "status": "temporary_error"
+    },
+    "91885108825781788104367779668": {
+      "at": 1797212919,
+      "status": "temporary_error"
+    },
+    "96953713246111430815946404359": {
+      "at": 1797212919,
+      "status": "temporary_error"
+    },
+    "93478465703800264616970275671": {
+      "at": 1797212919,
+      "status": "metadata_incomplete"
+    },
+    "93439212426561377494678777014": {
+      "at": 1797212919,
+      "status": "metadata_incomplete"
+    },
+    "94172336406611743350019133334": {
+      "at": 1797212919,
+      "status": "metadata_incomplete"
+    },
+    "95439792122386500164992118685": {
+      "at": 1797212919,
+      "status": "published"
+    },
+    "98782505995358209051338154036": {
+      "at": 1797212919,
+      "status": "temporary_error"
+    },
+    "98832837625269330389749725445": {
+      "at": 1797212919,
+      "status": "metadata_incomplete"
+    },
+    "18137219815666778": {
+      "at": 1797212919,
+      "status": "metadata_incomplete"
+    },
+    "18152197096567905": {
+      "at": 1797212919,
+      "status": "no_verified_match"
     }
   }
 }

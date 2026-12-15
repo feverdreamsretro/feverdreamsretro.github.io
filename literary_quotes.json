@@ -884,6 +884,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "Once again I see These hedge-rows, hardly hedge-rows, little lines Of sportive wood run wild;"
         }
+      },
+      {
+        "text": "He continued from poem to poem with growing relish.",
+        "author": "Walt Whitman",
+        "work": "Leaves of Grass",
+        "year": "1855",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/10591847",
+        "approved": true,
+        "verification": {
+          "revision": 10591847,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Lincoln read and turned the pages leisurely. Evidently he was enjoying them."
+        }
       }
     ],
     "18365400223217408": [
@@ -2111,6 +2124,111 @@
           "anchorQuote": "Lincoln read and turned the pages leisurely. Evidently he was enjoying them."
         }
       }
+    ],
+    "95615602425258854785618423451": [
+      {
+        "text": "Orendorff showed me the book and related how it came into his possession.",
+        "author": "Walt Whitman",
+        "work": "Leaves of Grass",
+        "year": "1855",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/10591847",
+        "approved": true,
+        "verification": {
+          "revision": 10591847,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Lincoln read and turned the pages leisurely. Evidently he was enjoying them."
+        }
+      }
+    ],
+    "96650042441872141117214377468": [
+      {
+        "text": "In the Clerk's Office of the District Court of the District of Massachusetts.",
+        "author": "Walt Whitman",
+        "work": "Leaves of Grass",
+        "year": "1855",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/10591847",
+        "approved": true,
+        "verification": {
+          "revision": 10591847,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Lincoln read and turned the pages leisurely. Evidently he was enjoying them."
+        }
+      }
+    ],
+    "95036285049733569661659657070": [
+      {
+        "text": "** That was the first time he had seen Whitman's \"Leaves of Grass.\" Lincoln read and turned the pages leisurely.",
+        "author": "Walt Whitman",
+        "work": "Leaves of Grass",
+        "year": "1855",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/10591847",
+        "approved": true,
+        "verification": {
+          "revision": 10591847,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Lincoln read and turned the pages leisurely. Evidently he was enjoying them."
+        }
+      }
+    ],
+    "90852801807029550415813952032": [
+      {
+        "text": "Rankin in \"Intimate Character Sketches of Lincoln, pages 54 to 57.",
+        "author": "Walt Whitman",
+        "work": "Leaves of Grass",
+        "year": "1855",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/10591847",
+        "approved": true,
+        "verification": {
+          "revision": 10591847,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Lincoln read and turned the pages leisurely. Evidently he was enjoying them."
+        }
+      }
+    ],
+    "96397054337603923819840848566": [
+      {
+        "text": "\"As we talked about Whitman, marked differences of opinion arose.",
+        "author": "Walt Whitman",
+        "work": "Leaves of Grass",
+        "year": "1855",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/10591847",
+        "approved": true,
+        "verification": {
+          "revision": 10591847,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Lincoln read and turned the pages leisurely. Evidently he was enjoying them."
+        }
+      }
+    ],
+    "18120967640011103": [
+      {
+        "text": "Herndon as tenant, and among the treasures found was this first edition edition of \"Leaves of Grass\" with Herndon's signature on the fly-leaf.",
+        "author": "Walt Whitman",
+        "work": "Leaves of Grass",
+        "year": "1855",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/10591847",
+        "approved": true,
+        "verification": {
+          "revision": 10591847,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Lincoln read and turned the pages leisurely. Evidently he was enjoying them."
+        }
+      }
+    ],
+    "17969248677238707": [
+      {
+        "text": "After some time he did an unusual thing.",
+        "author": "Walt Whitman",
+        "work": "Leaves of Grass",
+        "year": "1855",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/10591847",
+        "approved": true,
+        "verification": {
+          "revision": 10591847,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Lincoln read and turned the pages leisurely. Evidently he was enjoying them."
+        }
+      }
     ]
   },
   "attempts": {
@@ -2259,7 +2377,7 @@
       "status": "published"
     },
     "90049504389655322642693590231": {
-      "at": 1796947015,
+      "at": 1797311998,
       "status": "published_fallback"
     },
     "94286735150690835821416371309": {
@@ -2599,8 +2717,8 @@
       "status": "no_verified_match"
     },
     "96397054337603923819840848566": {
-      "at": 1797142203,
-      "status": "metadata_incomplete"
+      "at": 1797311998,
+      "status": "published_fallback"
     },
     "93035314474412431163482929916": {
       "at": 1797142203,
@@ -2691,8 +2809,8 @@
       "status": "metadata_incomplete"
     },
     "90852801807029550415813952032": {
-      "at": 1797142203,
-      "status": "temporary_error"
+      "at": 1797311998,
+      "status": "published_fallback"
     },
     "18353883595286120": {
       "at": 1797142203,
@@ -2952,6 +3070,26 @@
     },
     "18184981411448074": {
       "at": 1797294176,
+      "status": "published_fallback"
+    },
+    "95615602425258854785618423451": {
+      "at": 1797311998,
+      "status": "published_fallback"
+    },
+    "96650042441872141117214377468": {
+      "at": 1797311998,
+      "status": "published_fallback"
+    },
+    "95036285049733569661659657070": {
+      "at": 1797311998,
+      "status": "published_fallback"
+    },
+    "18120967640011103": {
+      "at": 1797311998,
+      "status": "published_fallback"
+    },
+    "17969248677238707": {
+      "at": 1797311998,
       "status": "published_fallback"
     }
   }

@@ -843,6 +843,32 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "There was no light of any kind emanating from lamp or candle within the suite of chambers."
         }
+      },
+      {
+        "text": "Lincoln read and turned the pages leisurely. Evidently he was enjoying them.",
+        "author": "Walt Whitman",
+        "work": "Leaves of Grass",
+        "year": "1855",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/10591847",
+        "approved": true,
+        "verification": {
+          "revision": 10591847,
+          "workItem": "Q132042",
+          "editionItem": "Q61050007",
+          "authorItem": "Q81438",
+          "authorDeathYear": 1892,
+          "editionYear": 1860,
+          "rightsEvidence": [
+            {
+              "title": "Leaves of Grass (1860)",
+              "revision": 10591847,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
       }
     ],
     "90049504389655322642693590231": [
@@ -2055,6 +2081,36 @@
           ]
         }
       }
+    ],
+    "17963427675016474": [
+      {
+        "text": "He began to read aloud without having made any comment before doing so.",
+        "author": "Walt Whitman",
+        "work": "Leaves of Grass",
+        "year": "1855",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/10591847",
+        "approved": true,
+        "verification": {
+          "revision": 10591847,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Lincoln read and turned the pages leisurely. Evidently he was enjoying them."
+        }
+      }
+    ],
+    "18184981411448074": [
+      {
+        "text": "** After awhile, Lincoln, whom we had supposed not to be listening, arose and took up the book.",
+        "author": "Walt Whitman",
+        "work": "Leaves of Grass",
+        "year": "1855",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/10591847",
+        "approved": true,
+        "verification": {
+          "revision": 10591847,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Lincoln read and turned the pages leisurely. Evidently he was enjoying them."
+        }
+      }
     ]
   },
   "attempts": {
@@ -2199,8 +2255,8 @@
       "status": "no_verified_match"
     },
     "92202603041027311690671581946": {
-      "at": 1796947015,
-      "status": "published_fallback"
+      "at": 1797294176,
+      "status": "published"
     },
     "90049504389655322642693590231": {
       "at": 1796947015,
@@ -2627,12 +2683,12 @@
       "status": "metadata_incomplete"
     },
     "92703705198570265775984869340": {
-      "at": 1797142203,
-      "status": "temporary_error"
+      "at": 1797294176,
+      "status": "metadata_incomplete"
     },
     "90350276628851191116049296211": {
-      "at": 1797142203,
-      "status": "temporary_error"
+      "at": 1797294176,
+      "status": "metadata_incomplete"
     },
     "90852801807029550415813952032": {
       "at": 1797142203,
@@ -2889,6 +2945,14 @@
     "18172581295490191": {
       "at": 1797288867,
       "status": "metadata_incomplete"
+    },
+    "17963427675016474": {
+      "at": 1797294176,
+      "status": "published_fallback"
+    },
+    "18184981411448074": {
+      "at": 1797294176,
+      "status": "published_fallback"
     }
   }
 }

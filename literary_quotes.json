@@ -2431,8 +2431,8 @@
       "status": "published"
     },
     "92786533541999469348328784495": {
-      "at": 1796953789,
-      "status": "published_fallback"
+      "at": 1797387964,
+      "status": "metadata_incomplete"
     },
     "18134374933691612": {
       "at": 1796953789,
@@ -2883,12 +2883,12 @@
       "status": "metadata_incomplete"
     },
     "95903718602027396391980461813": {
-      "at": 1797182486,
-      "status": "metadata_incomplete"
+      "at": 1797387964,
+      "status": "temporary_error"
     },
     "90886550429608645810438654050": {
-      "at": 1797182486,
-      "status": "metadata_incomplete"
+      "at": 1797387964,
+      "status": "temporary_error"
     },
     "95227088266403454211576159888": {
       "at": 1797182486,
@@ -3192,6 +3192,62 @@
     },
     "18460360186133154": {
       "at": 1797380616,
+      "status": "metadata_incomplete"
+    },
+    "90458128070224124104247935405": {
+      "at": 1797387964,
+      "status": "temporary_error"
+    },
+    "90350775693207086134713146748": {
+      "at": 1797387964,
+      "status": "temporary_error"
+    },
+    "93488884938436133043419973050": {
+      "at": 1797387964,
+      "status": "no_verified_match"
+    },
+    "92527408961139436650718164849": {
+      "at": 1797387964,
+      "status": "metadata_incomplete"
+    },
+    "92989992577513443968922154361": {
+      "at": 1797387964,
+      "status": "metadata_incomplete"
+    },
+    "95182409029388083593096485860": {
+      "at": 1797387964,
+      "status": "metadata_incomplete"
+    },
+    "95630142727335535616237187420": {
+      "at": 1797387964,
+      "status": "temporary_error"
+    },
+    "92699591229100753103620258944": {
+      "at": 1797387964,
+      "status": "metadata_incomplete"
+    },
+    "95486540557526843802186597884": {
+      "at": 1797387964,
+      "status": "metadata_incomplete"
+    },
+    "97621731154829823359018590263": {
+      "at": 1797387964,
+      "status": "metadata_incomplete"
+    },
+    "98991672654798266612361251350": {
+      "at": 1797387964,
+      "status": "metadata_incomplete"
+    },
+    "96003069491326990524742274755": {
+      "at": 1797387964,
+      "status": "temporary_error"
+    },
+    "18118869689275627": {
+      "at": 1797387964,
+      "status": "temporary_error"
+    },
+    "18119167709581829": {
+      "at": 1797387964,
       "status": "metadata_incomplete"
     }
   }

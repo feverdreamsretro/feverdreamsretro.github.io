@@ -972,6 +972,32 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "They advanced in two lines, quickening the pace as they closed towards the enemy."
         }
+      },
+      {
+        "text": "Our talk had been serious and sober, But our thoughts they were palsied and sere",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
       }
     ],
     "92786533541999469348328784495": [
@@ -2401,8 +2427,8 @@
       "status": "no_verified_match"
     },
     "99684814039050473527132084201": {
-      "at": 1796953789,
-      "status": "published_fallback"
+      "at": 1797380616,
+      "status": "published"
     },
     "92786533541999469348328784495": {
       "at": 1796953789,
@@ -2849,11 +2875,11 @@
       "status": "temporary_error"
     },
     "90510432585481733841573469458": {
-      "at": 1797182486,
-      "status": "temporary_error"
+      "at": 1797380616,
+      "status": "metadata_incomplete"
     },
     "92449387726265901718627284437": {
-      "at": 1797182486,
+      "at": 1797380616,
       "status": "metadata_incomplete"
     },
     "95903718602027396391980461813": {
@@ -3159,6 +3185,14 @@
     "18090017507555549": {
       "at": 1797364883,
       "status": "temporary_error"
+    },
+    "18129845848918728": {
+      "at": 1797380616,
+      "status": "metadata_incomplete"
+    },
+    "18460360186133154": {
+      "at": 1797380616,
+      "status": "metadata_incomplete"
     }
   }
 }

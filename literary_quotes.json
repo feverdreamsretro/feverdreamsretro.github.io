@@ -2255,6 +2255,62 @@
           "anchorQuote": "Lincoln read and turned the pages leisurely. Evidently he was enjoying them."
         }
       }
+    ],
+    "91205525508991833114004390594": [
+      {
+        "text": "The skies they were ashen and sober; The leaves they were crisped and sere",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "91885108825781788104367779668": [
+      {
+        "text": "Out of which a miraculous crescent Arose with a duplicate horn— Astarte's bediamonded crescent Distinct with its duplicate horn.",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
     ]
   },
   "attempts": {
@@ -2467,8 +2523,8 @@
       "status": "temporary_error"
     },
     "95931606310793408181047997653": {
-      "at": 1796966446,
-      "status": "published_fallback"
+      "at": 1797488598,
+      "status": "no_verified_match"
     },
     "99664771505216810037420947096": {
       "at": 1796966446,
@@ -2955,12 +3011,12 @@
       "status": "metadata_incomplete"
     },
     "91885108825781788104367779668": {
-      "at": 1797212919,
-      "status": "temporary_error"
+      "at": 1797488598,
+      "status": "published"
     },
     "96953713246111430815946404359": {
-      "at": 1797212919,
-      "status": "temporary_error"
+      "at": 1797488598,
+      "status": "metadata_incomplete"
     },
     "93478465703800264616970275671": {
       "at": 1797212919,
@@ -3425,6 +3481,26 @@
     "17983417256922107": {
       "at": 1797472679,
       "status": "temporary_error"
+    },
+    "91205525508991833114004390594": {
+      "at": 1797488598,
+      "status": "published"
+    },
+    "99191866570839289268438257821": {
+      "at": 1797488598,
+      "status": "metadata_incomplete"
+    },
+    "90453453056385414642136259742": {
+      "at": 1797488598,
+      "status": "metadata_incomplete"
+    },
+    "18183538054436869": {
+      "at": 1797488598,
+      "status": "no_verified_match"
+    },
+    "18154487875478889": {
+      "at": 1797488598,
+      "status": "metadata_incomplete"
     }
   }
 }

@@ -1223,6 +1223,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "And the life of the ebony clock went out with that of the last of the gay."
         }
+      },
+      {
+        "text": "The Poet is represented as uniting these requisitions, and attaching them to a single image.",
+        "author": "Percy Bysshe Shelley",
+        "work": "Alastor, or The Spirit of Solitude",
+        "year": "1816",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/15555783",
+        "approved": true,
+        "verification": {
+          "revision": 15555783,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The magnificence and beauty of the external world sinks profoundly into the frame of his conceptions"
+        }
       }
     ],
     "18043947473647951": [
@@ -2355,6 +2368,79 @@
           "anchorQuote": "The magnificence and beauty of the external world sinks profoundly into the frame of his conceptions"
         }
       }
+    ],
+    "91652842934040098780602693058": [
+      {
+        "text": "And I said—\"She is warmer than Dian: She rolls through an ether of sighs—",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "92512401201369695146188576354": [
+      {
+        "text": "[Composed at Bishopsgate Heath, near Windsor Park, 1815 (autumn);",
+        "author": "Percy Bysshe Shelley",
+        "work": "Alastor, or The Spirit of Solitude",
+        "year": "1816",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/15555783",
+        "approved": true,
+        "verification": {
+          "revision": 15555783,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The magnificence and beauty of the external world sinks profoundly into the frame of his conceptions"
+        }
+      }
+    ],
+    "18118039235159576": [
+      {
+        "text": "Their destiny is more abject and inglorious as their delinquency is more contemptible and pernicious.",
+        "author": "Percy Bysshe Shelley",
+        "work": "Alastor, or The Spirit of Solitude",
+        "year": "1816",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/15555783",
+        "approved": true,
+        "verification": {
+          "revision": 15555783,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The magnificence and beauty of the external world sinks profoundly into the frame of his conceptions"
+        }
+      }
+    ],
+    "18018218636992397": [
+      {
+        "text": "The Poet's self-centred seclusion was avenged by the furies of an irresistible passion pursuing him to speedy ruin.",
+        "author": "Percy Bysshe Shelley",
+        "work": "Alastor, or The Spirit of Solitude",
+        "year": "1816",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/15555783",
+        "approved": true,
+        "verification": {
+          "revision": 15555783,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The magnificence and beauty of the external world sinks profoundly into the frame of his conceptions"
+        }
+      }
     ]
   },
   "attempts": {
@@ -2587,7 +2673,7 @@
       "status": "metadata_incomplete"
     },
     "18137709034814208": {
-      "at": 1796966446,
+      "at": 1797550869,
       "status": "published_fallback"
     },
     "18043947473647951": {
@@ -3099,12 +3185,12 @@
       "status": "metadata_incomplete"
     },
     "91652842934040098780602693058": {
-      "at": 1797219942,
-      "status": "metadata_incomplete"
+      "at": 1797550869,
+      "status": "published"
     },
     "92512401201369695146188576354": {
-      "at": 1797219942,
-      "status": "metadata_incomplete"
+      "at": 1797550869,
+      "status": "published_fallback"
     },
     "18120337481135646": {
       "at": 1797219942,
@@ -3640,6 +3726,14 @@
     },
     "18062749712655613": {
       "at": 1797538608,
+      "status": "published_fallback"
+    },
+    "18118039235159576": {
+      "at": 1797550869,
+      "status": "published_fallback"
+    },
+    "18018218636992397": {
+      "at": 1797550869,
       "status": "published_fallback"
     }
   }

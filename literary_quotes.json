@@ -2463,8 +2463,8 @@
       "status": "metadata_incomplete"
     },
     "90702108234402252295140737587": {
-      "at": 1796966446,
-      "status": "published_fallback"
+      "at": 1797472679,
+      "status": "temporary_error"
     },
     "95931606310793408181047997653": {
       "at": 1796966446,
@@ -2947,12 +2947,12 @@
       "status": "metadata_incomplete"
     },
     "97647725616554102835313723896": {
-      "at": 1797212919,
+      "at": 1797472679,
       "status": "metadata_incomplete"
     },
     "94625604460871016112177902861": {
-      "at": 1797212919,
-      "status": "temporary_error"
+      "at": 1797472679,
+      "status": "metadata_incomplete"
     },
     "91885108825781788104367779668": {
       "at": 1797212919,
@@ -3400,6 +3400,30 @@
     },
     "18119696171117299": {
       "at": 1797464577,
+      "status": "temporary_error"
+    },
+    "96165881232595590317232387553": {
+      "at": 1797472679,
+      "status": "metadata_incomplete"
+    },
+    "95629329555879902632563215881": {
+      "at": 1797472679,
+      "status": "metadata_incomplete"
+    },
+    "91090646258664862759881545131": {
+      "at": 1797472679,
+      "status": "temporary_error"
+    },
+    "90170565755381447643472039883": {
+      "at": 1797472679,
+      "status": "metadata_incomplete"
+    },
+    "18069903680513627": {
+      "at": 1797472679,
+      "status": "metadata_incomplete"
+    },
+    "17983417256922107": {
+      "at": 1797472679,
       "status": "temporary_error"
     }
   }

@@ -2720,6 +2720,34 @@
           ]
         }
       }
+    ],
+    "96210099776853219042965546274": [
+      {
+        "text": "As the lavas that restlessly roll Their sulphurous currents down Yaanek In the ultimate climes of the pole—",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
     ]
   },
   "attempts": {
@@ -2972,8 +3000,8 @@
       "status": "temporary_error"
     },
     "18110300690639521": {
-      "at": 1797003918,
-      "status": "published_fallback"
+      "at": 1797620283,
+      "status": "no_verified_match"
     },
     "95849781254409195957876769222": {
       "at": 1797019500,
@@ -3504,12 +3532,12 @@
       "status": "temporary_error"
     },
     "90867227453248069443942347981": {
-      "at": 1797288867,
-      "status": "temporary_error"
+      "at": 1797620283,
+      "status": "no_verified_match"
     },
     "96979504096081174221977496087": {
-      "at": 1797288867,
-      "status": "temporary_error"
+      "at": 1797620283,
+      "status": "no_verified_match"
     },
     "93804455822398118634159428541": {
       "at": 1797288867,
@@ -4082,6 +4110,62 @@
     "18135391150703039": {
       "at": 1797614209,
       "status": "metadata_incomplete"
+    },
+    "99415246714687295687437476031": {
+      "at": 1797620283,
+      "status": "temporary_error"
+    },
+    "94096014037259422953186873353": {
+      "at": 1797620283,
+      "status": "metadata_incomplete"
+    },
+    "97795137081322356097634133314": {
+      "at": 1797620283,
+      "status": "temporary_error"
+    },
+    "96751689399224237284025782480": {
+      "at": 1797620283,
+      "status": "temporary_error"
+    },
+    "93126916273396964664142727129": {
+      "at": 1797620283,
+      "status": "temporary_error"
+    },
+    "92046400763954329445737309951": {
+      "at": 1797620283,
+      "status": "temporary_error"
+    },
+    "96398084731575136370872221539": {
+      "at": 1797620283,
+      "status": "metadata_incomplete"
+    },
+    "98626195607767309487307114249": {
+      "at": 1797620283,
+      "status": "temporary_error"
+    },
+    "99481689647613133401033849569": {
+      "at": 1797620283,
+      "status": "metadata_incomplete"
+    },
+    "96210099776853219042965546274": {
+      "at": 1797620283,
+      "status": "published"
+    },
+    "90715498064922522931307656700": {
+      "at": 1797620283,
+      "status": "temporary_error"
+    },
+    "97040313735329599793446723683": {
+      "at": 1797620283,
+      "status": "metadata_incomplete"
+    },
+    "18128782178474765": {
+      "at": 1797620283,
+      "status": "no_verified_match"
+    },
+    "18080234927744943": {
+      "at": 1797620283,
+      "status": "no_verified_match"
     }
   }
 }

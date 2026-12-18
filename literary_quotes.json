@@ -1395,6 +1395,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "“Who dares?” he demanded hoarsely of the courtiers who stood near him—“who dares insult us with this blasphemous mockery?"
         }
+      },
+      {
+        "text": "So he straddled, grumbling, and cut the room in half with the shadow of his portly frame.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "sometimes the wind made a sally and scattered it in flying vortices"
+        }
       }
     ],
     "18135087424695118": [
@@ -2864,6 +2877,79 @@
           "anchorQuote": "sometimes the wind made a sally and scattered it in flying vortices"
         }
       }
+    ],
+    "96082220951578128904295866006": [
+      {
+        "text": "a company of white hoods, a field full of little alps, below the twink ling stars.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "sometimes the wind made a sally and scattered it in flying vortices"
+        }
+      }
+    ],
+    "95610330322958695062433602184": [
+      {
+        "text": "tall white housetops stood around in grave array;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "sometimes the wind made a sally and scattered it in flying vortices"
+        }
+      }
+    ],
+    "17940703647407959": [
+      {
+        "text": "To spendthrifts money is so living and actual—it is such a thin veil between them and their pleasures!",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "sometimes the wind made a sally and scattered it in flying vortices"
+        }
+      }
+    ],
+    "18114423917237027": [
+      {
+        "text": "At the end of our path a liquescent And nebulous lustre was born",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
     ]
   },
   "attempts": {
@@ -3128,7 +3214,7 @@
       "status": "published_fallback"
     },
     "18109031438010351": {
-      "at": 1797019500,
+      "at": 1797637283,
       "status": "published_fallback"
     },
     "18135087424695118": {
@@ -3672,12 +3758,12 @@
       "status": "published_fallback"
     },
     "96082220951578128904295866006": {
-      "at": 1797288867,
-      "status": "temporary_error"
+      "at": 1797637283,
+      "status": "published_fallback"
     },
     "95610330322958695062433602184": {
-      "at": 1797288867,
-      "status": "temporary_error"
+      "at": 1797637283,
+      "status": "published_fallback"
     },
     "90691481311072073028171872420": {
       "at": 1797288867,
@@ -4346,6 +4432,14 @@
     "18361811293169845": {
       "at": 1797626622,
       "status": "published_fallback"
+    },
+    "17940703647407959": {
+      "at": 1797637283,
+      "status": "published_fallback"
+    },
+    "18114423917237027": {
+      "at": 1797637283,
+      "status": "published"
     }
   }
 }

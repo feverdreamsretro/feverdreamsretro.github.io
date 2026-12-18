@@ -1367,6 +1367,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "and of all that we behold From this green earth;"
         }
+      },
+      {
+        "text": "While these thoughts were passing through his mind, he was feeling, half mechanically, for his purse.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "sometimes the wind made a sally and scattered it in flying vortices"
+        }
       }
     ],
     "18109031438010351": [
@@ -2748,6 +2761,109 @@
           ]
         }
       }
+    ],
+    "98168848770586734437594598656": [
+      {
+        "text": "sometimes the wind made a sally and scattered it in flying vortices",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "workItem": "Q4327740",
+          "editionItem": "Q4327740",
+          "authorItem": "Q1512",
+          "authorDeathYear": 1894,
+          "editionYear": 1877,
+          "rightsEvidence": [
+            {
+              "title": "New Arabian Nights/A Lodging for the Night",
+              "revision": 13662514,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "99209882970276698919644607356": [
+      {
+        "text": "Yet there was a small house, backed up against the cemetery wall, which was still awake, and awake to evil purpose, in that snoring district.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "sometimes the wind made a sally and scattered it in flying vortices"
+        }
+      }
+    ],
+    "96399467235580343592558522073": [
+      {
+        "text": "he made a dash at the money, and retired to the other end of the apartment.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "sometimes the wind made a sally and scattered it in flying vortices"
+        }
+      }
+    ],
+    "96341709505767693146059646582": [
+      {
+        "text": "and yet you take a small piece of money off a dead woman in the street.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "sometimes the wind made a sally and scattered it in flying vortices"
+        }
+      }
+    ],
+    "17958780936335064": [
+      {
+        "text": "A tall figure of a man, muscular and spare, but a little bent confronted Villon.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "sometimes the wind made a sally and scattered it in flying vortices"
+        }
+      }
+    ],
+    "18361811293169845": [
+      {
+        "text": "many a statue wore a long white bonnet on its grotesque or sainted head.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "sometimes the wind made a sally and scattered it in flying vortices"
+        }
+      }
     ]
   },
   "attempts": {
@@ -3008,7 +3124,7 @@
       "status": "temporary_error"
     },
     "97569525626550695029299533683": {
-      "at": 1797019500,
+      "at": 1797626622,
       "status": "published_fallback"
     },
     "18109031438010351": {
@@ -3548,12 +3664,12 @@
       "status": "temporary_error"
     },
     "96399467235580343592558522073": {
-      "at": 1797288867,
-      "status": "temporary_error"
+      "at": 1797626622,
+      "status": "published_fallback"
     },
     "96341709505767693146059646582": {
-      "at": 1797288867,
-      "status": "temporary_error"
+      "at": 1797626622,
+      "status": "published_fallback"
     },
     "96082220951578128904295866006": {
       "at": 1797288867,
@@ -4214,6 +4330,22 @@
     "18144529135717821": {
       "at": 1797623466,
       "status": "temporary_error"
+    },
+    "98168848770586734437594598656": {
+      "at": 1797626622,
+      "status": "published"
+    },
+    "99209882970276698919644607356": {
+      "at": 1797626622,
+      "status": "published_fallback"
+    },
+    "17958780936335064": {
+      "at": 1797626622,
+      "status": "published_fallback"
+    },
+    "18361811293169845": {
+      "at": 1797626622,
+      "status": "published_fallback"
     }
   }
 }

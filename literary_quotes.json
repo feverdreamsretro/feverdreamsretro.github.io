@@ -1279,6 +1279,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "And we passed to the end of the vista, But were stopped by the door of a tomb"
         }
+      },
+      {
+        "text": "these, and such as they, have their apportioned curse.",
+        "author": "Percy Bysshe Shelley",
+        "work": "Alastor, or The Spirit of Solitude",
+        "year": "1816",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/15555783",
+        "approved": true,
+        "verification": {
+          "revision": 15555783,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "They are neither friends, nor lovers, nor fathers, nor citizens of the world, nor benefactors of their country."
+        }
       }
     ],
     "90328524105854924708247945944": [
@@ -2604,6 +2617,81 @@
           "anchorQuote": "[Composed at Bishopsgate Heath, near Windsor Park, 1815 (autumn);"
         }
       }
+    ],
+    "96830660699001473688491242809": [
+      {
+        "text": "They languish, because none feel with them their common nature.",
+        "author": "Percy Bysshe Shelley",
+        "work": "Alastor, or The Spirit of Solitude",
+        "year": "1816",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/15555783",
+        "approved": true,
+        "verification": {
+          "revision": 15555783,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "They are neither friends, nor lovers, nor fathers, nor citizens of the world, nor benefactors of their country."
+        }
+      }
+    ],
+    "97434504125028223424776988993": [
+      {
+        "text": "published, as the title-piece of a slender volume containing other poems (see Bibliographical List , by Baldwin, Cradock and Joy, London, 1816 (March).",
+        "author": "Percy Bysshe Shelley",
+        "work": "Alastor, or The Spirit of Solitude",
+        "year": "1816",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/15555783",
+        "approved": true,
+        "verification": {
+          "revision": 15555783,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "They are neither friends, nor lovers, nor fathers, nor citizens of the world, nor benefactors of their country."
+        }
+      }
+    ],
+    "94769405447127615444352259431": [
+      {
+        "text": "He images to himself the Being whom he loves.",
+        "author": "Percy Bysshe Shelley",
+        "work": "Alastor, or The Spirit of Solitude",
+        "year": "1816",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/15555783",
+        "approved": true,
+        "verification": {
+          "revision": 15555783,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "They are neither friends, nor lovers, nor fathers, nor citizens of the world, nor benefactors of their country."
+        }
+      }
+    ],
+    "97065958903842738269324763914": [
+      {
+        "text": "The intellectual faculties, the imagination, the functions of sense, have their respective requisitions on the sympathy of corresponding powers in other human beings.",
+        "author": "Percy Bysshe Shelley",
+        "work": "Alastor, or The Spirit of Solitude",
+        "year": "1816",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/15555783",
+        "approved": true,
+        "verification": {
+          "revision": 15555783,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "They are neither friends, nor lovers, nor fathers, nor citizens of the world, nor benefactors of their country."
+        }
+      }
+    ],
+    "18014554139989707": [
+      {
+        "text": "All else, selfish, blind, and torpid, are those unforeseeing multitudes who constitute, together with their own, the lasting misery and loneliness of the world.",
+        "author": "Percy Bysshe Shelley",
+        "work": "Alastor, or The Spirit of Solitude",
+        "year": "1816",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/15555783",
+        "approved": true,
+        "verification": {
+          "revision": 15555783,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "They are neither friends, nor lovers, nor fathers, nor citizens of the world, nor benefactors of their country."
+        }
+      }
     ]
   },
   "attempts": {
@@ -2844,7 +2932,7 @@
       "status": "published_fallback"
     },
     "18118539995172663": {
-      "at": 1796992618,
+      "at": 1797577443,
       "status": "published_fallback"
     },
     "90328524105854924708247945944": {
@@ -3152,8 +3240,8 @@
       "status": "published_fallback"
     },
     "97065958903842738269324763914": {
-      "at": 1797234022,
-      "status": "metadata_incomplete"
+      "at": 1797577443,
+      "status": "published_fallback"
     },
     "97676141102472612487453004965": {
       "at": 1797234022,
@@ -3364,8 +3452,8 @@
       "status": "temporary_error"
     },
     "94769405447127615444352259431": {
-      "at": 1797234022,
-      "status": "metadata_incomplete"
+      "at": 1797577443,
+      "status": "published_fallback"
     },
     "18036384686681575": {
       "at": 1797234022,
@@ -3930,6 +4018,22 @@
     "18129268886514420": {
       "at": 1797559080,
       "status": "published_fallback"
+    },
+    "96830660699001473688491242809": {
+      "at": 1797577443,
+      "status": "published_fallback"
+    },
+    "97434504125028223424776988993": {
+      "at": 1797577443,
+      "status": "published_fallback"
+    },
+    "18014554139989707": {
+      "at": 1797577443,
+      "status": "published_fallback"
+    },
+    "18129561323477680": {
+      "at": 1797577443,
+      "status": "metadata_incomplete"
     }
   }
 }

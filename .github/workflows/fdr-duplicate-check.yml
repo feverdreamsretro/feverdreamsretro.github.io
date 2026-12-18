@@ -1,0 +1,50 @@
+name: FDR - Duplicate Check
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+      timezone: America/Sao_Paulo
+  workflow_dispatch:
+    inputs:
+      notify:
+        description: Criar uma Issue para pares novos
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fdr-duplicate-check.yml'
+      - 'check_duplicates.py'
+      - 'test_duplicates.py'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: fdr-duplicate-check
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Instalar bibliotecas e testar a detecção
+        run: |
+          python -m pip install 'opencv-python-headless>=4.10,<5' 'numpy>=2,<3'
+          python -m unittest -v test_duplicates
+      - name: Conferir todo o acervo
+        run: python check_duplicates.py
+      - name: Consultar avisos anteriores e comunicar apenas pares novos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTIFY: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.notify) }}
+        run: python check_duplicates.py --report

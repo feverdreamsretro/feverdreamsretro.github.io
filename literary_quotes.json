@@ -2692,6 +2692,34 @@
           "anchorQuote": "They are neither friends, nor lovers, nor fathers, nor citizens of the world, nor benefactors of their country."
         }
       }
+    ],
+    "92947432360665812004368266219": [
+      {
+        "text": "Here once, through an alley Titanic, Of cypress, I roamed with my Soul—",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
     ]
   },
   "attempts": {
@@ -2940,8 +2968,8 @@
       "status": "metadata_incomplete"
     },
     "18121248919999955": {
-      "at": 1797003918,
-      "status": "published_fallback"
+      "at": 1797614209,
+      "status": "temporary_error"
     },
     "18110300690639521": {
       "at": 1797003918,
@@ -3252,8 +3280,8 @@
       "status": "metadata_incomplete"
     },
     "92947432360665812004368266219": {
-      "at": 1797252921,
-      "status": "metadata_incomplete"
+      "at": 1797614209,
+      "status": "published"
     },
     "90542113488012264552291790614": {
       "at": 1797288867,
@@ -3472,8 +3500,8 @@
       "status": "temporary_error"
     },
     "91354486604840579017776236207": {
-      "at": 1797288867,
-      "status": "metadata_incomplete"
+      "at": 1797614209,
+      "status": "temporary_error"
     },
     "90867227453248069443942347981": {
       "at": 1797288867,
@@ -4041,6 +4069,18 @@
     },
     "17978638398154636": {
       "at": 1797594596,
+      "status": "metadata_incomplete"
+    },
+    "98447003424739238818277176157": {
+      "at": 1797614209,
+      "status": "temporary_error"
+    },
+    "17895267153458016": {
+      "at": 1797614209,
+      "status": "temporary_error"
+    },
+    "18135391150703039": {
+      "at": 1797614209,
       "status": "metadata_incomplete"
     }
   }

@@ -1507,6 +1507,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "when like a roe I bounded o'er the mountains, by the sides Of the deep rivers, and the lonely streams, Wherever nature led;"
         }
+      },
+      {
+        "text": "The monk shuddered, and turned his face and spread his open hands to the red embers.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"How do you ever hope to fill that big hogshead, your body, with little things like bottles?"
+        }
       }
     ],
     "90374488409023887946784102422": [
@@ -3499,6 +3512,109 @@
           "anchorQuote": "I am a rogue and a dog, and hanging's too good for me—with all my heart;"
         }
       }
+    ],
+    "94533801777478802445624292792": [
+      {
+        "text": "Out of which a miraculous crescent Arose with a duplicate horn",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "97660603357729873661947781753": [
+      {
+        "text": "I have seen a good many ploughmen swinging on trees about the country;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"How do you ever hope to fill that big hogshead, your body, with little things like bottles?"
+        }
+      }
+    ],
+    "90350276628851191116049296211": [
+      {
+        "text": "A great pile of living embers diffused a strong and ruddy glow from the arched chimney.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"How do you ever hope to fill that big hogshead, your body, with little things like bottles?"
+        }
+      }
+    ],
+    "90738927265350721019581779492": [
+      {
+        "text": "\"I don't think I should mind the white so much,\" said Villon.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"How do you ever hope to fill that big hogshead, your body, with little things like bottles?"
+        }
+      }
+    ],
+    "18118985732172190": [
+      {
+        "text": "\"Young men require a lesson now and then.\" He shut the wicket and retired deliberately into the interior of the house.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"How do you ever hope to fill that big hogshead, your body, with little things like bottles?"
+        }
+      }
+    ],
+    "18172811878483625": [
+      {
+        "text": "sometimes there was a lull, and flake after flake descended out of the black night air, silent, circuitous, interminable.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"How do you ever hope to fill that big hogshead, your body, with little things like bottles?"
+        }
+      }
     ]
   },
   "attempts": {
@@ -3779,7 +3895,7 @@
       "status": "published_fallback"
     },
     "90796376228395367760576349729": {
-      "at": 1797023881,
+      "at": 1797651979,
       "status": "published_fallback"
     },
     "90374488409023887946784102422": {
@@ -4075,8 +4191,8 @@
       "status": "published_fallback"
     },
     "90350276628851191116049296211": {
-      "at": 1797294176,
-      "status": "metadata_incomplete"
+      "at": 1797651979,
+      "status": "published_fallback"
     },
     "90852801807029550415813952032": {
       "at": 1797311998,
@@ -4363,8 +4479,8 @@
       "status": "published_fallback"
     },
     "90738927265350721019581779492": {
-      "at": 1797319230,
-      "status": "metadata_incomplete"
+      "at": 1797651979,
+      "status": "published_fallback"
     },
     "91782787214049544944511573123": {
       "at": 1797319230,
@@ -5100,6 +5216,22 @@
     },
     "17948135643373288": {
       "at": 1797648605,
+      "status": "published_fallback"
+    },
+    "94533801777478802445624292792": {
+      "at": 1797651979,
+      "status": "published"
+    },
+    "97660603357729873661947781753": {
+      "at": 1797651979,
+      "status": "published_fallback"
+    },
+    "18118985732172190": {
+      "at": 1797651979,
+      "status": "published_fallback"
+    },
+    "18172811878483625": {
+      "at": 1797651979,
       "status": "published_fallback"
     }
   }

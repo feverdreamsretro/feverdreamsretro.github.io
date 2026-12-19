@@ -1591,6 +1591,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "But, in spite of these things, it was a gay and magnificent revel."
         }
+      },
+      {
+        "text": "what had happened to her in the early night might very well happen to him before morning.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The clump was in motion, and the lanterns swung as though carried by men walking."
+        }
       }
     ],
     "18136591720794325": [
@@ -3821,6 +3834,111 @@
           "anchorQuote": "I have seen a good many ploughmen swinging on trees about the country;"
         }
       }
+    ],
+    "91222560241232205412795222579": [
+      {
+        "text": "Only a few vapors, as thin as moonlight, fleeted rapidly across the stars.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The clump was in motion, and the lanterns swung as though carried by men walking."
+        }
+      }
+    ],
+    "93041430482408591123330909620": [
+      {
+        "text": "Master Francis Villon had propounded an alternative that afternoon, at a tavern window: was it only Pagan Jupiter plucking geese upon Olympus?",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The clump was in motion, and the lanterns swung as though carried by men walking."
+        }
+      }
+    ],
+    "92177697246745556756954834462": [
+      {
+        "text": "His hands were small and prehensile, with fingers knotted like a cord;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The clump was in motion, and the lanterns swung as though carried by men walking."
+        }
+      }
+    ],
+    "93035314474412431163482929916": [
+      {
+        "text": "it has given me nothing but the quick wits under my hat and these ten toes upon my hands.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The clump was in motion, and the lanterns swung as though carried by men walking."
+        }
+      }
+    ],
+    "92208026974424523153862028430": [
+      {
+        "text": "He snapped his fingers as if to pluck up his own spirits, and choosing a street at random, stepped boldly forward in the snow.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The clump was in motion, and the lanterns swung as though carried by men walking."
+        }
+      }
+    ],
+    "18113123888215149": [
+      {
+        "text": "Seen as it was by the light of a flickering hand-lamp, it looked perhaps nobler than it had a right to do;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The clump was in motion, and the lanterns swung as though carried by men walking."
+        }
+      }
+    ],
+    "18041545772850847": [
+      {
+        "text": "\" Some may prefer to dine in state, \" wrote Villon, \" On bread and cheese on silver plate.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The clump was in motion, and the lanterns swung as though carried by men walking."
+        }
+      }
     ]
   },
   "attempts": {
@@ -4113,7 +4231,7 @@
       "status": "published_fallback"
     },
     "18121732088104012": {
-      "at": 1797023881,
+      "at": 1797698623,
       "status": "published_fallback"
     },
     "18136591720794325": {
@@ -4313,12 +4431,12 @@
       "status": "published_fallback"
     },
     "93035314474412431163482929916": {
-      "at": 1797319230,
-      "status": "metadata_incomplete"
+      "at": 1797698623,
+      "status": "published_fallback"
     },
     "92208026974424523153862028430": {
-      "at": 1797319230,
-      "status": "metadata_incomplete"
+      "at": 1797698623,
+      "status": "published_fallback"
     },
     "18177057481461756": {
       "at": 1797100391,
@@ -5470,6 +5588,26 @@
     },
     "18131134130478037": {
       "at": 1797692995,
+      "status": "published_fallback"
+    },
+    "91222560241232205412795222579": {
+      "at": 1797698623,
+      "status": "published_fallback"
+    },
+    "93041430482408591123330909620": {
+      "at": 1797698623,
+      "status": "published_fallback"
+    },
+    "92177697246745556756954834462": {
+      "at": 1797698623,
+      "status": "published_fallback"
+    },
+    "18113123888215149": {
+      "at": 1797698623,
+      "status": "published_fallback"
+    },
+    "18041545772850847": {
+      "at": 1797698623,
       "status": "published_fallback"
     }
   }

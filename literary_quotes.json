@@ -1535,6 +1535,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "when like a roe I bounded o'er the mountains, by the sides Of the deep rivers, and the lonely streams, Wherever nature led;"
         }
+      },
+      {
+        "text": "He remembered his mother telling him the story and pointing out the spot, while he was yet a child.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "I have seen a good many ploughmen swinging on trees about the country;"
+        }
       }
     ],
     "93488255196946628875332085282": [
@@ -3615,6 +3628,66 @@
           "anchorQuote": "\"How do you ever hope to fill that big hogshead, your body, with little things like bottles?"
         }
       }
+    ],
+    "91782787214049544944511573123": [
+      {
+        "text": "The sound of his blows echoed through the house with thin, phantasmal reverberations, as though it were quite empty;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "I have seen a good many ploughmen swinging on trees about the country;"
+        }
+      }
+    ],
+    "99027452722121280917665177520": [
+      {
+        "text": "A window was suddenly opened, and a pailful of slops splashed down upon the doorstep.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "I have seen a good many ploughmen swinging on trees about the country;"
+        }
+      }
+    ],
+    "18104551400378286": [
+      {
+        "text": "They were interrupted at the fourth rhyme by a brief and fatal movement among the gamesters.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "I have seen a good many ploughmen swinging on trees about the country;"
+        }
+      }
+    ],
+    "18169026367426256": [
+      {
+        "text": "wherever he went he was still tethered to the house by the cemetery of St.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "I have seen a good many ploughmen swinging on trees about the country;"
+        }
+      }
     ]
   },
   "attempts": {
@@ -3899,7 +3972,7 @@
       "status": "published_fallback"
     },
     "90374488409023887946784102422": {
-      "at": 1797023881,
+      "at": 1797680507,
       "status": "published_fallback"
     },
     "93488255196946628875332085282": {
@@ -4483,12 +4556,12 @@
       "status": "published_fallback"
     },
     "91782787214049544944511573123": {
-      "at": 1797319230,
-      "status": "metadata_incomplete"
+      "at": 1797680507,
+      "status": "published_fallback"
     },
     "99027452722121280917665177520": {
-      "at": 1797319230,
-      "status": "temporary_error"
+      "at": 1797680507,
+      "status": "published_fallback"
     },
     "91018137877128352566695786589": {
       "at": 1797319230,
@@ -5232,6 +5305,14 @@
     },
     "18172811878483625": {
       "at": 1797651979,
+      "status": "published_fallback"
+    },
+    "18104551400378286": {
+      "at": 1797680507,
+      "status": "published_fallback"
+    },
+    "18169026367426256": {
+      "at": 1797680507,
       "status": "published_fallback"
     }
   }

@@ -1759,6 +1759,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "Its pendulum swung to and fro with a dull, heavy, monotonous clang;"
         }
+      },
+      {
+        "text": "His cowl had half fallen back, and made a strange excrescence on either side of his bull neck.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "A man must continue to eat, if it were only that he may continue to repent.\""
+        }
       }
     ],
     "93526967876077911647627699776": [
@@ -4962,6 +4975,66 @@
           "anchorQuote": "A mere man of the people would have been awed by the courtesy of the old seigneur, but Villon was hardened in that matter;"
         }
       }
+    ],
+    "90510432585481733841573469458": [
+      {
+        "text": "\"You fellows had better be moving,\" he said, as he wiped the blade on his victim's doublet.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "A man must continue to eat, if it were only that he may continue to repent.\""
+        }
+      }
+    ],
+    "92449387726265901718627284437": [
+      {
+        "text": "Denis Road, and the pleasantry touched him on the raw.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "A man must continue to eat, if it were only that he may continue to repent.\""
+        }
+      }
+    ],
+    "18024978560731881": [
+      {
+        "text": "and a spendthrift with only a few crowns is the Emperor of Rome until they are spent.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "A man must continue to eat, if it were only that he may continue to repent.\""
+        }
+      }
+    ],
+    "18127011001936213": [
+      {
+        "text": "And all the more if he has put his head in the halter for it;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "A man must continue to eat, if it were only that he may continue to repent.\""
+        }
+      }
     ]
   },
   "attempts": {
@@ -5278,7 +5351,7 @@
       "status": "published_fallback"
     },
     "97382028484427972121032578978": {
-      "at": 1797039844,
+      "at": 1797766914,
       "status": "published_fallback"
     },
     "93526967876077911647627699776": {
@@ -5582,12 +5655,12 @@
       "status": "published_fallback"
     },
     "90510432585481733841573469458": {
-      "at": 1797380616,
-      "status": "metadata_incomplete"
+      "at": 1797766914,
+      "status": "published_fallback"
     },
     "92449387726265901718627284437": {
-      "at": 1797380616,
-      "status": "metadata_incomplete"
+      "at": 1797766914,
+      "status": "published_fallback"
     },
     "95903718602027396391980461813": {
       "at": 1797387964,
@@ -6843,6 +6916,14 @@
     },
     "18132283789653705": {
       "at": 1797745583,
+      "status": "published_fallback"
+    },
+    "18024978560731881": {
+      "at": 1797766914,
+      "status": "published_fallback"
+    },
+    "18127011001936213": {
+      "at": 1797766914,
       "status": "published_fallback"
     }
   }

@@ -49,7 +49,7 @@ def jpeg(im,limit,quality):
     im.save(out,format="JPEG",quality=quality,optimize=True)
     return out.getvalue(),im.size
 
-def plan(entries, root=ROOT, apply=False, describer=None):
+def plan(entries, root=ROOT, apply=False, describer=None, hold_review=False):
     path=root/"archive.json"
     archive=json.loads(path.read_text(encoding="utf-8"))
     known={str(x["id"]) for x in archive}
@@ -88,8 +88,10 @@ def plan(entries, root=ROOT, apply=False, describer=None):
     print(f"Drive plan: {len(candidates)} new; {repeated} already imported; {reviewed} for review")
     if not apply:
         return 0
-    if reviewed:
+    if reviewed and not hold_review:
         raise ValueError("Resolve possible duplicates before applying")
+    if reviewed:
+        print(f"Review pending: {reviewed} suspect image(s) retained in Drive; proceeding only with distinct candidates.", flush=True)
     if not candidates:
         return 0
     new=[]
@@ -210,6 +212,27 @@ def self_test():
         else:
             raise AssertionError("Similar image must block apply")
         assert (root/"archive.json").read_bytes()==old
+    # Drive must retain suspect images while importing safe entries, including
+    # when the reference is another new candidate in the same batch.
+    with tempfile.TemporaryDirectory() as d:
+        root=Path(d)
+        (root/"archive.json").write_text("[]")
+        describe_test=lambda im: ("Synthetic Test","A solid color test image.")
+        distinct,_=jpeg(Image.new("RGB",(1600,900),(240,20,30)),1600,95)
+        entries=[entry,(data2,entry[1]),(distinct,entry[1])]
+        assert plan(entries,root,True,describe_test,hold_review=True)==2
+        records=json.loads((root/"archive.json").read_text())
+        assert {r["id"] for r in records}=={stable_id(data),stable_id(distinct)}
+        assert not (root/"photographs/full"/(stable_id(data2)+".jpg")).exists()
+        snapshot=(root/"archive.json").read_bytes()
+        assert plan(entries,root,True,describe_test,hold_review=True)==0
+        assert (root/"archive.json").read_bytes()==snapshot
+        # A pending suspect of a previously published photo must also leave
+        # the next distinct candidate eligible for publication.
+        extra,_=jpeg(Image.new("RGB",(1600,900),(20,230,30)),1600,95)
+        assert plan([(data2,entry[1]),(extra,entry[1])],root,True,describe_test,hold_review=True)==1
+        assert all(r["id"]!=stable_id(data2) for r in json.loads((root/"archive.json").read_text()))
+        print("Drive review isolation passed: pending suspects retained, distinct files imported")
     # A failed description service must not block safe import or alter old images.
     from unittest.mock import patch
     with tempfile.TemporaryDirectory() as d:
@@ -264,7 +287,7 @@ if __name__=="__main__":
         self_test()
     else:
         try:
-            print("Imported:",plan(read_queue(),apply=args.apply))
+            print("Imported:",plan(read_queue(),apply=args.apply,hold_review=True))
         except Exception as exc:
             print("Drive import failed:",type(exc).__name__)
             raise SystemExit(1)

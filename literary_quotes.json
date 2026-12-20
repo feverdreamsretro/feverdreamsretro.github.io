@@ -1731,6 +1731,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "Its pendulum swung to and fro with a dull, heavy, monotonous clang;"
         }
+      },
+      {
+        "text": "Villon fetched him a fillip on the nose, which turned his mirth into an attack of coughing.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "A mere man of the people would have been awed by the courtesy of the old seigneur, but Villon was hardened in that matter;"
+        }
       }
     ],
     "97382028484427972121032578978": [
@@ -4831,6 +4844,124 @@
           "anchorQuote": "Montigny stuck Thevenin upright in the chair, and drew out the dagger, which was followed by a jet of blood."
         }
       }
+    ],
+    "97503671438248503290049317582": [
+      {
+        "text": "A man must continue to eat, if it were only that he may continue to repent.\"",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "A mere man of the people would have been awed by the courtesy of the old seigneur, but Villon was hardened in that matter;"
+        }
+      }
+    ],
+    "91287797066639169346145978536": [
+      {
+        "text": "The men-at-arms drink by a good fire, while the burgher bites his nails to buy them wine and wood.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "A mere man of the people would have been awed by the courtesy of the old seigneur, but Villon was hardened in that matter;"
+        }
+      }
+    ],
+    "95453354898726164505923790049": [
+      {
+        "text": "About the first there clung some flavor of good birth and training, as about a fallen angel;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "A mere man of the people would have been awed by the courtesy of the old seigneur, but Villon was hardened in that matter;"
+        }
+      }
+    ],
+    "98704369318320770174153948194": [
+      {
+        "text": "It was an eerie, uncomfortable talent of the poets, much detested by the Picardy monk.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "A mere man of the people would have been awed by the courtesy of the old seigneur, but Villon was hardened in that matter;"
+        }
+      }
+    ],
+    "98345215999038236282633102936": [
+      {
+        "text": "Dom Nicolas winked both his big eyes, and seemed to choke upon his Adam's apple.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "A mere man of the people would have been awed by the courtesy of the old seigneur, but Villon was hardened in that matter;"
+        }
+      }
+    ],
+    "18276394294305954": [
+      {
+        "text": "See!—it flickers up the sky through the night!",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "18132283789653705": [
+      {
+        "text": "perhaps Villon had interested him by some cross-thread of sympathy;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "A mere man of the people would have been awed by the courtesy of the old seigneur, but Villon was hardened in that matter;"
+        }
+      }
     ]
   },
   "attempts": {
@@ -5143,7 +5274,7 @@
       "status": "published_fallback"
     },
     "92856008498665971167912317051": {
-      "at": 1797039844,
+      "at": 1797745583,
       "status": "published_fallback"
     },
     "97382028484427972121032578978": {
@@ -5443,12 +5574,12 @@
       "status": "published_fallback"
     },
     "98704369318320770174153948194": {
-      "at": 1797364883,
-      "status": "temporary_error"
+      "at": 1797745583,
+      "status": "published_fallback"
     },
     "98345215999038236282633102936": {
-      "at": 1797364883,
-      "status": "temporary_error"
+      "at": 1797745583,
+      "status": "published_fallback"
     },
     "90510432585481733841573469458": {
       "at": 1797380616,
@@ -6692,6 +6823,26 @@
     },
     "17881106256633909": {
       "at": 1797736825,
+      "status": "published_fallback"
+    },
+    "97503671438248503290049317582": {
+      "at": 1797745583,
+      "status": "published_fallback"
+    },
+    "91287797066639169346145978536": {
+      "at": 1797745583,
+      "status": "published_fallback"
+    },
+    "95453354898726164505923790049": {
+      "at": 1797745583,
+      "status": "published_fallback"
+    },
+    "18276394294305954": {
+      "at": 1797745583,
+      "status": "published"
+    },
+    "18132283789653705": {
+      "at": 1797745583,
       "status": "published_fallback"
     }
   }

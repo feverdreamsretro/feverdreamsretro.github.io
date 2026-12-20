@@ -19,7 +19,8 @@ public final class MainActivity extends Activity {
     final Handler handler=new Handler(Looper.getMainLooper());
     LinearLayout root,items;TextView state;String filter="Inbox";
     String focused="";
-    final Runnable tick=new Runnable(){public void run(){if(!isFinishing()){renderList();handler.postDelayed(this,5000);}}};
+    DuplicateReview.Result reviewResult; boolean reviewBusy=false; String reviewError="";
+    final Runnable tick=new Runnable(){public void run(){if(!isFinishing()){if(!filter.equals("Duplicates"))renderList();handler.postDelayed(this,5000);}}};
     @Override public void onCreate(Bundle b){
         super.onCreate(b);getWindow().setStatusBarColor(BG);getWindow().setNavigationBarColor(BG);
         focused=getIntent().getStringExtra("hash");if(focused==null)focused="";
@@ -39,6 +40,7 @@ public final class MainActivity extends Activity {
         LinearLayout controls=new LinearLayout(this);controls.addView(btn("Pasta Snapseed",this::pick),new LinearLayout.LayoutParams(0,-2,1));controls.addView(btn("Google Drive",this::account),new LinearLayout.LayoutParams(0,-2,1));root.addView(controls);
         state=text("",13,MUTED);root.addView(state);
         LinearLayout bar=new LinearLayout(this);for(String n:new String[]{"Inbox","Archive","Queue","Posted"}){bar.addView(btn(n,()->{filter=n;focused="";renderList();}),new LinearLayout.LayoutParams(0,-2,1));}root.addView(bar);
+        root.addView(btn("Duplicates",()->{filter="Duplicates";focused="";refreshReviews();}));
         LinearLayout actions=new LinearLayout(this);actions.addView(btn("Sincronizar",()->{BridgeWorker.kick(this);toast("Verificação solicitada.");}),new LinearLayout.LayoutParams(0,-2,1));actions.addView(btn("Incluir anteriores",this::old),new LinearLayout.LayoutParams(0,-2,1));root.addView(actions);
         root.addView(btn("Importar fotos selecionadas",this::pickPhotos));
         ScrollView scroll=new ScrollView(this);items=col();scroll.addView(items);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));setContentView(root);renderList();
@@ -48,6 +50,7 @@ public final class MainActivity extends Activity {
         if(items==null)return;
         android.content.SharedPreferences pref=Store.prefs(this);
         state.setText((pref.getString("tree","").isEmpty()?"Selecione a pasta de exportação do Snapseed.":"Pasta conectada.")+"\n"+pref.getString("status","Aguardando primeira verificação."));
+        if(filter.equals("Duplicates")){renderReviews();return;}
         items.removeAllViews();int n=0;
         try(Store s=new Store(this)){
             for(Store.Photo p:s.all()){
@@ -73,6 +76,73 @@ public final class MainActivity extends Activity {
             }
         }
         if(n==0)items.addView(text("Nenhuma fotografia nesta seção.",15,MUTED));
+    }
+    void refreshReviews(){
+        if(reviewBusy){renderList();return;}
+        reviewBusy=true;reviewError="";reviewResult=null;renderList();
+        new Thread(()->{
+            DuplicateReview.Result r=null;String error="";
+            try{r=DuplicateReview.scan(getApplicationContext());}catch(Exception e){error=e.getMessage()==null?"Falha na consulta. Tente novamente.":e.getMessage();}
+            DuplicateReview.Result result=r;String message=error;
+            runOnUiThread(()->{if(isFinishing()||isDestroyed())return;reviewBusy=false;reviewResult=result;reviewError=message;if(filter.equals("Duplicates"))renderList();});
+        },"fdr-review-scan").start();
+    }
+    void reviewImage(LinearLayout row,android.graphics.Bitmap bm,String caption,Runnable open){
+        LinearLayout cell=col();cell.setPadding(dp(4),0,dp(4),0);
+        ImageView image=new ImageView(this);image.setImageBitmap(bm);image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        image.setContentDescription(caption);image.setOnClickListener(v->open.run());cell.addView(image,new LinearLayout.LayoutParams(-1,dp(150)));
+        cell.addView(text(caption,12,FG));row.addView(cell,new LinearLayout.LayoutParams(0,-2,1));
+    }
+    void zoomReview(android.graphics.Bitmap bm,String title){
+        ImageView image=new ImageView(this);image.setImageBitmap(bm);image.setAdjustViewBounds(true);image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        new AlertDialog.Builder(this).setTitle(title).setView(image).setPositiveButton("Fechar",null).show();
+    }
+    void renderReviews(){
+        items.removeAllViews();items.addView(text("Possíveis duplicatas",21,FG));
+        items.addView(btn("Atualizar revisão",this::refreshReviews));
+        if(reviewBusy){items.addView(text("Consultando o relatório e as miniaturas…",14,MUTED));return;}
+        if(!reviewError.isEmpty()){items.addView(text(reviewError,14,MUTED));return;}
+        if(reviewResult==null){items.addView(text("Atualize para conferir a fila e a auditoria diária.",14,MUTED));return;}
+        items.addView(text(reviewResult.message,13,MUTED));
+        if(reviewResult.items.isEmpty()){items.addView(text("Nenhuma suspeita disponível para revisão no último relatório.",15,FG));return;}
+        items.addView(text(reviewResult.items.size()+" pendência(s)",14,MUTED));
+        for(DuplicateReview.Item item:reviewResult.items){
+            LinearLayout card=col();card.setPadding(dp(10),dp(8),dp(10),dp(8));card.setBackgroundColor(PANEL);
+            card.addView(text(item.published()?"Auditoria de fotos publicadas":"Foto aguardando publicação",14,FG));
+            for(DuplicateReview.Ref ref:item.refs){
+                LinearLayout pair=new LinearLayout(this);
+                reviewImage(pair,item.image,item.name,()->zoomReview(item.image,item.name));
+                String name=String.format(Locale.ROOT,"FDR %04d · publicada",ref.code);
+                reviewImage(pair,ref.image,name,()->startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(Cloud.WEB+"photographs/full/"+ref.id+".jpg"))));
+                card.addView(pair);
+            }
+            if(item.published()){
+                card.addView(btn("Abrir aviso no GitHub",()->startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(item.issueUrl)))));
+                card.addView(btn("Marcar como revisado neste aparelho",()->{
+                    Store.prefs(this).edit().putBoolean(item.reviewKey,true).apply();reviewResult.items.remove(item);renderList();
+                }));
+            }else{
+                card.addView(btn("Confirm duplicate",()->reviewDecision(item,false)));
+                card.addView(btn("Keep both photographs",()->reviewDecision(item,true)));
+                card.addView(text("Você pode revisar depois. A foto continuará protegida na fila.",12,MUTED));
+            }
+            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.bottomMargin=dp(12);items.addView(card,lp);
+        }
+    }
+    void reviewDecision(DuplicateReview.Item item,boolean keep){
+        if(reviewBusy)return;
+        new AlertDialog.Builder(this).setTitle(keep?"Publicar mesmo assim?":"Confirmar duplicata?")
+            .setMessage(keep?"Autoriza a publicação desta versão exata caso todas as referências sejam as mesmas.":"Move somente esta cópia da fila para o Master Archive. Nenhuma imagem será excluída.")
+            .setNegativeButton("Cancelar",null).setPositiveButton(keep?"Autorizar":"Arquivar",(d,w)->{
+                reviewBusy=true;renderList();
+                new Thread(()->{
+                    String msg;boolean ok=false;
+                    try{DuplicateReview.decide(getApplicationContext(),item,keep);ok=true;msg=keep?"Autorizada para o próximo ciclo do GitHub.":"Cópia removida da fila e preservada no Master Archive.";}
+                    catch(Exception e){msg=e.getMessage()==null?"Não foi possível concluir. Atualize e tente novamente.":e.getMessage();}
+                    String result=msg;boolean success=ok;
+                    runOnUiThread(()->{if(isFinishing()||isDestroyed())return;reviewBusy=false;toast(result);if(success)BridgeWorker.kick(this);if(filter.equals("Duplicates"))refreshReviews();});
+                },"fdr-review-decision").start();
+            }).show();
     }
     void decide(Store.Photo p,int d){
         try(Store s=new Store(this)){if(!s.decide(p.hash,d)){toast("Esta fotografia já mudou de estado.");renderList();return;}}
@@ -143,3 +213,4 @@ public final class MainActivity extends Activity {
     }
     void toast(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
 }
+

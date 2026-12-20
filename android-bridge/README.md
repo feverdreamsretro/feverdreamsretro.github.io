@@ -12,3 +12,11 @@ Select the exact Snapseed folder, allow notifications, enter the Google account 
 
 ## Prototype limits
 End-to-end permission, notifications, background scanning, and Drive operations must be tested on a real Android device. No deletion of local original or archive. Android may delay background jobs. A photo approved before the actual Instagram post may reach the site first. Similarity review in the existing server importer still applies. Local staging retains originals for retry.
+
+
+## Duplicate review (0.1.3)
+The Duplicates section refreshes the latest importer report and the open daily-audit issues. The importer encrypts the list of matching archive IDs separately for each suspect using the SHA-256 of that exact original as key material. The public repository report contains no Drive file names or IDs, no raw checksums, and no private photos. The app obtains the matching original from the authenticated queue and decodes the report locally. This protects the mapping from readers who do not already know the exact original bytes/checksum. The deployed site supplies the published comparison thumbnails.
+
+Confirm duplicate moves that particular Drive queue file to the existing Master Archive folder, retaining the original and updating the local approval (if present). Keep both writes a Drive file property binding approval to the exact bytes and complete set of reviewed reference IDs. The importer rechecks the token; changed matches or changed bytes require new review. The read-only service account retains its existing access. No photos are deleted. Review results for already-published photos can be dismissed on the device or opened in GitHub for follow-up; no automatic removal from the site.
+
+A scheduled import refreshes the report, so newly queued photos may not yet have review results, and references awaiting site deployment must be refreshed later. Review controls require a verified current Drive file and report. This version uses the existing release signing key and database schema. Install in place over 0.1.2; validate Drive operations on a real device.

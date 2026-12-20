@@ -2,10 +2,11 @@
 Default is read-only: no Gemini calls, no archive writes, no Drive writes.
 Only --apply permits new local archive entries. Existing works never change.
 """
-import argparse, hashlib, io, json, os, re
+import argparse, base64, hashlib, hmac, io, json, os, re
 from pathlib import Path
 from datetime import datetime, timezone
 from PIL import Image, ImageOps, ImageChops, ImageStat
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
 from description_auto import describe, PENDING, pending
@@ -49,7 +50,20 @@ def jpeg(im,limit,quality):
     im.save(out,format="JPEG",quality=quality,optimize=True)
     return out.getvalue(),im.size
 
-def plan(entries, root=ROOT, apply=False, describer=None, hold_review=False):
+def approval_token(digest, references):
+    return hashlib.sha256((digest + ":" + ",".join(sorted(references))).encode()).hexdigest()
+
+def sealed_review(digest, references):
+    # Only someone with the exact original bytes (or their private Drive checksum)
+    # can read this record. No filenames, Drive IDs or original images leave Drive.
+    key=hashlib.sha256(b"FDR-review-key-v1"+bytes.fromhex(digest)).digest()
+    lookup=hmac.new(key,b"lookup",hashlib.sha256).hexdigest()
+    payload=json.dumps(sorted(references),separators=(",",":")).encode()
+    nonce=hmac.new(key,b"nonce:"+payload,hashlib.sha256).digest()[:12]
+    encrypted=AESGCM(key).encrypt(nonce,payload,b"FDR-review-v1")
+    return {"lookup":lookup,"sealed":base64.b64encode(nonce+encrypted).decode()}
+
+def plan(entries, root=ROOT, apply=False, describer=None, hold_review=False, review_report=None):
     path=root/"archive.json"
     archive=json.loads(path.read_text(encoding="utf-8"))
     known={str(x["id"]) for x in archive}
@@ -57,11 +71,13 @@ def plan(entries, root=ROOT, apply=False, describer=None, hold_review=False):
     refs=[]
     for x in archive:
         with Image.open(root/x["thumb"]) as im:
-            refs.append((x["code"],signature(im.convert("RGB"))))
+            refs.append((x["code"],str(x["id"]),signature(im.convert("RGB"))))
     candidates=[]
     reviewed=0
     repeated=0
-    for data,created in entries:
+    for entry in entries:
+        data,created=entry[:2]
+        approval=entry[2] if len(entry)==3 and hold_review else ""
         ident=stable_id(data)
         if ident in WITHDRAWN_IDS:
             print("Withdrawn photograph skipped")
@@ -71,13 +87,17 @@ def plan(entries, root=ROOT, apply=False, describer=None, hold_review=False):
             continue
         im=decode(data)
         sig=signature(im)
-        matches=[c for c,s in refs if near(sig,s)]
-        if matches:
-            print("Review required: possible match with FDR "+", ".join(map(str,matches)))
+        matches=[(c,r) for c,r,s in refs if near(sig,s)]
+        digest=hashlib.sha256(data).hexdigest()
+        references=[r for c,r in matches]
+        if matches and not hmac.compare_digest(approval,approval_token(digest,references)):
+            print("Review required: possible match with FDR "+", ".join(str(c) for c,r in matches))
+            if review_report is not None:
+                review_report.append(sealed_review(digest,references))
             reviewed+=1
             continue
         known.add(ident)
-        refs.append((code+len(candidates)+1,sig))
+        refs.append((code+len(candidates)+1,ident,sig))
         candidates.append((ident,im,created))
         # The Drive queue is ordered by creation time. Stop after a bounded
         # batch of new, distinct photos; unconsumed files stay in Drive.
@@ -153,7 +173,7 @@ def read_queue():
         page=None
         files=[]
         for _ in range(100):
-            params={"q":"'"+folder+"' in parents and trashed = false","fields":"nextPageToken,incompleteSearch,files(id,mimeType,size,createdTime,capabilities(canDownload))","orderBy":"createdTime","pageSize":100,"supportsAllDrives":"true","includeItemsFromAllDrives":"true"}
+            params={"q":"'"+folder+"' in parents and trashed = false","fields":"nextPageToken,incompleteSearch,files(id,mimeType,size,createdTime,properties,capabilities(canDownload))","orderBy":"createdTime","pageSize":100,"supportsAllDrives":"true","includeItemsFromAllDrives":"true"}
             if page:
                 params["pageToken"]=page
             with get(API,params=params) as resp:
@@ -183,7 +203,7 @@ def read_queue():
                         raise ValueError("Image exceeds limit")
             if len(data)!=int(f["size"]):
                 raise ValueError("Incomplete image")
-            yield bytes(data),f.get("createdTime",datetime.now(timezone.utc).isoformat())
+            yield bytes(data),f.get("createdTime",datetime.now(timezone.utc).isoformat()),(f.get("properties") or {}).get("fdrDuplicateApproval","")
 
 def self_test():
     import tempfile
@@ -232,7 +252,17 @@ def self_test():
         extra,_=jpeg(Image.new("RGB",(1600,900),(20,230,30)),1600,95)
         assert plan([(data2,entry[1]),(extra,entry[1])],root,True,describe_test,hold_review=True)==1
         assert all(r["id"]!=stable_id(data2) for r in json.loads((root/"archive.json").read_text()))
-        print("Drive review isolation passed: pending suspects retained, distinct files imported")
+        digest=hashlib.sha256(data2).hexdigest()
+        report=[]
+        assert plan([(data2,entry[1],"wrong")],root,True,describe_test,hold_review=True,review_report=report)==0
+        assert len(report)==1
+        key=hashlib.sha256(b"FDR-review-key-v1"+bytes.fromhex(digest)).digest()
+        raw=base64.b64decode(report[0]["sealed"])
+        refs=json.loads(AESGCM(key).decrypt(raw[:12],raw[12:],b"FDR-review-v1"))
+        assert refs==[stable_id(data)]
+        assert plan([(data2,entry[1],approval_token(digest,refs))],root,True,describe_test,hold_review=True)==1
+        assert any(r["id"]==stable_id(data2) for r in json.loads((root/"archive.json").read_text()))
+        print("Drive review isolation and exact approval passed")
     # A failed description service must not block safe import or alter old images.
     from unittest.mock import patch
     with tempfile.TemporaryDirectory() as d:
@@ -287,7 +317,14 @@ if __name__=="__main__":
         self_test()
     else:
         try:
-            print("Imported:",plan(read_queue(),apply=args.apply,hold_review=True))
+            report=[]
+            print("Imported:",plan(read_queue(),apply=args.apply,hold_review=True,review_report=report))
+            if args.apply:
+                unique={r["lookup"]:r for r in report}
+                (ROOT/"duplicate_review.json").write_text(json.dumps(
+                    {"version":1,"reviews":[unique[k] for k in sorted(unique)]},
+                    separators=(",",":"))+"\n",encoding="utf-8")
         except Exception as exc:
             print("Drive import failed:",type(exc).__name__)
             raise SystemExit(1)
+

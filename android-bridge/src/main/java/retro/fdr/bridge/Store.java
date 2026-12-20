@@ -43,6 +43,10 @@ final class Store extends SQLiteOpenHelper {
         ContentValues v=new ContentValues();v.put("decision",decision);
         return getWritableDatabase().update("photos",v,"hash=? AND decision IN (0,2) AND (queue IS NULL OR queue='') AND (posted IS NULL OR posted='') AND stage NOT IN ('PUBLISHED','QUEUED')",new String[]{hash})==1;
     }
+    void archiveDuplicate(String hash) {
+        ContentValues v=new ContentValues();v.put("decision",2);v.put("stage","BACKED_UP");v.putNull("queue");
+        getWritableDatabase().update("photos",v,"hash=? AND decision=1 AND stage!='PUBLISHED' AND posted IS NULL",new String[]{hash});
+    }
     boolean requestDelete(String hash) {
         ContentValues v=new ContentValues();v.put("decision",3);v.put("stage","DELETE_PENDING");
         return getWritableDatabase().update("photos",v,"hash=? AND decision IN (0,2) AND (queue IS NULL OR queue='') AND (posted IS NULL OR posted='') AND stage NOT IN ('PUBLISHED','QUEUED')",new String[]{hash})==1;
@@ -143,3 +147,4 @@ final class Store extends SQLiteOpenHelper {
         return fresh;
     }
 }
+

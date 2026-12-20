@@ -109,7 +109,7 @@ final class Cloud {
         JSONObject f=json("PATCH","/files/"+enc(id)+"?addParents="+enc(to)+"&removeParents="+enc(from)+"&fields="+enc(FIELDS),new JSONObject());
         if(!matches(f,p))throw new IOException("Checksum do arquivo movido não corresponde.");return f;
     }
-    static Set<String> deployed()throws Exception{
+    static JSONArray deployedArchive()throws Exception{
         HttpURLConnection c=(HttpURLConnection)new URL(WEB+"data.js?bridge="+System.currentTimeMillis()).openConnection();
         c.setConnectTimeout(20000);c.setReadTimeout(30000);c.setInstanceFollowRedirects(false);
         try{
@@ -117,8 +117,11 @@ final class Cloud {
             String body=new String(read(c.getInputStream(),12_000_000),StandardCharsets.UTF_8).trim(),prefix="window.FDR_DATA = ";
             if(!body.startsWith(prefix)||!body.endsWith(";"))throw new IOException("Formato do site mudou.");
             JSONArray a=new JSONObject(body.substring(prefix.length(),body.length()-1)).getJSONArray("archive");
-            HashSet<String> ids=new HashSet<>();for(int i=0;i<a.length();i++)ids.add(a.getJSONObject(i).getString("id"));
-            return ids;
+            return a;
         }finally{c.disconnect();}
     }
+    static Set<String> deployed()throws Exception{
+        JSONArray a=deployedArchive();HashSet<String> ids=new HashSet<>();for(int i=0;i<a.length();i++)ids.add(a.getJSONObject(i).getString("id"));return ids;
+    }
 }
+

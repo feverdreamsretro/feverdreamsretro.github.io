@@ -1815,6 +1815,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "Its pendulum swung to and fro with a dull, heavy, monotonous clang;"
         }
+      },
+      {
+        "text": "But I must eat, I must drink, I must mix in society of some sort.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "If he only knew where she lived, he might make sure at least of shelter."
+        }
       }
     ],
     "92613739072864504113131809625": [
@@ -5301,6 +5314,81 @@
           "anchorQuote": "A man must continue to eat, if it were only that he may continue to repent.\""
         }
       }
+    ],
+    "97046292028474239905448039755": [
+      {
+        "text": "something long, lithe, and courtly in the person;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "If he only knew where she lived, he might make sure at least of shelter."
+        }
+      }
+    ],
+    "93488884938436133043419973050": [
+      {
+        "text": "If they are not gain to those who take them, they are loss enough to the others.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "If he only knew where she lived, he might make sure at least of shelter."
+        }
+      }
+    ],
+    "92527408961139436650718164849": [
+      {
+        "text": "If I were turned from my house to-morrow, hundreds would be proud to shelter me.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "If he only knew where she lived, he might make sure at least of shelter."
+        }
+      }
+    ],
+    "18142733419631979": [
+      {
+        "text": "The night was far spent, and in a very comfortable fashion after all;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "If he only knew where she lived, he might make sure at least of shelter."
+        }
+      }
+    ],
+    "18067733360800308": [
+      {
+        "text": "Perhaps he was not yet quite settled in his mind about the parallel between thieves and soldiers;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "If he only knew where she lived, he might make sure at least of shelter."
+        }
+      }
     ]
   },
   "attempts": {
@@ -5625,7 +5713,7 @@
       "status": "published_fallback"
     },
     "98821761370597109311884767217": {
-      "at": 1797039844,
+      "at": 1797784484,
       "status": "published_fallback"
     },
     "92613739072864504113131809625": {
@@ -6249,12 +6337,12 @@
       "status": "published_fallback"
     },
     "93488884938436133043419973050": {
-      "at": 1797387964,
-      "status": "no_verified_match"
+      "at": 1797784484,
+      "status": "published_fallback"
     },
     "92527408961139436650718164849": {
-      "at": 1797387964,
-      "status": "metadata_incomplete"
+      "at": 1797784484,
+      "status": "published_fallback"
     },
     "92989992577513443968922154361": {
       "at": 1797387964,
@@ -7246,6 +7334,18 @@
     },
     "17917710246474970": {
       "at": 1797781445,
+      "status": "published_fallback"
+    },
+    "97046292028474239905448039755": {
+      "at": 1797784484,
+      "status": "published_fallback"
+    },
+    "18142733419631979": {
+      "at": 1797784484,
+      "status": "published_fallback"
+    },
+    "18067733360800308": {
+      "at": 1797784484,
       "status": "published_fallback"
     }
   }

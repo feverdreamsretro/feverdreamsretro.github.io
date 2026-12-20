@@ -1899,6 +1899,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "The landscape with the quiet of the sky."
         }
+      },
+      {
+        "text": "but it was a fine face, honorable rather than intelligent, strong, simple, and righteous.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "How does it run so far?\" And beating time with his hand, he read it aloud to Tabary."
+        }
       }
     ],
     "97305031577945768054328049330": [
@@ -5595,6 +5608,66 @@
           "anchorQuote": "\"You are a rogue, my man, an impudent and black-hearted rogue and vagabond."
         }
       }
+    ],
+    "95486540557526843802186597884": [
+      {
+        "text": "The snow fell over Paris with rigorous, relentless persistence;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "How does it run so far?\" And beating time with his hand, he read it aloud to Tabary."
+        }
+      }
+    ],
+    "97621731154829823359018590263": [
+      {
+        "text": "\"As big a rogue as there is between here and Jerusalem.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "How does it run so far?\" And beating time with his hand, he read it aloud to Tabary."
+        }
+      }
+    ],
+    "18134448091840915": [
+      {
+        "text": "A fine house, and a fine old master, so help me all the saints!\"",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "How does it run so far?\" And beating time with his hand, he read it aloud to Tabary."
+        }
+      }
+    ],
+    "17995750908117453": [
+      {
+        "text": "His entertainer had a plate of meat in one hand and a jug of wine in the other.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "How does it run so far?\" And beating time with his hand, he read it aloud to Tabary."
+        }
+      }
     ]
   },
   "attempts": {
@@ -5931,7 +6004,7 @@
       "status": "published_fallback"
     },
     "97080962123174877821215989674": {
-      "at": 1797039844,
+      "at": 1797810481,
       "status": "published_fallback"
     },
     "97305031577945768054328049330": {
@@ -6567,12 +6640,12 @@
       "status": "published_fallback"
     },
     "95486540557526843802186597884": {
-      "at": 1797387964,
-      "status": "metadata_incomplete"
+      "at": 1797810481,
+      "status": "published_fallback"
     },
     "97621731154829823359018590263": {
-      "at": 1797387964,
-      "status": "metadata_incomplete"
+      "at": 1797810481,
+      "status": "published_fallback"
     },
     "98991672654798266612361251350": {
       "at": 1797387964,
@@ -7584,6 +7657,14 @@
     },
     "18131571100879195": {
       "at": 1797807133,
+      "status": "published_fallback"
+    },
+    "18134448091840915": {
+      "at": 1797810481,
+      "status": "published_fallback"
+    },
+    "17995750908117453": {
+      "at": 1797810481,
       "status": "published_fallback"
     }
   }

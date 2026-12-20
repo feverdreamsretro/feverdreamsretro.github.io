@@ -1843,6 +1843,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "Its pendulum swung to and fro with a dull, heavy, monotonous clang;"
         }
+      },
+      {
+        "text": "You're strong, if you like, but you're old and unarmed, and I have my knife.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "something long, lithe, and courtly in the person;"
+        }
       }
     ],
     "92632387914771321492015448685": [
@@ -5389,6 +5402,96 @@
           "anchorQuote": "If he only knew where she lived, he might make sure at least of shelter."
         }
       }
+    ],
+    "91579594733756081098792557982": [
+      {
+        "text": "\"You are a rogue, my man, an impudent and black-hearted rogue and vagabond.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "something long, lithe, and courtly in the person;"
+        }
+      }
+    ],
+    "92290890271984978263936839017": [
+      {
+        "text": "and although the wind had now fallen, a binding frost was setting in stronger with every hour, and he felt benumbed and sick at heart.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "something long, lithe, and courtly in the person;"
+        }
+      }
+    ],
+    "92989992577513443968922154361": [
+      {
+        "text": "\"Your mouth is full of subtleties, and the devil has led you very far astray;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "something long, lithe, and courtly in the person;"
+        }
+      }
+    ],
+    "95182409029388083593096485860": [
+      {
+        "text": "This was just the kind of weather, he reflected, when wolves might take it into their heads to enter Paris again;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "something long, lithe, and courtly in the person;"
+        }
+      }
+    ],
+    "18174795196507619": [
+      {
+        "text": "and as the question somewhat touched upon divinity, he durst not venture to conclude.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "something long, lithe, and courtly in the person;"
+        }
+      }
+    ],
+    "18112048601341728": [
+      {
+        "text": "his little protuberant stomach shook with silent chucklings as he swept in his gains.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "something long, lithe, and courtly in the person;"
+        }
+      }
     ]
   },
   "attempts": {
@@ -5717,7 +5820,7 @@
       "status": "published_fallback"
     },
     "92613739072864504113131809625": {
-      "at": 1797039844,
+      "at": 1797790981,
       "status": "published_fallback"
     },
     "92632387914771321492015448685": {
@@ -6345,12 +6448,12 @@
       "status": "published_fallback"
     },
     "92989992577513443968922154361": {
-      "at": 1797387964,
-      "status": "metadata_incomplete"
+      "at": 1797790981,
+      "status": "published_fallback"
     },
     "95182409029388083593096485860": {
-      "at": 1797387964,
-      "status": "metadata_incomplete"
+      "at": 1797790981,
+      "status": "published_fallback"
     },
     "95630142727335535616237187420": {
       "at": 1797387964,
@@ -7346,6 +7449,22 @@
     },
     "18067733360800308": {
       "at": 1797784484,
+      "status": "published_fallback"
+    },
+    "91579594733756081098792557982": {
+      "at": 1797790981,
+      "status": "published_fallback"
+    },
+    "92290890271984978263936839017": {
+      "at": 1797790981,
+      "status": "published_fallback"
+    },
+    "18174795196507619": {
+      "at": 1797790981,
+      "status": "published_fallback"
+    },
+    "18112048601341728": {
+      "at": 1797790981,
       "status": "published_fallback"
     }
   }

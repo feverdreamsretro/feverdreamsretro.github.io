@@ -1871,6 +1871,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "The landscape with the quiet of the sky."
         }
+      },
+      {
+        "text": "Then he began rapidly to retrace his steps towards the house beside the cemetery.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You are a rogue, my man, an impudent and black-hearted rogue and vagabond."
+        }
       }
     ],
     "97080962123174877821215989674": [
@@ -5492,6 +5505,96 @@
           "anchorQuote": "something long, lithe, and courtly in the person;"
         }
       }
+    ],
+    "93816966203330304756323575412": [
+      {
+        "text": "How does it run so far?\" And beating time with his hand, he read it aloud to Tabary.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You are a rogue, my man, an impudent and black-hearted rogue and vagabond."
+        }
+      }
+    ],
+    "91665105878634362925403880420": [
+      {
+        "text": "His dilated shadow cut the room in half;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You are a rogue, my man, an impudent and black-hearted rogue and vagabond."
+        }
+      }
+    ],
+    "95630142727335535616237187420": [
+      {
+        "text": "The leer of the dead man came back to him with a new significance.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You are a rogue, my man, an impudent and black-hearted rogue and vagabond."
+        }
+      }
+    ],
+    "92699591229100753103620258944": [
+      {
+        "text": "and for another, the look of the dead man with his bald head and garland of red curls.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You are a rogue, my man, an impudent and black-hearted rogue and vagabond."
+        }
+      }
+    ],
+    "18148947310519465": [
+      {
+        "text": "He passed his hand over his mouth with an oath.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You are a rogue, my man, an impudent and black-hearted rogue and vagabond."
+        }
+      }
+    ],
+    "18131571100879195": [
+      {
+        "text": "the day has come, and the night-bird should be off to his roost.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You are a rogue, my man, an impudent and black-hearted rogue and vagabond."
+        }
+      }
     ]
   },
   "attempts": {
@@ -5824,7 +5927,7 @@
       "status": "published_fallback"
     },
     "92632387914771321492015448685": {
-      "at": 1797039844,
+      "at": 1797807133,
       "status": "published_fallback"
     },
     "97080962123174877821215989674": {
@@ -6456,12 +6559,12 @@
       "status": "published_fallback"
     },
     "95630142727335535616237187420": {
-      "at": 1797387964,
-      "status": "temporary_error"
+      "at": 1797807133,
+      "status": "published_fallback"
     },
     "92699591229100753103620258944": {
-      "at": 1797387964,
-      "status": "metadata_incomplete"
+      "at": 1797807133,
+      "status": "published_fallback"
     },
     "95486540557526843802186597884": {
       "at": 1797387964,
@@ -7465,6 +7568,22 @@
     },
     "18112048601341728": {
       "at": 1797790981,
+      "status": "published_fallback"
+    },
+    "93816966203330304756323575412": {
+      "at": 1797807133,
+      "status": "published_fallback"
+    },
+    "91665105878634362925403880420": {
+      "at": 1797807133,
+      "status": "published_fallback"
+    },
+    "18148947310519465": {
+      "at": 1797807133,
+      "status": "published_fallback"
+    },
+    "18131571100879195": {
+      "at": 1797807133,
       "status": "published_fallback"
     }
   }

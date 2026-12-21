@@ -1955,6 +1955,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "Its pendulum swung to and fro with a dull, heavy, monotonous clang;"
         }
+      },
+      {
+        "text": "but for all that, he was deplorably drenched below the waist.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The old man stretched out his right arm."
+        }
       }
     ],
     "93835011400792953174700546673": [
@@ -5857,6 +5870,126 @@
           "anchorQuote": "How does it run so far?\" And beating time with his hand, he read it aloud to Tabary."
         }
       }
+    ],
+    "91801728129322993147960188285": [
+      {
+        "text": "The cold was growing sharper as the night went on.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The old man stretched out his right arm."
+        }
+      }
+    ],
+    "91270819144593671851873871553": [
+      {
+        "text": "worthy burghers were long ago in bed, be-nightcapped like their domiciles;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The old man stretched out his right arm."
+        }
+      }
+    ],
+    "91213748268262225567460450856": [
+      {
+        "text": "It looked very like a night in the frosty streets.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The old man stretched out his right arm."
+        }
+      }
+    ],
+    "93984834397418879460419029430": [
+      {
+        "text": "It is not only written in all noble histories, but in every man's heart, if he will take care to read.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The old man stretched out his right arm."
+        }
+      }
+    ],
+    "95903718602027396391980461813": [
+      {
+        "text": "\"If your lordship had done me the honor to follow my argument!\" he said.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The old man stretched out his right arm."
+        }
+      }
+    ],
+    "90886550429608645810438654050": [
+      {
+        "text": "\"I do you too much honor in submitting to your presence,\" said the knight.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The old man stretched out his right arm."
+        }
+      }
+    ],
+    "18115484153246894": [
+      {
+        "text": "\"My dear lord,\" answered Villon, \"do you really fancy that I steal for pleasure?",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The old man stretched out his right arm."
+        }
+      }
+    ],
+    "18177057481461756": [
+      {
+        "text": "\"There is something more than I can understand in this,\" he said at length.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "The old man stretched out his right arm."
+        }
+      }
     ]
   },
   "attempts": {
@@ -6201,7 +6334,7 @@
       "status": "published_fallback"
     },
     "93982002820653030471987946943": {
-      "at": 1797039844,
+      "at": 1797843951,
       "status": "published_fallback"
     },
     "93835011400792953174700546673": {
@@ -6325,8 +6458,8 @@
       "status": "published_fallback"
     },
     "18115484153246894": {
-      "at": 1797096216,
-      "status": "temporary_error"
+      "at": 1797843951,
+      "status": "published_fallback"
     },
     "98980857030683275416726194607": {
       "at": 1797457551,
@@ -6357,8 +6490,8 @@
       "status": "published_fallback"
     },
     "18177057481461756": {
-      "at": 1797100391,
-      "status": "metadata_incomplete"
+      "at": 1797843951,
+      "status": "published_fallback"
     },
     "17898760392683973": {
       "at": 1797100391,
@@ -6485,12 +6618,12 @@
       "status": "published_fallback"
     },
     "95903718602027396391980461813": {
-      "at": 1797387964,
-      "status": "temporary_error"
+      "at": 1797843951,
+      "status": "published_fallback"
     },
     "90886550429608645810438654050": {
-      "at": 1797387964,
-      "status": "temporary_error"
+      "at": 1797843951,
+      "status": "published_fallback"
     },
     "95227088266403454211576159888": {
       "at": 1797391332,
@@ -7882,6 +8015,22 @@
     },
     "18136145362742973": {
       "at": 1797823902,
+      "status": "published_fallback"
+    },
+    "91801728129322993147960188285": {
+      "at": 1797843951,
+      "status": "published_fallback"
+    },
+    "91270819144593671851873871553": {
+      "at": 1797843951,
+      "status": "published_fallback"
+    },
+    "91213748268262225567460450856": {
+      "at": 1797843951,
+      "status": "published_fallback"
+    },
+    "93984834397418879460419029430": {
+      "at": 1797843951,
       "status": "published_fallback"
     }
   }

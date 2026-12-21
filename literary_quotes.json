@@ -2011,6 +2011,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "Its pendulum swung to and fro with a dull, heavy, monotonous clang;"
         }
+      },
+      {
+        "text": "I had no hand in it, God strike me dead!\" he added fervently.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "I wait God's summons contentedly in my own house, or, if it please the king to call me out again, upon the field of battle."
+        }
       }
     ],
     "18121255006816852": [
@@ -6123,6 +6136,96 @@
           "anchorQuote": "The cold was growing sharper as the night went on."
         }
       }
+    ],
+    "90199765669646293885396816615": [
+      {
+        "text": "Or do you think yourself another Elias—and they'll send the coach for you?\"",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "I wait God's summons contentedly in my own house, or, if it please the king to call me out again, upon the field of battle."
+        }
+      }
+    ],
+    "91566313650640250156148146160": [
+      {
+        "text": "\"He looks as if he could knife him,\" whispered Tabary, with round eyes.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "I wait God's summons contentedly in my own house, or, if it please the king to call me out again, upon the field of battle."
+        }
+      }
+    ],
+    "97161043703459599195043470168": [
+      {
+        "text": "he stamped, and was not horrified to find himself trampling the poor corpse.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "I wait God's summons contentedly in my own house, or, if it please the king to call me out again, upon the field of battle."
+        }
+      }
+    ],
+    "90614603914958856640885116159": [
+      {
+        "text": "and a lone man in these deserted streets would run the chance of something worse than a mere scare.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "I wait God's summons contentedly in my own house, or, if it please the king to call me out again, upon the field of battle."
+        }
+      }
+    ],
+    "18111716153358751": [
+      {
+        "text": "\"One rogue the fewer, I dare say,\" observed the master of the house.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "I wait God's summons contentedly in my own house, or, if it please the king to call me out again, upon the field of battle."
+        }
+      }
+    ],
+    "17983816692137483": [
+      {
+        "text": "\"I'm a little put out when I think of it,\" he went on.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "I wait God's summons contentedly in my own house, or, if it please the king to call me out again, upon the field of battle."
+        }
+      }
     ]
   },
   "attempts": {
@@ -6475,7 +6578,7 @@
       "status": "published_fallback"
     },
     "18111478271329616": {
-      "at": 1797039844,
+      "at": 1797872072,
       "status": "published_fallback"
     },
     "18121255006816852": {
@@ -6651,12 +6754,12 @@
       "status": "published_fallback"
     },
     "18111716153358751": {
-      "at": 1797114231,
-      "status": "temporary_error"
+      "at": 1797872072,
+      "status": "published_fallback"
     },
     "17983816692137483": {
-      "at": 1797121048,
-      "status": "temporary_error"
+      "at": 1797872072,
+      "status": "published_fallback"
     },
     "18078988958774525": {
       "at": 1797121048,
@@ -6763,8 +6866,8 @@
       "status": "published_fallback"
     },
     "97161043703459599195043470168": {
-      "at": 1797391332,
-      "status": "metadata_incomplete"
+      "at": 1797872072,
+      "status": "published_fallback"
     },
     "92018164541074715350685163898": {
       "at": 1797395009,
@@ -7131,8 +7234,8 @@
       "status": "no_verified_match"
     },
     "90614603914958856640885116159": {
-      "at": 1797395009,
-      "status": "no_verified_match"
+      "at": 1797872072,
+      "status": "published_fallback"
     },
     "96937882315972391762103445734": {
       "at": 1797395009,
@@ -8180,6 +8283,14 @@
     },
     "91650658946440097121779590624": {
       "at": 1797854106,
+      "status": "published_fallback"
+    },
+    "90199765669646293885396816615": {
+      "at": 1797872072,
+      "status": "published_fallback"
+    },
+    "91566313650640250156148146160": {
+      "at": 1797872072,
       "status": "published_fallback"
     }
   }

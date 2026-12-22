@@ -15,7 +15,7 @@ API = "https://www.googleapis.com/drive/v3/files"
 MAX_BYTES = 30_000_000
 MAX_NEW = 12
 # Explicitly withdrawn archive IDs; also applies to visual_match via plan().
-WITHDRAWN_IDS = {"94286735150690835821416371309"}
+WITHDRAWN_IDS = {"94286735150690835821416371309", "92251745680097972868887441738"}
 Image.MAX_IMAGE_PIXELS = 60_000_000
 TYPES = {"image/jpeg", "image/png", "image/webp"}
 

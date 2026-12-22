@@ -2095,6 +2095,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "In the meantime it was folly to grieve, or to think."
         }
+      },
+      {
+        "text": "He went boldly to the door and knocked with an assured hand.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Talking of the devil,\" he added in a whisper, \"look at Montigny!\""
+        }
       }
     ],
     "99872533119812721777147160467": [
@@ -6445,6 +6458,66 @@
           "anchorQuote": "Or do you think yourself another Elias—and they'll send the coach for you?\""
         }
       }
+    ],
+    "98137958842472523197133439491": [
+      {
+        "text": "a rough, swift death, without hope or honor.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Talking of the devil,\" he added in a whisper, \"look at Montigny!\""
+        }
+      }
+    ],
+    "94983142005781782938988430992": [
+      {
+        "text": "and though I have seen many strange things done, I have still striven to command my ways upon that rule.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Talking of the devil,\" he added in a whisper, \"look at Montigny!\""
+        }
+      }
+    ],
+    "18084300758743565": [
+      {
+        "text": "\"You knock late, sir,\" said the old man in resonant, courteous tones.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Talking of the devil,\" he added in a whisper, \"look at Montigny!\""
+        }
+      }
+    ],
+    "18178000183459652": [
+      {
+        "text": "\"I got it out of a dead jade's stocking in a porch.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Talking of the devil,\" he added in a whisper, \"look at Montigny!\""
+        }
+      }
     ]
   },
   "attempts": {
@@ -6809,7 +6882,7 @@
       "status": "published_fallback"
     },
     "93338490061950839640961029717": {
-      "at": 1797092227,
+      "at": 1797940418,
       "status": "published_fallback"
     },
     "99872533119812721777147160467": {
@@ -7041,8 +7114,8 @@
       "status": "published_fallback"
     },
     "18084300758743565": {
-      "at": 1797163994,
-      "status": "metadata_incomplete"
+      "at": 1797940418,
+      "status": "published_fallback"
     },
     "93901423168800418302710549810": {
       "at": 1797728433,
@@ -7093,8 +7166,8 @@
       "status": "temporary_error"
     },
     "18178000183459652": {
-      "at": 1797182486,
-      "status": "temporary_error"
+      "at": 1797940418,
+      "status": "published_fallback"
     },
     "18123185890785938": {
       "at": 1797182486,
@@ -7473,12 +7546,12 @@
       "status": "published_fallback"
     },
     "98137958842472523197133439491": {
-      "at": 1797395009,
-      "status": "metadata_incomplete"
+      "at": 1797940418,
+      "status": "published_fallback"
     },
     "94983142005781782938988430992": {
-      "at": 1797395009,
-      "status": "temporary_error"
+      "at": 1797940418,
+      "status": "published_fallback"
     },
     "17872951008662387": {
       "at": 1797395009,

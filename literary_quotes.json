@@ -2179,6 +2179,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "Not for this Faint I, nor mourn nor murmur: other gifts Have followed, for such loss, I would believe, Abundant recompence."
         }
+      },
+      {
+        "text": "\" Or parsley on a golden dish, \" scribbled the poet.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "His mouth was a little to a side;"
+        }
       }
     ],
     "99963129856480993001370804943": [
@@ -6754,6 +6767,66 @@
           "anchorQuote": "\"You are shrewd,\" began the old man, tapping his forehead, \"very shrewd;"
         }
       }
+    ],
+    "93011792829247922168280462859": [
+      {
+        "text": "his bald head shone rosily in a garland of red curls;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "His mouth was a little to a side;"
+        }
+      }
+    ],
+    "99072294231191645407539410299": [
+      {
+        "text": "and the poet was moved with a deep sense of pathos that she should have died before she had spent her money.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "His mouth was a little to a side;"
+        }
+      }
+    ],
+    "18137219815666778": [
+      {
+        "text": "\"They are all dancing the devil's jig on nothing, up there.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "His mouth was a little to a side;"
+        }
+      }
+    ],
+    "18152197096567905": [
+      {
+        "text": "Montfaucon, the great grisly Paris gibbet, stood hard by the St.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "His mouth was a little to a side;"
+        }
+      }
     ]
   },
   "attempts": {
@@ -7130,7 +7203,7 @@
       "status": "published_fallback"
     },
     "99297077711529133316205044591": {
-      "at": 1797092227,
+      "at": 1797983138,
       "status": "published_fallback"
     },
     "99963129856480993001370804943": {
@@ -7486,12 +7559,12 @@
       "status": "no_verified_match"
     },
     "18137219815666778": {
-      "at": 1797212919,
-      "status": "metadata_incomplete"
+      "at": 1797983138,
+      "status": "published_fallback"
     },
     "18152197096567905": {
-      "at": 1797212919,
-      "status": "no_verified_match"
+      "at": 1797983138,
+      "status": "published_fallback"
     },
     "90343499326378581786803554039": {
       "at": 1797538608,
@@ -7806,12 +7879,12 @@
       "status": "published_fallback"
     },
     "93011792829247922168280462859": {
-      "at": 1797398547,
-      "status": "metadata_incomplete"
+      "at": 1797983138,
+      "status": "published_fallback"
     },
     "99072294231191645407539410299": {
-      "at": 1797398547,
-      "status": "metadata_incomplete"
+      "at": 1797983138,
+      "status": "published_fallback"
     },
     "97988108343245448637377637170": {
       "at": 1797398547,

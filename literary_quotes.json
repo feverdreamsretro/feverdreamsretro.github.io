@@ -2151,6 +2151,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "In the meantime it was folly to grieve, or to think."
         }
+      },
+      {
+        "text": "His face had the beery, bruised appearance of the continual drinker's;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You are shrewd,\" began the old man, tapping his forehead, \"very shrewd;"
+        }
       }
     ],
     "99297077711529133316205044591": [
@@ -6651,6 +6664,96 @@
           "anchorQuote": "Talking of the devil,\" he added in a whisper, \"look at Montigny!\""
         }
       }
+    ],
+    "91093078779303474033858405860": [
+      {
+        "text": "His mouth was a little to a side;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You are shrewd,\" began the old man, tapping his forehead, \"very shrewd;"
+        }
+      }
+    ],
+    "91550575260473342905572344276": [
+      {
+        "text": "And you think I have no sense of honor—God strike me dead!\"",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You are shrewd,\" began the old man, tapping his forehead, \"very shrewd;"
+        }
+      }
+    ],
+    "90633384216958168547203696708": [
+      {
+        "text": "\"I believe you to be strictly honorable.\" He thoughtfully emptied his cup.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You are shrewd,\" began the old man, tapping his forehead, \"very shrewd;"
+        }
+      }
+    ],
+    "97214780089162726919154658211": [
+      {
+        "text": "He was only a poor Master of Arts, he went on;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You are shrewd,\" began the old man, tapping his forehead, \"very shrewd;"
+        }
+      }
+    ],
+    "17909011968352256": [
+      {
+        "text": "Villon making a ballade which he was to call the \"Ballade of Roast Fish,\" and Tabary spluttering admiration at his shoulder.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You are shrewd,\" began the old man, tapping his forehead, \"very shrewd;"
+        }
+      }
+    ],
+    "18157856761534842": [
+      {
+        "text": "Thevenin, poor soul, was in great feather: he had done a good stroke of knavery that afternoon in the Faubourg St.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You are shrewd,\" began the old man, tapping his forehead, \"very shrewd;"
+        }
+      }
     ]
   },
   "attempts": {
@@ -7023,7 +7126,7 @@
       "status": "published_fallback"
     },
     "99743456160252179351551481239": {
-      "at": 1797092227,
+      "at": 1797975832,
       "status": "published_fallback"
     },
     "99297077711529133316205044591": {
@@ -7323,16 +7426,16 @@
       "status": "published_fallback"
     },
     "17909011968352256": {
-      "at": 1797186875,
-      "status": "no_verified_match"
+      "at": 1797975832,
+      "status": "published_fallback"
     },
     "17919007869490704": {
       "at": 1797207021,
       "status": "published"
     },
     "18157856761534842": {
-      "at": 1797207021,
-      "status": "metadata_incomplete"
+      "at": 1797975832,
+      "status": "published_fallback"
     },
     "97538203995798257690341036880": {
       "at": 1797464577,
@@ -7695,12 +7798,12 @@
       "status": "temporary_error"
     },
     "90633384216958168547203696708": {
-      "at": 1797398547,
-      "status": "temporary_error"
+      "at": 1797975832,
+      "status": "published_fallback"
     },
     "97214780089162726919154658211": {
-      "at": 1797398547,
-      "status": "temporary_error"
+      "at": 1797975832,
+      "status": "published_fallback"
     },
     "93011792829247922168280462859": {
       "at": 1797398547,
@@ -8748,6 +8851,14 @@
     },
     "91373068925939768982224782067": {
       "at": 1797961817,
+      "status": "published_fallback"
+    },
+    "91093078779303474033858405860": {
+      "at": 1797975832,
+      "status": "published_fallback"
+    },
+    "91550575260473342905572344276": {
+      "at": 1797975832,
       "status": "published_fallback"
     }
   }

@@ -15,7 +15,7 @@ API = "https://www.googleapis.com/drive/v3/files"
 MAX_BYTES = 30_000_000
 MAX_NEW = 12
 # Explicitly withdrawn archive IDs; also applies to visual_match via plan().
-WITHDRAWN_IDS = {"94286735150690835821416371309", "92251745680097972868887441738"}
+WITHDRAWN_IDS = set(json.loads((ROOT/"withdrawn_ids.json").read_text(encoding="utf-8")))
 Image.MAX_IMAGE_PIXELS = 60_000_000
 TYPES = {"image/jpeg", "image/png", "image/webp"}
 
@@ -150,6 +150,10 @@ def plan(entries, root=ROOT, apply=False, describer=None, hold_review=False, rev
     temp.replace(path)
     return len(new)
 
+def approval_withdrawn(data, props):
+    marker=(props or {}).get("fdrPublicationWithdrawn","")
+    return isinstance(marker,str) and hmac.compare_digest(marker,hashlib.sha256(data).hexdigest())
+
 def read_queue():
     folder=os.environ.get("FDR_DRIVE_FOLDER_ID","").strip()
     if not re.fullmatch(r"[A-Za-z0-9_-]{10,200}",folder):
@@ -203,10 +207,38 @@ def read_queue():
                         raise ValueError("Image exceeds limit")
             if len(data)!=int(f["size"]):
                 raise ValueError("Incomplete image")
-            yield bytes(data),f.get("createdTime",datetime.now(timezone.utc).isoformat()),(f.get("properties") or {}).get("fdrDuplicateApproval","")
+            # Recheck the exact queued file after download. A user may have
+            # withdrawn approval while the importer was reading the batch.
+            try:
+                with get(API+"/"+ident,params={"fields":"parents,trashed,size,sha256Checksum,properties","supportsAllDrives":"true"}) as resp:
+                    latest=resp.json()
+            except RuntimeError as exc:
+                if str(exc)=="Drive HTTP 404":
+                    print("Queue file no longer accessible; skipped")
+                    continue
+                raise
+            if latest.get("trashed") or folder not in latest.get("parents",[]):
+                print("Photograph removed from queue; skipped")
+                continue
+            if int(latest.get("size",0))!=len(data):
+                raise ValueError("Queued photograph changed during download")
+            if latest.get("sha256Checksum") and not hmac.compare_digest(latest["sha256Checksum"].lower(),hashlib.sha256(data).hexdigest()):
+                raise ValueError("Queued photograph changed during download")
+            props=latest.get("properties") or {}
+            if approval_withdrawn(data,props):
+                print("Publication approval withdrawn; skipped")
+                continue
+            yield bytes(data),f.get("createdTime",datetime.now(timezone.utc).isoformat()),props.get("fdrDuplicateApproval","")
 
 def self_test():
     import tempfile
+    payload=b"original"
+    marker={"fdrPublicationWithdrawn":hashlib.sha256(payload).hexdigest()}
+    assert approval_withdrawn(payload,marker)
+    assert not approval_withdrawn(b"edited",marker)
+    assert not approval_withdrawn(payload,{})
+    assert not approval_withdrawn(payload,{"fdrPublicationWithdrawn":None})
+    print("Content-bound withdrawal test passed")
     with tempfile.TemporaryDirectory() as d:
         root=Path(d)
         (root/"archive.json").write_text("[]")
@@ -327,4 +359,5 @@ if __name__=="__main__":
         except Exception as exc:
             print("Drive import failed:",type(exc).__name__)
             raise SystemExit(1)
+
 

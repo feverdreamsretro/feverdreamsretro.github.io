@@ -45,7 +45,7 @@ public final class MainActivity extends Activity {
         root.addView(btn("Importar fotos selecionadas",this::pickPhotos));
         ScrollView scroll=new ScrollView(this);items=col();scroll.addView(items);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));setContentView(root);renderList();
     }
-    String label(Store.Photo p){if(p.decision==3)return p.stage.equals("DELETE_BLOCKED")?"Exclusão bloqueada: cópia anterior, duplicada ou vinculada à publicação.":"Exclusão pendente · aguardando verificação do Drive e do site";if(p.stage.equals("PUBLISHED"))return "Publicado no site";if(p.decision==1)return p.stage.equals("QUEUED")?"Na fila do GitHub":"Aprovado · aguardando envio";return p.stage.equals("BACKED_UP")?"Backup confirmado no Drive":"Original preservado localmente";}
+    String label(Store.Photo p){if(p.decision==4)return "Retirada solicitada · aguardando confirmação";if(p.decision==3)return p.stage.equals("DELETE_BLOCKED")?"Exclusão bloqueada: cópia anterior, duplicada ou vinculada à publicação.":"Exclusão pendente · aguardando verificação do Drive e do site";if(p.stage.equals("PUBLISHED"))return "Publicado no site";if(p.decision==1)return p.stage.equals("QUEUED")?"Na fila do GitHub":"Aprovado · aguardando envio";return p.stage.equals("BACKED_UP")?"Backup confirmado no Drive":"Original preservado localmente";}
     void renderList(){
         if(items==null)return;
         android.content.SharedPreferences pref=Store.prefs(this);
@@ -55,7 +55,7 @@ public final class MainActivity extends Activity {
         try(Store s=new Store(this)){
             for(Store.Photo p:s.all()){
                 if(p.stage.equals("DELETED"))continue;
-                boolean show=filter.equals("Inbox")?(p.decision==0||p.decision==3):filter.equals("Archive")?p.decision!=1:filter.equals("Queue")?p.decision==1&&!p.stage.equals("PUBLISHED"):p.stage.equals("PUBLISHED");
+                boolean show=filter.equals("Inbox")?(p.decision==0||p.decision==3):filter.equals("Archive")?p.decision!=1&&p.decision!=4:filter.equals("Queue")?(p.decision==4||p.decision==1&&!p.stage.equals("PUBLISHED")):p.stage.equals("PUBLISHED");
                 if(!show&&!p.hash.equals(focused))continue;
                 if(++n>50)break;
                 LinearLayout card=col();card.setPadding(dp(10),dp(10),dp(10),dp(10));card.setBackgroundColor(PANEL);
@@ -66,6 +66,8 @@ public final class MainActivity extends Activity {
                     card.addView(btn("Sim, publicar no site",()->decide(p,1)));
                     if(p.decision==0)card.addView(btn("Só arquivar",()->decide(p,2)));
                     Button remove=btn("Excluir fotografia",()->confirmDelete(p));remove.setTextColor(0xffff9999);card.addView(remove);
+                }else if(p.decision==1&&!p.stage.equals("PUBLISHED")){
+                    Button cancel=btn("Retirar da fila",()->confirmCancel(p));cancel.setTextColor(0xffff9999);card.addView(cancel);
                 }else if(p.decision==3&&p.stage.equals("DELETE_BLOCKED")){
                     card.addView(btn("Manter no acervo",()->{
                         try(Store db=new Store(this)){db.restoreBlocked(p.hash);}
@@ -149,6 +151,15 @@ public final class MainActivity extends Activity {
         getSystemService(NotificationManager.class).cancel(p.hash.hashCode());focused="";BridgeWorker.kick(this);renderList();
         toast(d==1?"Aprovada para publicação no site.":"Mantida no acervo.");
     }
+    void confirmCancel(Store.Photo p){
+        new AlertDialog.Builder(this).setTitle("Desfazer aprovação?")
+            .setMessage(p.name+"\n\nA cópia de publicação será retirada da fila. O original no celular e no Master Archive será preservado. Se já estiver publicado, o site não será alterado.")
+            .setNegativeButton("Cancelar",null).setPositiveButton("Retirar da fila",(d,w)->{
+                try(Store s=new Store(this)){if(!s.requestCancel(p.hash)){toast("A fotografia já mudou de estado.");renderList();return;}}
+                getSystemService(NotificationManager.class).cancel(p.hash.hashCode());focused="";
+                BridgeWorker.kickCancel(this);renderList();toast("Retirada solicitada. Aguarde a confirmação.");
+            }).show();
+    }
     void confirmDelete(Store.Photo p){
         new AlertDialog.Builder(this).setTitle("Excluir fotografia?")
             .setMessage(p.name+"\n\nA cópia criada pelo Bridge no Master Archive será enviada à lixeira do Drive e a cópia interna será removida. A foto original do celular permanece intacta. Fotos vinculadas à publicação ou cópias anteriores serão protegidas.")
@@ -213,4 +224,5 @@ public final class MainActivity extends Activity {
     }
     void toast(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
 }
+
 

@@ -19,6 +19,9 @@ public final class BridgeWorker extends Worker {
     static void kick(Context c){
         WorkManager.getInstance(c).enqueueUniqueWork("fdr-now",ExistingWorkPolicy.KEEP,new OneTimeWorkRequest.Builder(BridgeWorker.class).build());
     }
+    static void kickCancel(Context c){
+        WorkManager.getInstance(c).enqueueUniqueWork("fdr-now",ExistingWorkPolicy.APPEND_OR_REPLACE,new OneTimeWorkRequest.Builder(BridgeWorker.class).build());
+    }
     static void channel(Context c){
         c.getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel("fdr_photos","Novas fotografias FDR",NotificationManager.IMPORTANCE_DEFAULT));
     }
@@ -51,6 +54,7 @@ public final class BridgeWorker extends Worker {
                 }
                 List<Store.Photo> all=s.all();boolean pending=false;
                 for(Store.Photo p:all){
+                    if(p.decision==4){pending=true;break;}
                     if(p.decision==3){if(!p.stage.equals("DELETED")&&!p.stage.equals("DELETE_BLOCKED")){pending=true;break;}}
                     else if(p.master==null||(p.decision==1&&!p.stage.equals("PUBLISHED"))){pending=true;break;}
                 }
@@ -60,7 +64,31 @@ public final class BridgeWorker extends Worker {
                 List<JSONObject> masters=drive.contents(master),queues=drive.contents(queue),posts=drive.contents(posted);
                 Set<String> live=Collections.emptySet();boolean liveVerified=false;
                 try{live=Cloud.deployed();liveVerified=true;}catch(Exception ignored){}
-                int writes=0;boolean deletionWaiting=false;
+                int writes=0;boolean deletionWaiting=false,cancelWaiting=false,cancelPublished=false;
+                Set<String> withdrawn=Collections.emptySet();
+                try{withdrawn=Cloud.withdrawn();}catch(Exception ignored){}
+                // Cancel manual withdrawals as well as requests made in the app.
+                for(Store.Photo p:all)if(p.decision==1&&!p.stage.equals("PUBLISHED")&&withdrawn.contains(p.id()))s.requestCancel(p.hash);
+                Set<String> committed=null;
+                if(s.all().stream().anyMatch(p->p.decision==4))try{committed=Cloud.committed();}catch(Exception ignored){}
+                for(Store.Photo snapshot:all){
+                    if(isStopped()||writes>=20)break;
+                    Store.Photo p=s.find(snapshot.hash);
+                    if(p==null||p.decision!=4)continue;
+                    if(!liveVerified||committed==null){cancelWaiting=true;continue;}
+                    if(live.contains(p.id())||committed.contains(p.id())||Cloud.find(posts,p)!=null){s.cancelAlreadyPublished(p.hash);cancelPublished=true;continue;}
+                    JSONObject m=Cloud.find(masters,p);
+                    if(m==null){if(!p.file(c).isFile())throw new java.io.IOException("Original local indisponível; retirada adiada.");m=drive.upload(master,p,p.file(c));masters.add(m);writes++;}
+                    // Keep a verified original in Master Archive. Only remove
+                    // queue copies with exactly the same content as the chosen photo.
+                    for(JSONObject q:new ArrayList<>(queues)){
+                        if(!Cloud.matches(q,p))continue;
+                        if(writes>=20){cancelWaiting=true;break;}
+                        drive.withdrawQueue(q.getString("id"),queue,p);queues.remove(q);writes++;
+                    }
+                    if(Cloud.find(queues,p)==null)s.finishCancel(p.hash,m.getString("id"));
+                    else cancelWaiting=true;
+                }
                 // Process only never-approved photos. A failure to verify the live site is fail-closed.
                 for(Store.Photo p:all){
                     if(isStopped()||writes>=20)break;
@@ -86,7 +114,7 @@ public final class BridgeWorker extends Worker {
                 for(Store.Photo snapshot:all){
                     if(isStopped()||writes>=20)break;
                     Store.Photo p=s.find(snapshot.hash);
-                    if(p==null||p.decision==3)continue;
+                    if(p==null||p.decision==3||p.decision==4)continue;
                     JSONObject m=Cloud.find(masters,p);
                     if(m==null){if(!p.file(c).isFile())throw new java.io.IOException("Original local indisponível.");m=drive.upload(master,p,p.file(c));masters.add(m);writes++;}
                     String mid=m.getString("id");
@@ -102,10 +130,12 @@ public final class BridgeWorker extends Worker {
                         }
                         s.stage(p.hash,"PUBLISHED",mid,q==null?null:q.getString("id"),z.getString("id"));
                     }else{
-                        if(q==null){q=drive.copy(mid,queue,p);queues.add(q);writes++;}
+                        if(q==null){Store.Photo latest=s.find(p.hash);if(latest==null||latest.decision!=1)continue;q=drive.copy(mid,queue,p);queues.add(q);writes++;}
                         s.stage(p.hash,"QUEUED",mid,q.getString("id"),null);
                     }
                 }
+                if(cancelWaiting){status(c,"Retirada pendente. O Bridge verificará novamente o site e a fila.");return Result.retry();}
+                if(cancelPublished){status(c,"Uma foto já havia sido publicada antes da retirada; o site foi preservado.");return Result.success();}
                 if(deletionWaiting){status(c,"Exclusão pendente: não foi possível verificar o site. Nova tentativa automática.");return Result.retry();}
                 status(c,"Sincronização concluída. A fila é publicada pelo GitHub; fotos semelhantes podem exigir revisão.");
                 return Result.success();
@@ -117,3 +147,4 @@ public final class BridgeWorker extends Worker {
     }
     static void status(Context c,String s){Store.prefs(c).edit().putString("status",s).putLong("last",System.currentTimeMillis()).apply();}
 }
+

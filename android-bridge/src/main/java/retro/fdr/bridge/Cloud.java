@@ -76,6 +76,34 @@ final class Cloud {
         JSONObject props=f.optJSONObject("appProperties");
         return props!=null&&p.hash.equals(props.optString("fdrBridgeSha256"))&&matches(f,p);
     }
+    void withdrawQueue(String id,String parent,Store.Photo p)throws Exception {
+        String fields=FIELDS+",parents,trashed,properties,capabilities(canTrash)";
+        JSONObject f=json("GET","/files/"+enc(id)+"?fields="+enc(fields)+"&supportsAllDrives=true",null);
+        if(f.optBoolean("trashed"))return;
+        JSONArray parents=f.optJSONArray("parents");JSONObject caps=f.optJSONObject("capabilities");
+        if(!matches(f,p)||parents==null||parents.length()!=1||!parent.equals(parents.optString(0))||caps==null||!caps.optBoolean("canTrash"))
+            throw new IOException("Retirada bloqueada: arquivo ou permissão não confirmados.");
+        JSONObject marked=json("PATCH","/files/"+enc(id)+"?fields="+enc("id,properties")+"&supportsAllDrives=true",
+            new JSONObject().put("properties",new JSONObject().put("fdrPublicationWithdrawn",p.hash)));
+        if(!id.equals(marked.optString("id"))||!p.hash.equals(marked.getJSONObject("properties").optString("fdrPublicationWithdrawn")))
+            throw new IOException("O Drive não confirmou o cancelamento.");
+        JSONObject changed=json("PATCH","/files/"+enc(id)+"?fields="+enc("id,trashed")+"&supportsAllDrives=true",new JSONObject().put("trashed",true));
+        if(!id.equals(changed.optString("id"))||!changed.optBoolean("trashed"))throw new IOException("Drive não confirmou a retirada da fila.");
+    }
+    static Set<String> committed()throws Exception{
+        String url="https://raw.githubusercontent.com/feverdreamsretro/feverdreamsretro.github.io/main/archive.json?v="+System.currentTimeMillis();
+        JSONArray a=new JSONArray(new String(DuplicateReview.get(url,12_000_000),StandardCharsets.UTF_8));
+        HashSet<String> ids=new HashSet<>();
+        for(int i=0;i<a.length();i++)ids.add(a.getJSONObject(i).getString("id"));
+        return ids;
+    }
+    static Set<String> withdrawn()throws Exception{
+        String url="https://raw.githubusercontent.com/feverdreamsretro/feverdreamsretro.github.io/main/withdrawn_ids.json?v="+System.currentTimeMillis();
+        JSONArray a=new JSONArray(new String(DuplicateReview.get(url,100_000),StandardCharsets.UTF_8));
+        HashSet<String> ids=new HashSet<>();
+        for(int i=0;i<a.length();i++){String id=a.getString(i);if(!id.matches("[0-9]{5,30}"))throw new IOException("Lista de retiradas inválida.");ids.add(id);}
+        return ids;
+    }
     void trashMaster(String id,String parent,Store.Photo p)throws Exception {
         String fields=FIELDS+",parents,trashed,capabilities(canTrash)";
         JSONObject f=json("GET","/files/"+enc(id)+"?fields="+enc(fields),null);
@@ -124,4 +152,5 @@ final class Cloud {
         JSONArray a=deployedArchive();HashSet<String> ids=new HashSet<>();for(int i=0;i<a.length();i++)ids.add(a.getJSONObject(i).getString("id"));return ids;
     }
 }
+
 

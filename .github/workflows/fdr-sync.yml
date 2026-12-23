@@ -6,6 +6,10 @@ on:
     - cron: '17 11,23 * * *'
   workflow_dispatch:
     inputs:
+      withdraw_id:
+        description: "ID da fotografia publicada a retirar (opcional)"
+        type: string
+        default: ""
       import_photos:
         description: 'Importar novas fotografias antes de publicar'
         type: boolean
@@ -40,6 +44,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Register requested withdrawal
+        if: github.event_name == 'workflow_dispatch' && inputs.withdraw_id != ''
+        env:
+          WITHDRAW_ID: ${{ inputs.withdraw_id }}
+          IMPORT_PHOTOS: ${{ inputs.import_photos }}
+        run: |
+          test "$IMPORT_PHOTOS" = "false"
+          python publication.py --withdraw="$WITHDRAW_ID"
       - name: Install image processor
         run: python -m pip install 'Pillow>=11.3,<13'
       - name: Complete pending photo descriptions (optional, bounded)
@@ -103,7 +115,9 @@ jobs:
           python literary_auto.py --limit 2
       - name: Test literary pools and browser script
         run: |
-          python -m py_compile literary_pool.py literary_auto.py enrich_quotes.py build_data.py
+          python -m py_compile literary_pool.py literary_auto.py enrich_quotes.py build_data.py publication.py
+          python -m unittest test_publication
+          node --check admin.js
           python literary_pool.py
           node --check script.js
           node --check analytics.js
@@ -152,7 +166,7 @@ jobs:
                       live = res.read(12_000_001)
                   with urllib.request.urlopen(url + suffix, timeout=20) as res:
                       html = res.read(2_000_001).decode('utf-8')
-                  assets = ('index.html','style.css','script.js','analytics.js')
+                  assets = ('index.html','style.css','script.js','analytics.js','admin.html','admin.js','admin.css','publication.py')
                   revision = hashlib.sha256(b''.join(hashlib.sha256(Path(p).read_bytes()).digest() for p in assets)).hexdigest()[:20]
                   needed = live != current or ('data.js?v=' + digest) not in html or ('content="' + revision + '" name="fdr-build"') not in html
               except Exception:
@@ -163,7 +177,7 @@ jobs:
           PY
       - name: Save newly imported photographs to main
         run: |
-          git add -- archive.json data.js photographs/ literary_quotes.json duplicate_review.json
+          git add -- archive.json data.js photographs/ literary_quotes.json duplicate_review.json withdrawn_ids.json
           if git diff --cached --quiet; then
             echo 'No archive changes'
           else
@@ -176,8 +190,8 @@ jobs:
         if: steps.publish_check.outputs.needed == 'true'
         run: |
           mkdir -p _site
-          cp index.html style.css script.js analytics.js data.js _site/
-          cp -r photographs _site/
+          cp index.html style.css script.js analytics.js data.js admin.html admin.js admin.css _site/
+          python publication.py --prepare-site
           # Give each archive revision its own browser cache key. Keep data.js
           # at its original path for the Android Bridge and direct consumers.
           python - <<'PY'
@@ -197,8 +211,14 @@ jobs:
               pattern = r'((?:src|href)=")' + re.escape(asset) + r'(?:\?[^"]*)?"'
               html, count = re.subn(pattern,lambda m: m.group(1)+asset+'?v='+version+'"',html)
               assert count == 1, f'Expected exactly one reference to {asset}'
-          assets = ('index.html','style.css','script.js','analytics.js')
-          revision = hashlib.sha256(b''.join(hashlib.sha256((root/p).read_bytes()).digest() for p in assets)).hexdigest()[:20]
+          assets = ('index.html','style.css','script.js','analytics.js','admin.html','admin.js','admin.css','publication.py')
+          revision = hashlib.sha256(b''.join(hashlib.sha256(Path(p).read_bytes()).digest() for p in assets)).hexdigest()[:20]
+          admin = root/'admin.html'
+          admin_html = admin.read_text(encoding='utf-8').replace('src="data.js"',f'src="data.js?v={digest}"')
+          for asset in ('admin.css','admin.js'):
+              version = hashlib.sha256((root/asset).read_bytes()).hexdigest()[:20]
+              admin_html = admin_html.replace('"'+asset+'"','"'+asset+'?v='+version+'"')
+          admin.write_text(admin_html,encoding='utf-8')
           html = html.replace('</head>',f'<meta content="{revision}" name="fdr-build"/></head>')
           index.write_text(html, encoding='utf-8')
           print(f'Archive cache version: {digest}')
@@ -223,4 +243,5 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/deploy-pages@v4
         id: deployment
+
 

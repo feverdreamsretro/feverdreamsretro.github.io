@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>F/D/R. | Administração</title>
+<link rel="stylesheet" href="admin.css">
+<script defer src="data.js"></script>
+<script defer src="admin.js"></script>
+</head>
+<body>
+<header><a href="./?admin=1">F/D/R. / Galeria</a><span>Administração</span></header>
+<main>
+<h1>Retirar publicação</h1>
+<p>A foto deixa o site. O original e o histórico permanecem preservados.</p>
+<label for="search">Buscar por código FDR ou título</label>
+<input id="search" type="search" placeholder="Ex.: 083" autocomplete="off">
+<p id="count" role="status"></p>
+<div id="photos"></div>
+<div class="pagination"><button id="prev" type="button">Anterior</button><button id="next" type="button">Próxima</button></div>
+<dialog id="confirm">
+<form method="dialog">
+<h2>Confirmar retirada</h2>
+<img id="selected-image" alt="">
+<p id="selected-label"></p>
+<label for="token">Token GitHub (fine-grained)</label>
+<input id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+<p>Crie um <a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new">token de acesso limitado</a> para este repositório, com Actions: Read and write. Não conceda Contents: write. O token é usado apenas nesta solicitação, sem ser salvo pelo site.</p>
+<p id="status" role="status" aria-live="polite"></p>
+<div class="pagination"><button id="cancel" type="button">Fechar</button><button id="remove" type="button">Retirar do site</button></div>
+</form>
+</dialog>
+<p id="result" role="status" aria-live="polite"></p>
+<p><a href="https://github.com/feverdreamsretro/feverdreamsretro.github.io/actions/workflows/fdr-sync.yml" target="_blank" rel="noopener noreferrer">Acompanhar publicação no GitHub</a></p>
+</main>
+</body></html>

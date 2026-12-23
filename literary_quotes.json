@@ -2291,6 +2291,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "In the meantime it was folly to grieve, or to think."
         }
+      },
+      {
+        "text": "Villon cringed, and brought up many servile words of apology;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Over the chimney was a shield of arms."
+        }
       }
     ],
     "99000622958744853221733393689": [
@@ -7406,6 +7419,66 @@
           "anchorQuote": "a feeling of cold scales passed up the back of his legs, and a cold blow seemed to fall upon his scalp."
         }
       }
+    ],
+    "92609974555175371272114364350": [
+      {
+        "text": "Death from cold and exposure stared him in the face;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Over the chimney was a shield of arms."
+        }
+      }
+    ],
+    "98146443772088652712996234189": [
+      {
+        "text": "\"I shall never finish that ballade,\" he thought to himself;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Over the chimney was a shield of arms."
+        }
+      }
+    ],
+    "17903176077610393": [
+      {
+        "text": "at a crisis of this sort, the beggar was uppermost in him, and the man of genius hid his head with confusion.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Over the chimney was a shield of arms."
+        }
+      }
+    ],
+    "18172581295490191": [
+      {
+        "text": "\"If there had been ten, I would have risked it.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Over the chimney was a shield of arms."
+        }
+      }
     ]
   },
   "attempts": {
@@ -7798,7 +7871,7 @@
       "status": "published_fallback"
     },
     "92196952038211749053188300643": {
-      "at": 1797092227,
+      "at": 1798026735,
       "status": "published_fallback"
     },
     "99000622958744853221733393689": {
@@ -7918,8 +7991,8 @@
       "status": "published_fallback"
     },
     "98146443772088652712996234189": {
-      "at": 1797398547,
-      "status": "no_verified_match"
+      "at": 1798026735,
+      "status": "published_fallback"
     },
     "95264585060440946185054952173": {
       "at": 1797443250,
@@ -8062,8 +8135,8 @@
       "status": "published_fallback"
     },
     "92609974555175371272114364350": {
-      "at": 1797398547,
-      "status": "temporary_error"
+      "at": 1798026735,
+      "status": "published_fallback"
     },
     "91822825697333554259313156834": {
       "at": 1797422087,
@@ -8234,12 +8307,12 @@
       "status": "published_fallback"
     },
     "17903176077610393": {
-      "at": 1797288867,
-      "status": "no_verified_match"
+      "at": 1798026735,
+      "status": "published_fallback"
     },
     "18172581295490191": {
-      "at": 1797288867,
-      "status": "metadata_incomplete"
+      "at": 1798026735,
+      "status": "published_fallback"
     },
     "17963427675016474": {
       "at": 1797294176,

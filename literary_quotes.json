@@ -2347,6 +2347,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "In the meantime it was folly to grieve, or to think."
         }
+      },
+      {
+        "text": "John had taken its own share of the snow.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You have blood on your shoulder, my man,\" he said."
+        }
       }
     ],
     "93476857114856592780673424632": [
@@ -7612,6 +7625,66 @@
           "anchorQuote": "Over the chimney was a shield of arms."
         }
       }
+    ],
+    "95739877174684917452153884821": [
+      {
+        "text": "Did you suppose I hadn't wit enough to see that?",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You have blood on your shoulder, my man,\" he said."
+        }
+      }
+    ],
+    "97859748284841279544373168009": [
+      {
+        "text": "The old man preceded him from a point of self-respect;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You have blood on your shoulder, my man,\" he said."
+        }
+      }
+    ],
+    "17919937881556687": [
+      {
+        "text": "There was not much to betray it from without;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You have blood on your shoulder, my man,\" he said."
+        }
+      }
+    ],
+    "18120059372026008": [
+      {
+        "text": "As for Tabary, he laughed immoderately over the medlars;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You have blood on your shoulder, my man,\" he said."
+        }
+      }
     ]
   },
   "attempts": {
@@ -8012,7 +8085,7 @@
       "status": "published_fallback"
     },
     "92835466103383555633270783989": {
-      "at": 1797092227,
+      "at": 1798069649,
       "status": "published_fallback"
     },
     "93476857114856592780673424632": {
@@ -8504,12 +8577,12 @@
       "status": "published_fallback"
     },
     "17919937881556687": {
-      "at": 1797338596,
-      "status": "metadata_incomplete"
+      "at": 1798069649,
+      "status": "published_fallback"
     },
     "18120059372026008": {
-      "at": 1797338596,
-      "status": "metadata_incomplete"
+      "at": 1798069649,
+      "status": "published_fallback"
     },
     "92408286685104972991412558585": {
       "at": 1797731518,
@@ -8712,12 +8785,12 @@
       "status": "metadata_incomplete"
     },
     "95739877174684917452153884821": {
-      "at": 1797443250,
-      "status": "metadata_incomplete"
+      "at": 1798069649,
+      "status": "published_fallback"
     },
     "97859748284841279544373168009": {
-      "at": 1797443250,
-      "status": "temporary_error"
+      "at": 1798069649,
+      "status": "published_fallback"
     },
     "92001364246722989307480445092": {
       "at": 1797443250,

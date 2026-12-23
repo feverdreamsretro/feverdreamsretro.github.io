@@ -45,13 +45,17 @@ public final class MainActivity extends Activity {
         root.addView(btn("Importar fotos selecionadas",this::pickPhotos));
         ScrollView scroll=new ScrollView(this);items=col();scroll.addView(items);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));setContentView(root);renderList();
     }
-    String label(Store.Photo p){if(p.decision==4)return "Retirada solicitada · aguardando confirmação";if(p.decision==3)return p.stage.equals("DELETE_BLOCKED")?"Exclusão bloqueada: cópia anterior, duplicada ou vinculada à publicação.":"Exclusão pendente · aguardando verificação do Drive e do site";if(p.stage.equals("PUBLISHED"))return "Publicado no site";if(p.decision==1)return p.stage.equals("QUEUED")?"Na fila do GitHub":"Aprovado · aguardando envio";return p.stage.equals("BACKED_UP")?"Backup confirmado no Drive":"Original preservado localmente";}
+    String label(Store.Photo p){if(p.decision==5)return "Limpa da fila local · sem alterações no Drive ou no site";if(p.decision==4)return "Retirada solicitada · aguardando confirmação";if(p.decision==3)return p.stage.equals("DELETE_BLOCKED")?"Exclusão bloqueada: cópia anterior, duplicada ou vinculada à publicação.":"Exclusão pendente · aguardando verificação do Drive e do site";if(p.stage.equals("PUBLISHED"))return "Publicado no site";if(p.decision==1)return p.stage.equals("QUEUED")?"Na fila do GitHub":"Aprovado · aguardando envio";return p.stage.equals("BACKED_UP")?"Backup confirmado no Drive":"Original preservado localmente";}
     void renderList(){
         if(items==null)return;
         android.content.SharedPreferences pref=Store.prefs(this);
         state.setText((pref.getString("tree","").isEmpty()?"Selecione a pasta de exportação do Snapseed.":"Pasta conectada.")+"\n"+pref.getString("status","Aguardando primeira verificação."));
         if(filter.equals("Duplicates")){renderReviews();return;}
         items.removeAllViews();int n=0;
+        if(filter.equals("Queue")){
+            items.addView(btn("Limpar publicadas do app",this::confirmCleanPublished));
+            items.addView(text("Limpar só no app encerra o acompanhamento local. A fila do Drive e o site permanecem intactos.",12,MUTED));
+        }
         try(Store s=new Store(this)){
             for(Store.Photo p:s.all()){
                 if(p.stage.equals("DELETED"))continue;
@@ -74,6 +78,8 @@ public final class MainActivity extends Activity {
                         BridgeWorker.kick(this);renderList();
                     }));
                 }
+                if(p.decision==4||(p.decision==1&&!p.stage.equals("PUBLISHED")))
+                    card.addView(btn("Limpar só no app",()->confirmDismissLocal(p)));
                 LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.bottomMargin=dp(12);items.addView(card,lp);
             }
         }
@@ -151,6 +157,38 @@ public final class MainActivity extends Activity {
         getSystemService(NotificationManager.class).cancel(p.hash.hashCode());focused="";BridgeWorker.kick(this);renderList();
         toast(d==1?"Aprovada para publicação no site.":"Mantida no acervo.");
     }
+    void confirmDismissLocal(Store.Photo p){
+        new AlertDialog.Builder(this).setTitle("Limpar só no app?")
+            .setMessage(p.name+"\n\nEncerra o acompanhamento desta foto e impede novos envios pelo app. O registro fica no Archive. Não altera o Google Drive, o GitHub, o site nem o arquivo original. Se ainda houver uma cópia real na fila do Drive, ela continuará lá.")
+            .setNegativeButton("Cancelar",null).setPositiveButton("Limpar registro",(d,w)->{
+                toast("Aguardando a limpeza local…");
+                new Thread(()->{
+                    boolean changed;
+                    synchronized(Store.SCAN_LOCK){try(Store s=new Store(this)){changed=s.dismissQueueLocal(p.hash);}}
+                    runOnUiThread(()->{if(isFinishing()||isDestroyed())return;focused="";renderList();toast(changed?"Registro limpo apenas no app.":"Esta foto já saiu da fila.");});
+                },"fdr-local-dismiss").start();
+            }).show();
+    }
+    void confirmCleanPublished(){
+        new AlertDialog.Builder(this).setTitle("Limpar fotos já publicadas?")
+            .setMessage("Confere o site pelo identificador exato e limpa apenas os registros locais das fotos que já foram publicadas. Nenhum arquivo será removido do Drive ou do site.")
+            .setNegativeButton("Cancelar",null).setPositiveButton("Conferir e limpar",(d,w)->{
+                toast("Conferindo as fotos já publicadas…");
+                new Thread(()->{
+                    String message;
+                    try{
+                        int count;
+                        synchronized(Store.SCAN_LOCK){
+                            Set<String> published=Cloud.deployed();
+                            try(Store s=new Store(this)){count=s.dismissPublishedQueueLocal(published);}
+                        }
+                        message=count+" registro(s) limpo(s) apenas no app.";
+                    }catch(Exception e){message="Não foi possível verificar o site. Nenhum registro foi limpo.";}
+                    String result=message;
+                    runOnUiThread(()->{if(isFinishing()||isDestroyed())return;focused="";renderList();toast(result);});
+                },"fdr-local-clean").start();
+            }).show();
+    }
     void confirmCancel(Store.Photo p){
         new AlertDialog.Builder(this).setTitle("Desfazer aprovação?")
             .setMessage(p.name+"\n\nA cópia de publicação será retirada da fila. O original no celular e no Master Archive será preservado. Se já estiver publicado, o site não será alterado.")
@@ -224,5 +262,6 @@ public final class MainActivity extends Activity {
     }
     void toast(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
 }
+
 
 

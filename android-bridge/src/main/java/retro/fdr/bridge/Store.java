@@ -47,6 +47,17 @@ final class Store extends SQLiteOpenHelper {
         ContentValues v=new ContentValues();v.put("decision",2);v.put("stage","BACKED_UP");v.putNull("queue");
         getWritableDatabase().update("photos",v,"hash=? AND decision=1 AND stage!='PUBLISHED' AND posted IS NULL",new String[]{hash});
     }
+    // Local-only dismissal: keep the hash, all file IDs and the original.
+    // Decision 5 is terminal for synchronization and needs no schema migration.
+    boolean dismissQueueLocal(String hash) {
+        ContentValues v=new ContentValues();v.put("decision",5);v.put("stage","LOCAL_DISMISSED");
+        return getWritableDatabase().update("photos",v,"hash=? AND (decision=4 OR (decision=1 AND stage!='PUBLISHED'))",new String[]{hash})==1;
+    }
+    int dismissPublishedQueueLocal(Set<String> published) {
+        int count=0;
+        for(Photo p:all())if(published.contains(p.id())&&dismissQueueLocal(p.hash))count++;
+        return count;
+    }
     boolean requestCancel(String hash) {
         ContentValues v=new ContentValues();v.put("decision",4);v.put("stage","CANCEL_PENDING");
         return getWritableDatabase().update("photos",v,"hash=? AND decision=1 AND stage!='PUBLISHED' AND posted IS NULL",new String[]{hash})==1;
@@ -149,7 +160,7 @@ final class Store extends SQLiteOpenHelper {
                 if(o.outWidth<=0||o.outHeight<=0||(long)o.outWidth*o.outHeight>60_000_000L)continue;
                 String hash=hex(sha.digest()),m=hex(md5.digest());File dest=new File(dir,hash);
                 Photo existing=find(hash);
-                if(existing!=null&&existing.decision==3){mark(key);continue;}
+                if(existing!=null&&(existing.decision==3||existing.decision==5)){mark(key);continue;}
                 if(!dest.exists()&&!tmp.renameTo(dest))throw new IOException("Não foi possível preservar o original.");
                 ContentValues v=new ContentValues();v.put("hash",hash);v.put("md5",m);v.put("name",r[1]);v.put("mime",r[2]);v.put("size",n);v.put("added",Long.parseLong(r[4]));
                 long inserted=getWritableDatabase().insertWithOnConflict("photos",null,v,SQLiteDatabase.CONFLICT_IGNORE);mark(key);
@@ -159,5 +170,6 @@ final class Store extends SQLiteOpenHelper {
         return fresh;
     }
 }
+
 
 

@@ -24,3 +24,7 @@ A scheduled import refreshes the report, so newly queued photos may not yet have
 
 ## Undo publication approval (0.1.4)
 Queue items have a Retirar da fila button. Cancellation is stored immediately, preventing local requeue; the worker preserves a checksum-verified master copy and marks then trashes only matching queue files. The importer checks the withdrawal property and queue membership before importing. The original and any already published image are preserved. If a publish cycle has already progressed past its queue check, the app may report that the photo was published first. The app also reconciles the repository's explicit withdrawn ID list. A failed cloud action remains pending for retry. No database migration or signing-key change.
+
+
+## Local queue cleanup (0.1.5)
+Queue cards include Limpar só no app, which records a terminal local dismissal (decision 5) without modifying any file, remote metadata, or website. The record remains visible in Archive, with its original hash and remote IDs retained. Both the local scanner and background sync skip dismissed records. Limpar publicadas do app verifies exact IDs against the deployed site via a GET request and applies the same local dismissal only to matching queue records. No database migration is needed. Local cleanup does not cancel a real Drive queue entry.

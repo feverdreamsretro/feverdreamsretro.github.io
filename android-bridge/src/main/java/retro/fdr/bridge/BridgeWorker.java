@@ -54,6 +54,7 @@ public final class BridgeWorker extends Worker {
                 }
                 List<Store.Photo> all=s.all();boolean pending=false;
                 for(Store.Photo p:all){
+                    if(p.decision==5)continue;
                     if(p.decision==4){pending=true;break;}
                     if(p.decision==3){if(!p.stage.equals("DELETED")&&!p.stage.equals("DELETE_BLOCKED")){pending=true;break;}}
                     else if(p.master==null||(p.decision==1&&!p.stage.equals("PUBLISHED"))){pending=true;break;}
@@ -114,7 +115,7 @@ public final class BridgeWorker extends Worker {
                 for(Store.Photo snapshot:all){
                     if(isStopped()||writes>=20)break;
                     Store.Photo p=s.find(snapshot.hash);
-                    if(p==null||p.decision==3||p.decision==4)continue;
+                    if(p==null||p.decision==3||p.decision==4||p.decision==5)continue;
                     JSONObject m=Cloud.find(masters,p);
                     if(m==null){if(!p.file(c).isFile())throw new java.io.IOException("Original local indisponível.");m=drive.upload(master,p,p.file(c));masters.add(m);writes++;}
                     String mid=m.getString("id");
@@ -147,4 +148,5 @@ public final class BridgeWorker extends Worker {
     }
     static void status(Context c,String s){Store.prefs(c).edit().putString("status",s).putLong("last",System.currentTimeMillis()).apply();}
 }
+
 

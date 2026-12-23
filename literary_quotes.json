@@ -2319,6 +2319,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "In the meantime it was folly to grieve, or to think."
         }
+      },
+      {
+        "text": "But as long as you leave me the poor scholar Francis Villon, without a farthing, why, of course, I remain the same.\"",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Over the chimney was a shield of arms."
+        }
       }
     ],
     "92835466103383555633270783989": [
@@ -7479,6 +7492,126 @@
           "anchorQuote": "Over the chimney was a shield of arms."
         }
       }
+    ],
+    "90953253296000830353398981592": [
+      {
+        "text": "\"You have blood on your shoulder, my man,\" he said.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Over the chimney was a shield of arms."
+        }
+      }
+    ],
+    "90246252417906584449671036512": [
+      {
+        "text": "\"Well, something of that sort,\" Villon admitted with a quaver.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Over the chimney was a shield of arms."
+        }
+      }
+    ],
+    "90090323418374978649541927305": [
+      {
+        "text": "\"You may dare to say that,\" agreed Villon, infinitely relieved.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Over the chimney was a shield of arms."
+        }
+      }
+    ],
+    "95989160256840606097257899267": [
+      {
+        "text": "he fights in the name of his lord the king, his Lord God, and all their lordships the holy saints and angels.\"",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Over the chimney was a shield of arms."
+        }
+      }
+    ],
+    "91822825697333554259313156834": [
+      {
+        "text": "\"I claim the sacred rights of hospitality,\" returned the poet.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Over the chimney was a shield of arms."
+        }
+      }
+    ],
+    "98183986516217362907682777544": [
+      {
+        "text": "They have been my nursing mothers and my nursing fathers.\"",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Over the chimney was a shield of arms."
+        }
+      }
+    ],
+    "17957290935313454": [
+      {
+        "text": "\"I should be a heretic to question it,\" said Francis.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Over the chimney was a shield of arms."
+        }
+      }
+    ],
+    "18047260037889476": [
+      {
+        "text": "\"You think I have no sense of honor!\" he cried.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "Over the chimney was a shield of arms."
+        }
+      }
     ]
   },
   "attempts": {
@@ -7875,7 +8008,7 @@
       "status": "published_fallback"
     },
     "99000622958744853221733393689": {
-      "at": 1797092227,
+      "at": 1798044948,
       "status": "published_fallback"
     },
     "92835466103383555633270783989": {
@@ -8139,12 +8272,12 @@
       "status": "published_fallback"
     },
     "91822825697333554259313156834": {
-      "at": 1797422087,
-      "status": "metadata_incomplete"
+      "at": 1798044948,
+      "status": "published_fallback"
     },
     "98183986516217362907682777544": {
-      "at": 1797422087,
-      "status": "metadata_incomplete"
+      "at": 1798044948,
+      "status": "published_fallback"
     },
     "18012231431990587": {
       "at": 1797961817,
@@ -8363,12 +8496,12 @@
       "status": "published_fallback"
     },
     "17957290935313454": {
-      "at": 1797319230,
-      "status": "temporary_error"
+      "at": 1798044948,
+      "status": "published_fallback"
     },
     "18047260037889476": {
-      "at": 1797319230,
-      "status": "temporary_error"
+      "at": 1798044948,
+      "status": "published_fallback"
     },
     "17919937881556687": {
       "at": 1797338596,
@@ -9680,6 +9813,22 @@
     },
     "97531922593792585164366601632": {
       "at": 1798005331,
+      "status": "published_fallback"
+    },
+    "90953253296000830353398981592": {
+      "at": 1798044948,
+      "status": "published_fallback"
+    },
+    "90246252417906584449671036512": {
+      "at": 1798044948,
+      "status": "published_fallback"
+    },
+    "90090323418374978649541927305": {
+      "at": 1798044948,
+      "status": "published_fallback"
+    },
+    "95989160256840606097257899267": {
+      "at": 1798044948,
       "status": "published_fallback"
     }
   }

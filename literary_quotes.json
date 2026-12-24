@@ -2487,6 +2487,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "But the Prince Prospero was happy and dauntless and sagacious."
         }
+      },
+      {
+        "text": "Some student or some saint, confound the crew!",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "He carried his four-and-twenty years with feverish animation."
+        }
       }
     ],
     "95224965168869306559074687174": [
@@ -8082,6 +8095,139 @@
           "anchorQuote": "\"You should have come earlier,\" said the ecclesiastic coolly."
         }
       }
+    ],
+    "92439541452704918313133378130": [
+      {
+        "text": "then he felt again with one feverish movement;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "He carried his four-and-twenty years with feverish animation."
+        }
+      }
+    ],
+    "98721831497571569206847381425": [
+      {
+        "text": "He had not dropped it in the streets.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "He carried his four-and-twenty years with feverish animation."
+        }
+      }
+    ],
+    "95090556151090776689616568928": [
+      {
+        "text": "\"my feet are dead and full of twinges;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "He carried his four-and-twenty years with feverish animation."
+        }
+      }
+    ],
+    "93524593772869646117486822097": [
+      {
+        "text": "He determined he would inquire upon the morrow;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "He carried his four-and-twenty years with feverish animation."
+        }
+      }
+    ],
+    "97538203995798257690341036880": [
+      {
+        "text": "Remembered not the dank tarn of Auber, Nor the ghoul-haunted woodland of Weir.",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "99925438977756868850307006377": [
+      {
+        "text": "His hose began to freeze almost at once.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "He carried his four-and-twenty years with feverish animation."
+        }
+      }
+    ],
+    "18111860921221850": [
+      {
+        "text": "And so he devoted himself to the viands with a ravenous gusto, while the old man, leaning backward, watched him with steady, curious eyes.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "He carried his four-and-twenty years with feverish animation."
+        }
+      }
+    ],
+    "18133517296893678": [
+      {
+        "text": "\"It was none of my shedding,\" he stammered.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "He carried his four-and-twenty years with feverish animation."
+        }
+      }
     ]
   },
   "attempts": {
@@ -8502,7 +8648,7 @@
       "status": "published_fallback"
     },
     "92412571592162578071079691668": {
-      "at": 1797096216,
+      "at": 1798150700,
       "status": "published_fallback"
     },
     "95224965168869306559074687174": {
@@ -8766,12 +8912,12 @@
       "status": "published_fallback"
     },
     "97538203995798257690341036880": {
-      "at": 1797464577,
-      "status": "metadata_incomplete"
+      "at": 1798150700,
+      "status": "published"
     },
     "99925438977756868850307006377": {
-      "at": 1797464577,
-      "status": "metadata_incomplete"
+      "at": 1798150700,
+      "status": "published_fallback"
     },
     "97647725616554102835313723896": {
       "at": 1797472679,
@@ -9082,12 +9228,12 @@
       "status": "published_fallback"
     },
     "18111860921221850": {
-      "at": 1797391332,
-      "status": "metadata_incomplete"
+      "at": 1798150700,
+      "status": "published_fallback"
     },
     "18133517296893678": {
-      "at": 1797391332,
-      "status": "no_verified_match"
+      "at": 1798150700,
+      "status": "published_fallback"
     },
     "90614603914958856640885116159": {
       "at": 1797872072,
@@ -10327,6 +10473,22 @@
     },
     "90647435975850479413905250165": {
       "at": 1798127643,
+      "status": "published_fallback"
+    },
+    "92439541452704918313133378130": {
+      "at": 1798150700,
+      "status": "published_fallback"
+    },
+    "98721831497571569206847381425": {
+      "at": 1798150700,
+      "status": "published_fallback"
+    },
+    "95090556151090776689616568928": {
+      "at": 1798150700,
+      "status": "published_fallback"
+    },
+    "93524593772869646117486822097": {
+      "at": 1798150700,
       "status": "published_fallback"
     }
   }

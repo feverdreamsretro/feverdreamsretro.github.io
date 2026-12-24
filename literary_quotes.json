@@ -2515,6 +2515,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "But the Prince Prospero was happy and dauntless and sagacious."
         }
+      },
+      {
+        "text": "\"His was red.\" And he had a return of his shuddering and tendency to laughter, which he drowned with a great draught of wine.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "then he felt again with one feverish movement;"
+        }
       }
     ],
     "95476243519748925636949660233": [
@@ -8228,6 +8241,66 @@
           "anchorQuote": "He carried his four-and-twenty years with feverish animation."
         }
       }
+    ],
+    "96165881232595590317232387553": [
+      {
+        "text": "He turned up his toes like a lamb.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "then he felt again with one feverish movement;"
+        }
+      }
+    ],
+    "95629329555879902632563215881": [
+      {
+        "text": "\"I have followed the wars, as you imagine.\"",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "then he felt again with one feverish movement;"
+        }
+      }
+    ],
+    "17872951008662387": [
+      {
+        "text": "\"Have you any money?\" asked the old man.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "then he felt again with one feverish movement;"
+        }
+      }
+    ],
+    "18097548797187948": [
+      {
+        "text": "The poor fellow wants supper, and takes it.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "then he felt again with one feverish movement;"
+        }
+      }
     ]
   },
   "attempts": {
@@ -8652,7 +8725,7 @@
       "status": "published_fallback"
     },
     "95224965168869306559074687174": {
-      "at": 1797096216,
+      "at": 1798156034,
       "status": "published_fallback"
     },
     "95476243519748925636949660233": {
@@ -9264,12 +9337,12 @@
       "status": "published_fallback"
     },
     "17872951008662387": {
-      "at": 1797395009,
-      "status": "temporary_error"
+      "at": 1798156034,
+      "status": "published_fallback"
     },
     "18097548797187948": {
-      "at": 1797395009,
-      "status": "temporary_error"
+      "at": 1798156034,
+      "status": "published_fallback"
     },
     "90633384216958168547203696708": {
       "at": 1797975832,
@@ -9376,12 +9449,12 @@
       "status": "temporary_error"
     },
     "96165881232595590317232387553": {
-      "at": 1797472679,
-      "status": "metadata_incomplete"
+      "at": 1798156034,
+      "status": "published_fallback"
     },
     "95629329555879902632563215881": {
-      "at": 1797472679,
-      "status": "metadata_incomplete"
+      "at": 1798156034,
+      "status": "published_fallback"
     },
     "91090646258664862759881545131": {
       "at": 1797472679,

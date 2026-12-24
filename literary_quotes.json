@@ -2431,6 +2431,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "The first line was broken -- it was joined by the second, they never halted or checked their speed an instant."
         }
+      },
+      {
+        "text": "I keep it in its box till its wanted.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You should have come earlier,\" said the ecclesiastic coolly."
+        }
       }
     ],
     "96898111060273639413000744334": [
@@ -7921,6 +7934,66 @@
           "anchorQuote": "And how do you expect to get to heaven?"
         }
       }
+    ],
+    "90268593451228429909162462841": [
+      {
+        "text": "But it was a nasty thing to look at.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You should have come earlier,\" said the ecclesiastic coolly."
+        }
+      }
+    ],
+    "94228547897065968848208678435": [
+      {
+        "text": "I know some Latin, and a deal of vice.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You should have come earlier,\" said the ecclesiastic coolly."
+        }
+      }
+    ],
+    "18129845848918728": [
+      {
+        "text": "\"I will tell you what you are,\" he said.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You should have come earlier,\" said the ecclesiastic coolly."
+        }
+      }
+    ],
+    "18460360186133154": [
+      {
+        "text": "Villon followed, whistling, with his thumbs in his girdle.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You should have come earlier,\" said the ecclesiastic coolly."
+        }
+      }
     ]
   },
   "attempts": {
@@ -8333,7 +8406,7 @@
       "status": "published_fallback"
     },
     "18002691890826659": {
-      "at": 1797092227,
+      "at": 1798113256,
       "status": "published_fallback"
     },
     "96898111060273639413000744334": {
@@ -8853,12 +8926,12 @@
       "status": "published_fallback"
     },
     "18129845848918728": {
-      "at": 1797380616,
-      "status": "metadata_incomplete"
+      "at": 1798113256,
+      "status": "published_fallback"
     },
     "18460360186133154": {
-      "at": 1797380616,
-      "status": "metadata_incomplete"
+      "at": 1798113256,
+      "status": "published_fallback"
     },
     "90458128070224124104247935405": {
       "at": 1797781445,
@@ -9045,12 +9118,12 @@
       "status": "published_fallback"
     },
     "90268593451228429909162462841": {
-      "at": 1797457551,
-      "status": "temporary_error"
+      "at": 1798113256,
+      "status": "published_fallback"
     },
     "94228547897065968848208678435": {
-      "at": 1797457551,
-      "status": "no_verified_match"
+      "at": 1798113256,
+      "status": "published_fallback"
     },
     "18137059225674214": {
       "at": 1797457551,

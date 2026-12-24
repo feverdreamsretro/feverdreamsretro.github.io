@@ -2403,6 +2403,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "But Psyche, uplifting her finger, Said—\"Sadly this star I mistrust— Her pallor I strangely mistrust: — Oh, hasten!—oh, let us not linger!"
         }
+      },
+      {
+        "text": "\"You are cold,\" repeated the old man, \"and hungry?",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "And how do you expect to get to heaven?"
+        }
       }
     ],
     "18002691890826659": [
@@ -7833,6 +7846,81 @@
           "anchorQuote": "\"You have blood on your shoulder, my man,\" he said."
         }
       }
+    ],
+    "90702146947708760442457528180": [
+      {
+        "text": "\"You should have come earlier,\" said the ecclesiastic coolly.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "And how do you expect to get to heaven?"
+        }
+      }
+    ],
+    "90442346820129983096795636335": [
+      {
+        "text": "But the gravity of the danger steadied his nerves.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "And how do you expect to get to heaven?"
+        }
+      }
+    ],
+    "90938335270128884814823847286": [
+      {
+        "text": "The head was massive in bulk, but finely sculptured;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "And how do you expect to get to heaven?"
+        }
+      }
+    ],
+    "17927298525448090": [
+      {
+        "text": "\"To our better acquaintance,\" said the poet, growing bold.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "And how do you expect to get to heaven?"
+        }
+      }
+    ],
+    "18090017507555549": [
+      {
+        "text": "\"I had not supposed so,\" returned his host quietly.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "And how do you expect to get to heaven?"
+        }
+      }
     ]
   },
   "attempts": {
@@ -8241,7 +8329,7 @@
       "status": "published_fallback"
     },
     "17921306226522348": {
-      "at": 1797092227,
+      "at": 1798088332,
       "status": "published_fallback"
     },
     "18002691890826659": {
@@ -8353,8 +8441,8 @@
       "status": "published_fallback"
     },
     "90442346820129983096795636335": {
-      "at": 1797443250,
-      "status": "temporary_error"
+      "at": 1798088332,
+      "status": "published_fallback"
     },
     "18061931048573866": {
       "at": 1797854106,
@@ -8757,12 +8845,12 @@
       "status": "published_fallback"
     },
     "17927298525448090": {
-      "at": 1797364883,
-      "status": "no_verified_match"
+      "at": 1798088332,
+      "status": "published_fallback"
     },
     "18090017507555549": {
-      "at": 1797364883,
-      "status": "temporary_error"
+      "at": 1798088332,
+      "status": "published_fallback"
     },
     "18129845848918728": {
       "at": 1797380616,
@@ -8953,8 +9041,8 @@
       "status": "temporary_error"
     },
     "90938335270128884814823847286": {
-      "at": 1797457551,
-      "status": "metadata_incomplete"
+      "at": 1798088332,
+      "status": "published_fallback"
     },
     "90268593451228429909162462841": {
       "at": 1797457551,
@@ -10070,6 +10158,10 @@
     },
     "96346035422497871974821887299": {
       "at": 1798078161,
+      "status": "published_fallback"
+    },
+    "90702146947708760442457528180": {
+      "at": 1798088332,
       "status": "published_fallback"
     }
   }

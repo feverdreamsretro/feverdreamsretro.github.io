@@ -2459,6 +2459,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "The other regiments turned and engaged in a desperate encounter."
         }
+      },
+      {
+        "text": "No sooner had the theft been accomplished than Villon shook himself, jumped to his feet, and began helping to scatter and extinguish the embers.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You should have come earlier,\" said the ecclesiastic coolly."
+        }
       }
     ],
     "92412571592162578071079691668": [
@@ -7994,6 +8007,81 @@
           "anchorQuote": "\"You should have come earlier,\" said the ecclesiastic coolly."
         }
       }
+    ],
+    "90647435975850479413905250165": [
+      {
+        "text": "He carried his four-and-twenty years with feverish animation.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You should have come earlier,\" said the ecclesiastic coolly."
+        }
+      }
+    ],
+    "98980857030683275416726194607": [
+      {
+        "text": "It was an eloquent, sharp, ugly, earthly countenance.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You should have come earlier,\" said the ecclesiastic coolly."
+        }
+      }
+    ],
+    "99388527496263172029378868202": [
+      {
+        "text": "but the business was over in two twos.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You should have come earlier,\" said the ecclesiastic coolly."
+        }
+      }
+    ],
+    "18118869689275627": [
+      {
+        "text": "Then he gave a little laugh of relief.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You should have come earlier,\" said the ecclesiastic coolly."
+        }
+      }
+    ],
+    "18119167709581829": [
+      {
+        "text": "It was only a woman, and she dead.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "\"You should have come earlier,\" said the ecclesiastic coolly."
+        }
+      }
     ]
   },
   "attempts": {
@@ -8410,7 +8498,7 @@
       "status": "published_fallback"
     },
     "96898111060273639413000744334": {
-      "at": 1797096216,
+      "at": 1798127643,
       "status": "published_fallback"
     },
     "92412571592162578071079691668": {
@@ -8466,12 +8554,12 @@
       "status": "published_fallback"
     },
     "98980857030683275416726194607": {
-      "at": 1797457551,
-      "status": "no_verified_match"
+      "at": 1798127643,
+      "status": "published_fallback"
     },
     "99388527496263172029378868202": {
-      "at": 1797457551,
-      "status": "metadata_incomplete"
+      "at": 1798127643,
+      "status": "published_fallback"
     },
     "95033737877088164971787557223": {
       "at": 1797527836,
@@ -8982,12 +9070,12 @@
       "status": "published_fallback"
     },
     "18118869689275627": {
-      "at": 1797387964,
-      "status": "temporary_error"
+      "at": 1798127643,
+      "status": "published_fallback"
     },
     "18119167709581829": {
-      "at": 1797387964,
-      "status": "metadata_incomplete"
+      "at": 1798127643,
+      "status": "published_fallback"
     },
     "93463770170981273226278049461": {
       "at": 1797854106,
@@ -10235,6 +10323,10 @@
     },
     "90702146947708760442457528180": {
       "at": 1798088332,
+      "status": "published_fallback"
+    },
+    "90647435975850479413905250165": {
+      "at": 1798127643,
       "status": "published_fallback"
     }
   }

@@ -2571,6 +2571,19 @@
           "method": "exact excerpt from previously reviewed edition",
           "anchorQuote": "But the Prince Prospero was happy and dauntless and sagacious."
         }
+      },
+      {
+        "text": "A chill, uncomfortable morning ushered in the day.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "It is true that some captains drive overhard;"
+        }
       }
     ],
     "97686877066763502674124823857": [
@@ -8389,6 +8402,66 @@
           "anchorQuote": "then he felt again with one feverish movement;"
         }
       }
+    ],
+    "97647725616554102835313723896": [
+      {
+        "text": "but you do not speak of other wants;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "It is true that some captains drive overhard;"
+        }
+      }
+    ],
+    "94625604460871016112177902861": [
+      {
+        "text": "But now I am sick at your presence;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "It is true that some captains drive overhard;"
+        }
+      }
+    ],
+    "18033048212876686": [
+      {
+        "text": "\"I wonder what his goblets may be worth.\"",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "It is true that some captains drive overhard;"
+        }
+      }
+    ],
+    "18112710266635846": [
+      {
+        "text": "Both struck cold upon his heart, and he kept quickening his pace as if he could escape from unpleasant thoughts by mere fleetness of foot.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "It is true that some captains drive overhard;"
+        }
+      }
     ]
   },
   "attempts": {
@@ -8821,7 +8894,7 @@
       "status": "published_fallback"
     },
     "98160115256746947510513637548": {
-      "at": 1797096216,
+      "at": 1798199314,
       "status": "published_fallback"
     },
     "97686877066763502674124823857": {
@@ -9081,12 +9154,12 @@
       "status": "published_fallback"
     },
     "97647725616554102835313723896": {
-      "at": 1797472679,
-      "status": "metadata_incomplete"
+      "at": 1798199314,
+      "status": "published_fallback"
     },
     "94625604460871016112177902861": {
-      "at": 1797472679,
-      "status": "metadata_incomplete"
+      "at": 1798199314,
+      "status": "published_fallback"
     },
     "91885108825781788104367779668": {
       "at": 1797488598,
@@ -9481,12 +9554,12 @@
       "status": "published_fallback"
     },
     "18033048212876686": {
-      "at": 1797422087,
-      "status": "temporary_error"
+      "at": 1798199314,
+      "status": "published_fallback"
     },
     "18112710266635846": {
-      "at": 1797422087,
-      "status": "metadata_incomplete"
+      "at": 1798199314,
+      "status": "published_fallback"
     },
     "95739877174684917452153884821": {
       "at": 1798069649,

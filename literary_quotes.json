@@ -8462,6 +8462,51 @@
           "anchorQuote": "It is true that some captains drive overhard;"
         }
       }
+    ],
+    "94151410675929174962878971767": [
+      {
+        "text": "He returned to the hotel with the porch, and groped about upon the snow for the money he had thrown away in his childish passion.",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "It is true that some captains drive overhard;"
+        }
+      }
+    ],
+    "99630106407572519163513632382": [
+      {
+        "text": "Villon had not been unprepared for something of the sort, and had put himself as much in shelter as the nature of the porch admitted;",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "It is true that some captains drive overhard;"
+        }
+      }
+    ],
+    "90368315355414796237061216685": [
+      {
+        "text": "\"But if I had been born lord of Brisetout, and you had been the poor scholar Francis, would the difference have been any the less?",
+        "author": "Robert Louis Stevenson",
+        "work": "A Lodging for the Night: A Story of Francis Villon",
+        "year": "1877",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/13662514",
+        "approved": true,
+        "verification": {
+          "revision": 13662514,
+          "method": "exact excerpt from previously reviewed edition",
+          "anchorQuote": "It is true that some captains drive overhard;"
+        }
+      }
     ]
   },
   "attempts": {
@@ -8898,8 +8943,8 @@
       "status": "published_fallback"
     },
     "97686877066763502674124823857": {
-      "at": 1797096216,
-      "status": "published_fallback"
+      "at": 1798213841,
+      "status": "no_verified_match"
     },
     "97218158090000067167421606595": {
       "at": 1797096216,
@@ -9574,12 +9619,12 @@
       "status": "published_fallback"
     },
     "18098304515181451": {
-      "at": 1797443250,
+      "at": 1798213841,
       "status": "metadata_incomplete"
     },
     "18095710637278898": {
-      "at": 1797443250,
-      "status": "temporary_error"
+      "at": 1798213841,
+      "status": "no_verified_match"
     },
     "90938335270128884814823847286": {
       "at": 1798088332,
@@ -9638,12 +9683,12 @@
       "status": "published"
     },
     "99191866570839289268438257821": {
-      "at": 1797488598,
-      "status": "metadata_incomplete"
+      "at": 1798213841,
+      "status": "temporary_error"
     },
     "90453453056385414642136259742": {
-      "at": 1797488598,
-      "status": "metadata_incomplete"
+      "at": 1798213841,
+      "status": "temporary_error"
     },
     "18183538054436869": {
       "at": 1797488598,
@@ -10728,6 +10773,42 @@
     "92355731330321392248053873484": {
       "at": 1798164459,
       "status": "published_fallback"
+    },
+    "94151410675929174962878971767": {
+      "at": 1798213841,
+      "status": "published_fallback"
+    },
+    "99630106407572519163513632382": {
+      "at": 1798213841,
+      "status": "published_fallback"
+    },
+    "90368315355414796237061216685": {
+      "at": 1798213841,
+      "status": "published_fallback"
+    },
+    "91472906592900677393582842990": {
+      "at": 1798213841,
+      "status": "metadata_incomplete"
+    },
+    "94923381428719031344318443057": {
+      "at": 1798213841,
+      "status": "metadata_incomplete"
+    },
+    "90285785918397822488631278786": {
+      "at": 1798213841,
+      "status": "metadata_incomplete"
+    },
+    "91270134593370223241866141293": {
+      "at": 1798213841,
+      "status": "metadata_incomplete"
+    },
+    "96015732273473331023879949200": {
+      "at": 1798213841,
+      "status": "metadata_incomplete"
+    },
+    "90387380858997951249430878653": {
+      "at": 1798213841,
+      "status": "no_verified_match"
     }
   }
 }

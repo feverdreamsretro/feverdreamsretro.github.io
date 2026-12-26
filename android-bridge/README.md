@@ -28,3 +28,7 @@ Queue items have a Retirar da fila button. Cancellation is stored immediately, p
 
 ## Local queue cleanup (0.1.5)
 Queue cards include Limpar só no app, which records a terminal local dismissal (decision 5) without modifying any file, remote metadata, or website. The record remains visible in Archive, with its original hash and remote IDs retained. Both the local scanner and background sync skip dismissed records. Limpar publicadas do app verifies exact IDs against the deployed site via a GET request and applies the same local dismissal only to matching queue records. No database migration is needed. Local cleanup does not cancel a real Drive queue entry.
+
+
+## Published photo management (0.1.6)
+The Posted tab includes Gerenciar fotos publicadas, which opens the existing HTTPS administration page in an external browser. Authentication and withdrawal remain on the site; the app neither stores a GitHub token nor performs a deletion. No sync, storage, schema, or signing-key changes.

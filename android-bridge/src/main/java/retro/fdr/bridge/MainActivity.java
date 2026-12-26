@@ -52,6 +52,9 @@ public final class MainActivity extends Activity {
         state.setText((pref.getString("tree","").isEmpty()?"Selecione a pasta de exportação do Snapseed.":"Pasta conectada.")+"\n"+pref.getString("status","Aguardando primeira verificação."));
         if(filter.equals("Duplicates")){renderReviews();return;}
         items.removeAllViews();int n=0;
+        if(filter.equals("Posted")){
+            items.addView(btn("Gerenciar fotos publicadas",this::openPublishedAdmin));
+        }
         if(filter.equals("Queue")){
             items.addView(btn("Limpar publicadas do app",this::confirmCleanPublished));
             items.addView(text("Limpar só no app encerra o acompanhamento local. A fila do Drive e o site permanecem intactos.",12,MUTED));
@@ -84,6 +87,17 @@ public final class MainActivity extends Activity {
             }
         }
         if(n==0)items.addView(text("Nenhuma fotografia nesta seção.",15,MUTED));
+    }
+    void openPublishedAdmin(){
+        String url="https://feverdreamsretro.github.io/admin.html";
+        Intent intent=new Intent(Intent.ACTION_VIEW,Uri.parse(url));
+        intent.addCategory(Intent.CATEGORY_BROWSABLE);
+        try{startActivity(intent);}
+        catch(ActivityNotFoundException e){
+            new AlertDialog.Builder(this).setTitle("Gerenciar fotos publicadas")
+                .setMessage("Nenhum navegador disponível. Abra este endereço em outro dispositivo:\n"+url)
+                .setPositiveButton("Fechar",null).show();
+        }
     }
     void refreshReviews(){
         if(reviewBusy){renderList();return;}

@@ -8507,6 +8507,34 @@
           "anchorQuote": "It is true that some captains drive overhard;"
         }
       }
+    ],
+    "94450816956508350664159929354": [
+      {
+        "text": "See!—it flickers up the sky through the night! Ah, we safely may trust to its gleaming",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
     ]
   },
   "attempts": {
@@ -8955,8 +8983,8 @@
       "status": "no_verified_match"
     },
     "95348309424774015202139985606": {
-      "at": 1797096216,
-      "status": "published_fallback"
+      "at": 1798244134,
+      "status": "no_verified_match"
     },
     "97147316689475433219188042001": {
       "at": 1797096216,
@@ -9671,12 +9699,12 @@
       "status": "published_fallback"
     },
     "18069903680513627": {
-      "at": 1797472679,
-      "status": "metadata_incomplete"
+      "at": 1798244134,
+      "status": "no_verified_match"
     },
     "17983417256922107": {
-      "at": 1797472679,
-      "status": "temporary_error"
+      "at": 1798244134,
+      "status": "no_verified_match"
     },
     "91205525508991833114004390594": {
       "at": 1797488598,
@@ -9711,12 +9739,12 @@
       "status": "temporary_error"
     },
     "99871356780639747382720784358": {
-      "at": 1797519367,
+      "at": 1798244134,
       "status": "no_verified_match"
     },
     "98388657704603139813468057228": {
-      "at": 1797519367,
-      "status": "metadata_incomplete"
+      "at": 1798244134,
+      "status": "temporary_error"
     },
     "92575559035344022707844664818": {
       "at": 1797519367,
@@ -10813,6 +10841,10 @@
     "93701954015718893972852401488": {
       "at": 1798239027,
       "status": "metadata_incomplete"
+    },
+    "94450816956508350664159929354": {
+      "at": 1798244134,
+      "status": "published"
     }
   }
 }

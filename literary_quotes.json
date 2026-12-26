@@ -8535,6 +8535,34 @@
           ]
         }
       }
+    ],
+    "17914208871670174": [
+      {
+        "text": "We noted not the dim lake of Auber— (Though once we had journeyed down here)—",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
     ]
   },
   "attempts": {
@@ -8623,7 +8651,7 @@
       "status": "published_fallback"
     },
     "18278383675305314": {
-      "at": 1797096216,
+      "at": 1798285594,
       "status": "metadata_incomplete"
     },
     "18214745605321539": {
@@ -9779,12 +9807,12 @@
       "status": "temporary_error"
     },
     "17914208871670174": {
-      "at": 1797519367,
-      "status": "no_verified_match"
+      "at": 1798285594,
+      "status": "published"
     },
     "18108354884018647": {
-      "at": 1797519367,
-      "status": "no_verified_match"
+      "at": 1798285594,
+      "status": "metadata_incomplete"
     },
     "96228946015259529449740686258": {
       "at": 1797527836,
@@ -10869,6 +10897,14 @@
     "92399981569571295881506099694": {
       "at": 1798260723,
       "status": "temporary_error"
+    },
+    "94355679880421940618359094914": {
+      "at": 1798285594,
+      "status": "metadata_incomplete"
+    },
+    "96292094554362505923469377230": {
+      "at": 1798285594,
+      "status": "metadata_incomplete"
     }
   }
 }

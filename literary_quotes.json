@@ -8563,6 +8563,34 @@
           ]
         }
       }
+    ],
+    "18128782178474765": [
+      {
+        "text": "Let us on by this tremulous light! Let us bathe in this crystalline light!",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
     ]
   },
   "attempts": {
@@ -8667,7 +8695,7 @@
       "status": "metadata_incomplete"
     },
     "99582516756816752989695421173": {
-      "at": 1797142203,
+      "at": 1798343698,
       "status": "metadata_incomplete"
     },
     "95663897727009671060626178329": {
@@ -9799,12 +9827,12 @@
       "status": "no_verified_match"
     },
     "90304432737021317109472351478": {
-      "at": 1797519367,
-      "status": "no_verified_match"
+      "at": 1798343698,
+      "status": "metadata_incomplete"
     },
     "92756128895398654959166503493": {
-      "at": 1797519367,
-      "status": "temporary_error"
+      "at": 1798343698,
+      "status": "metadata_incomplete"
     },
     "17914208871670174": {
       "at": 1798285594,
@@ -9923,7 +9951,7 @@
       "status": "temporary_error"
     },
     "18135391150703039": {
-      "at": 1797614209,
+      "at": 1798343698,
       "status": "metadata_incomplete"
     },
     "99415246714687295687437476031": {
@@ -9975,8 +10003,8 @@
       "status": "metadata_incomplete"
     },
     "18128782178474765": {
-      "at": 1797620283,
-      "status": "no_verified_match"
+      "at": 1798343698,
+      "status": "published"
     },
     "18080234927744943": {
       "at": 1797620283,
@@ -10933,6 +10961,26 @@
     "94936995780790520836411973418": {
       "at": 1798333513,
       "status": "metadata_incomplete"
+    },
+    "93030056744832287425584896874": {
+      "at": 1798343698,
+      "status": "metadata_incomplete"
+    },
+    "95796386101549335831564790097": {
+      "at": 1798343698,
+      "status": "no_verified_match"
+    },
+    "94868062276324109483298203063": {
+      "at": 1798343698,
+      "status": "metadata_incomplete"
+    },
+    "99228259763046945539872609484": {
+      "at": 1798343698,
+      "status": "temporary_error"
+    },
+    "96006910262036325992843658961": {
+      "at": 1798343698,
+      "status": "temporary_error"
     }
   }
 }

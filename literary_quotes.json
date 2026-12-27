@@ -8591,6 +8591,35 @@
           ]
         }
       }
+    ],
+    "17995241012859259": [
+      {
+        "text": "The magnificence and beauty of the external world sinks profoundly into the frame",
+        "author": "Percy Bysshe Shelley",
+        "work": "Alastor, or The Spirit of Solitude",
+        "year": "1816",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/15555783",
+        "approved": true,
+        "verification": {
+          "revision": 15555783,
+          "workItem": "Q2830703",
+          "editionItem": "Q2830703",
+          "authorItem": "Q93343",
+          "authorDeathYear": 1822,
+          "editionYear": 1816,
+          "rightsEvidence": [
+            {
+              "title": "The Complete Poetical Works of Percy Bysshe Shelley (ed. Hutchinson, 1914)",
+              "revision": 11619347,
+              "labels": [
+                "PD-old",
+                "Pd-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
     ]
   },
   "attempts": {
@@ -8699,8 +8728,8 @@
       "status": "metadata_incomplete"
     },
     "95663897727009671060626178329": {
-      "at": 1797163994,
-      "status": "no_verified_match"
+      "at": 1798347323,
+      "status": "metadata_incomplete"
     },
     "94357208792724556459071787602": {
       "at": 1797182486,
@@ -9307,7 +9336,7 @@
       "status": "metadata_incomplete"
     },
     "94172336406611743350019133334": {
-      "at": 1797519367,
+      "at": 1798347323,
       "status": "temporary_error"
     },
     "95439792122386500164992118685": {
@@ -9315,8 +9344,8 @@
       "status": "published"
     },
     "98782505995358209051338154036": {
-      "at": 1797519367,
-      "status": "temporary_error"
+      "at": 1798347323,
+      "status": "metadata_incomplete"
     },
     "98832837625269330389749725445": {
       "at": 1797527836,
@@ -10007,7 +10036,7 @@
       "status": "published"
     },
     "18080234927744943": {
-      "at": 1797620283,
+      "at": 1798347323,
       "status": "no_verified_match"
     },
     "95259272125957101636095214300": {
@@ -10051,8 +10080,8 @@
       "status": "metadata_incomplete"
     },
     "17995241012859259": {
-      "at": 1797623466,
-      "status": "metadata_incomplete"
+      "at": 1798347323,
+      "status": "published"
     },
     "18144529135717821": {
       "at": 1797623466,
@@ -10980,6 +11009,26 @@
     },
     "96006910262036325992843658961": {
       "at": 1798343698,
+      "status": "temporary_error"
+    },
+    "90381160803961810939666366000": {
+      "at": 1798347323,
+      "status": "metadata_incomplete"
+    },
+    "97583237538414619349355185195": {
+      "at": 1798347323,
+      "status": "temporary_error"
+    },
+    "98557656634989097004475877692": {
+      "at": 1798347323,
+      "status": "metadata_incomplete"
+    },
+    "92332580522144166033460181841": {
+      "at": 1798347323,
+      "status": "temporary_error"
+    },
+    "92092592429035690876352775476": {
+      "at": 1798347323,
       "status": "temporary_error"
     }
   }

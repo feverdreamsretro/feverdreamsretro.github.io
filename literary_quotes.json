@@ -8620,6 +8620,34 @@
           ]
         }
       }
+    ],
+    "90120668433578142254869338582": [
+      {
+        "text": "In terror she spoke, letting sink her Wings until they trailed in the dust",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
     ]
   },
   "attempts": {
@@ -8736,8 +8764,8 @@
       "status": "metadata_incomplete"
     },
     "18122927617982185": {
-      "at": 1797186875,
-      "status": "metadata_incomplete"
+      "at": 1798354745,
+      "status": "no_verified_match"
     },
     "18069857978513113": {
       "at": 1797207021,
@@ -9100,8 +9128,8 @@
       "status": "published_fallback"
     },
     "95033737877088164971787557223": {
-      "at": 1797527836,
-      "status": "metadata_incomplete"
+      "at": 1798354745,
+      "status": "no_verified_match"
     },
     "93046741845536651274603831607": {
       "at": 1797538608,
@@ -9884,7 +9912,7 @@
       "status": "metadata_incomplete"
     },
     "96110353300517224576929690735": {
-      "at": 1797538608,
+      "at": 1798354745,
       "status": "metadata_incomplete"
     },
     "91849241166821635603992044260": {
@@ -11054,6 +11082,14 @@
     "93680964339734817262549176151": {
       "at": 1798350563,
       "status": "temporary_error"
+    },
+    "90120668433578142254869338582": {
+      "at": 1798354745,
+      "status": "published"
+    },
+    "93017786212806178925521757640": {
+      "at": 1798354745,
+      "status": "metadata_incomplete"
     }
   }
 }

@@ -8648,6 +8648,34 @@
           ]
         }
       }
+    ],
+    "96065620307137935645537187006": [
+      {
+        "text": "Thus I pacified Psyche and kissed her, And tempted her out of her gloom",
+        "author": "Edgar Allan Poe",
+        "work": "Ulalume",
+        "year": "1847",
+        "url": "https://en.wikisource.org/wiki/Special:PermanentLink/14833633",
+        "approved": true,
+        "verification": {
+          "revision": 14833633,
+          "workItem": "Q2669652",
+          "editionItem": "Q93908978",
+          "authorItem": "Q16867",
+          "authorDeathYear": 1849,
+          "editionYear": 1859,
+          "rightsEvidence": [
+            {
+              "title": "The Works of the Late Edgar Allan Poe (1859)",
+              "revision": 14834174,
+              "labels": [
+                "PD-old",
+                "PD-old"
+              ]
+            }
+          ]
+        }
+      }
     ]
   },
   "attempts": {
@@ -8816,7 +8844,7 @@
       "status": "metadata_incomplete"
     },
     "18082874246408285": {
-      "at": 1797364883,
+      "at": 1798667225,
       "status": "no_verified_match"
     },
     "99684814039050473527132084201": {
@@ -10936,11 +10964,11 @@
       "status": "metadata_incomplete"
     },
     "90285785918397822488631278786": {
-      "at": 1798213841,
-      "status": "metadata_incomplete"
+      "at": 1798667225,
+      "status": "no_verified_match"
     },
     "91270134593370223241866141293": {
-      "at": 1798213841,
+      "at": 1798667225,
       "status": "metadata_incomplete"
     },
     "96015732273473331023879949200": {
@@ -11257,6 +11285,18 @@
     },
     "93896811631407086167377746821": {
       "at": 1798656962,
+      "status": "metadata_incomplete"
+    },
+    "96065620307137935645537187006": {
+      "at": 1798667225,
+      "status": "published"
+    },
+    "97275333151214251496160097862": {
+      "at": 1798667225,
+      "status": "temporary_error"
+    },
+    "91603418987440121293545496421": {
+      "at": 1798667225,
       "status": "metadata_incomplete"
     }
   }

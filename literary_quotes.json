@@ -8900,8 +8900,8 @@
       "status": "metadata_incomplete"
     },
     "94668765091947674147280288504": {
-      "at": 1797527836,
-      "status": "temporary_error"
+      "at": 1798868953,
+      "status": "metadata_incomplete"
     },
     "18140078452677661": {
       "at": 1797538608,
@@ -9840,12 +9840,12 @@
       "status": "published_fallback"
     },
     "18069903680513627": {
-      "at": 1798244134,
-      "status": "no_verified_match"
+      "at": 1798868953,
+      "status": "temporary_error"
     },
     "17983417256922107": {
-      "at": 1798244134,
-      "status": "no_verified_match"
+      "at": 1798868953,
+      "status": "metadata_incomplete"
     },
     "91205525508991833114004390594": {
       "at": 1798822333,
@@ -11036,12 +11036,12 @@
       "status": "metadata_incomplete"
     },
     "94726961320741784133518002112": {
-      "at": 1798333513,
-      "status": "no_verified_match"
+      "at": 1798868953,
+      "status": "metadata_incomplete"
     },
     "98134337331622186384036575828": {
-      "at": 1798333513,
-      "status": "metadata_incomplete"
+      "at": 1798868953,
+      "status": "temporary_error"
     },
     "94936995780790520836411973418": {
       "at": 1798333513,
@@ -11397,6 +11397,38 @@
     },
     "97649544453384135751303316014": {
       "at": 1798861937,
+      "status": "metadata_incomplete"
+    },
+    "97834995725896532185456407247": {
+      "at": 1798868953,
+      "status": "temporary_error"
+    },
+    "95229850766302390081238961843": {
+      "at": 1798868953,
+      "status": "temporary_error"
+    },
+    "90412188217284637550918513063": {
+      "at": 1798868953,
+      "status": "no_verified_match"
+    },
+    "93018009620454607421016341571": {
+      "at": 1798868953,
+      "status": "metadata_incomplete"
+    },
+    "96732630467055201384361813297": {
+      "at": 1798868953,
+      "status": "no_verified_match"
+    },
+    "97940364968171239420761614462": {
+      "at": 1798868953,
+      "status": "metadata_incomplete"
+    },
+    "96295159953188032166506206492": {
+      "at": 1798868953,
+      "status": "no_verified_match"
+    },
+    "92396262354103252226127111884": {
+      "at": 1798868953,
       "status": "metadata_incomplete"
     }
   }
